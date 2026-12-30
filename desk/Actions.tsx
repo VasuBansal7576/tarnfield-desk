@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react'
 import { ArrowRight, ScanSearch, FileCheck2, FileClock, Save, Send } from 'lucide-react'
 import {
   PEOPLE,
+  AMOUNT_MISMATCH,
   GUIDE,
   INTENTS,
   DOC_TYPES,
@@ -28,6 +29,17 @@ import {
   shortId,
 } from './shared'
 import { supportingLines, exclusionOffer, reviewedSheet } from '../domain/scope'
+
+// An attestation applies to the exact fields the person reviewed. Editing any
+// of them, even changing a selection back, requires another confirmation.
+function useReviewedField<T>(initial: T, confirm: (approved: boolean) => void) {
+  const [value, setValue] = useState(initial)
+  function change(next: T) {
+    setValue(next)
+    confirm(false)
+  }
+  return [value, change] as const
+}
 
 function Reason({
   value,
@@ -77,8 +89,8 @@ function Approval({
 }
 export function Draft() {
   const { s, run, busy } = useWorkspace()
-  const [body, edit] = useState(s.draft ?? s.analysis.draft)
   const [approve, confirm] = useState(false)
+  const [body, edit] = useReviewedField(s.draft ?? s.analysis.draft, confirm)
   const valid = body.trim().length >= 20
   return (
     <Modal title="Request clarification" subtitle="Assistant review · simulated broker email" wide="large">
@@ -100,10 +112,7 @@ export function Draft() {
             className="input draft-text"
             autoComplete="off"
             value={body}
-            onChange={(e) => {
-              edit(e.target.value)
-              confirm(false)
-            }}
+            onChange={(e) => edit(e.target.value)}
             placeholder="Tell the broker what needs clarification."
           />
         </label>
@@ -294,10 +303,10 @@ function LinePick({ value, set }: { value: string; set: (line: string) => void }
 }
 export function Scope() {
   const { s, run, busy, open } = useWorkspace()
-  const [line, pick] = useState(''),
-    [reason, explain] = useState(''),
-    [approve, confirm] = useState(false)
-  const [exclude, setExclude] = useState(false)
+  const [approve, confirm] = useState(false)
+  const [line, pick] = useReviewedField('', confirm)
+  const [reason, explain] = useReviewedField('', confirm)
+  const [exclude, setExclude] = useReviewedField(false, confirm)
   const offer = exclusionOffer(s)
   const m = s.messages.at(-1)!
   return (
@@ -390,12 +399,12 @@ export function Scope() {
   )
 }
 export function Handoff() {
-  const { s, busy, run } = useWorkspace()
-  const [line, pick] = useState(''),
-    [note, setNote] = useState(''),
-    [approve, confirm] = useState(false)
-  const [amount, setAmount] = useState(''),
-    [reading, setReading] = useState('')
+  const { s, busy, run, error, fail } = useWorkspace()
+  const [approve, confirm] = useState(false)
+  const [line, pick] = useReviewedField('', confirm)
+  const [note, setNote] = useReviewedField('', confirm)
+  const [amount, setAmount] = useReviewedField('', confirm)
+  const [reading, setReading] = useReviewedField('', confirm)
   const value = Number(amount.trim().replace(/^\$/, '').replaceAll(',', ''))
   const valid =
     /^\$?(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(amount.trim()) && Number.isSafeInteger(value) && value > 0
@@ -418,10 +427,11 @@ export function Handoff() {
             className="input"
             placeholder="Whole dollars"
             data-testid="verify-amount"
+            aria-invalid={error === AMOUNT_MISMATCH}
             value={amount}
             onChange={(e) => {
               setAmount(e.target.value)
-              confirm(false)
+              if (error === AMOUNT_MISMATCH) fail('')
             }}
           />
           <small>Use the original forms. The system checks your entry against both sources.</small>
@@ -477,8 +487,8 @@ export function Handoff() {
 }
 export function Manual() {
   const { s, run, busy } = useWorkspace()
-  const [reason, set] = useState(''),
-    [approve, confirm] = useState(false)
+  const [approve, confirm] = useState(false)
+  const [reason, set] = useReviewedField('', confirm)
   return (
     <Modal title="Request manual review" subtitle={s.analysis.insured}>
       <div className="modal-body scroll stack">
@@ -566,10 +576,10 @@ export function DecisionPanel() {
   const limit = role === 'underwriter' ? GUIDE.underwriter : role === 'senior' ? GUIDE.senior : Infinity
   const special = s.analysis.exceptions.length > 0
   const mustRefer = special && s.stage !== 'referred'
-  const [action, pick] = useState<Decision | null>(null),
-    [approve, confirm] = useState(false)
-  const [reason, explain] = useState(''),
-    [exception, setException] = useState('')
+  const [approve, confirm] = useState(false)
+  const [action, pick] = useReviewedField<Decision | null>(null, confirm)
+  const [reason, explain] = useReviewedField('', confirm)
+  const [exception, setException] = useReviewedField('', confirm)
   const options = [
     {
       id: 'quote',
@@ -647,10 +657,7 @@ export function DecisionPanel() {
               data-decision={x.id}
               className={action === x.id ? 'selected' : ''}
               disabled={x.disabled || busy}
-              onClick={() => {
-                pick(x.id as Decision)
-                confirm(false)
-              }}
+              onClick={() => pick(x.id as Decision)}
             >
               <b>{x.text}</b>
               <small>{x.sub}</small>
@@ -668,10 +675,7 @@ export function DecisionPanel() {
         <Reason
           label="Decision rationale"
           value={reason}
-          set={(v) => {
-            explain(v)
-            confirm(false)
-          }}
+          set={explain}
           placeholder="Describe the facts and judgment behind your decision."
         />
         <Approval value={approve} set={confirm}>

@@ -1,4 +1,6 @@
 export const REVIEW_DATE = '2026-12-30'
+export const AMOUNT_MISMATCH =
+  'The amount does not match the application and location rows. Recheck the sources.'
 export const GUIDE = {
   version: 'TF-CP-2026.12',
   asOf: REVIEW_DATE,

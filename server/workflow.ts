@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import {
   activeFiles,
+  AMOUNT_MISMATCH,
   current,
   PEOPLE,
   GUIDE,
@@ -425,7 +426,7 @@ export async function act(previous: Snapshot, raw: unknown, role: Role, time: nu
         action.value === app.value &&
         action.value === sheet.total &&
         action.value === sheet.sites.reduce((total, r) => total + (r.amount || 0), 0),
-      'The amount does not match the application and location rows. Recheck the sources.',
+      AMOUNT_MISMATCH,
     )
     const basis = await evidenceDigest(s)
     s.verification = {

@@ -451,29 +451,33 @@ export default function Desk() {
     clearTimeout(timer.current)
     timer.current = setTimeout(() => tell(''), 4100)
   }
-  const reload = useCallback(async () => {
+  const loadDesk = useCallback(() => {
     if (lock.current) return
     lock.current = true
+    api()
+      .then((d) => {
+        setData(d)
+        const deep = new URLSearchParams(location.search).get('case') || ''
+        setId((prev) => [prev, deep].find((x) => d.items.some((t) => t.id === x)) || d.items[0].id)
+      })
+      .catch((e: unknown) => fail(e instanceof Error ? e.message : 'Could not connect to the desk.'))
+      .finally(() => {
+        setBusy(false)
+        lock.current = false
+      })
+  }, [])
+  function reload() {
+    if (lock.current) return
     fail('')
     setBusy(true)
     setPanel(null)
     inspect(null)
-    try {
-      const d = await api()
-      setData(d)
-      const deep = new URLSearchParams(location.search).get('case') || ''
-      setId((prev) => [prev, deep].find((x) => d.items.some((t) => t.id === x)) || d.items[0].id)
-    } catch (e) {
-      fail(e instanceof Error ? e.message : 'Could not connect to the desk.')
-    } finally {
-      setBusy(false)
-      lock.current = false
-    }
-  }, [])
+    loadDesk()
+  }
   useEffect(() => {
-    void reload()
+    loadDesk()
     return () => clearTimeout(timer.current)
-  }, [reload])
+  }, [loadDesk])
   if (!data) return <Startup error={error} reload={reload} />
   const s = data.items.find((t) => t.id === caseId) ?? data.items[0]
   function open(p: Popup) {
