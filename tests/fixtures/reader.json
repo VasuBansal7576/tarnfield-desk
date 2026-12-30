@@ -1,0 +1,3822 @@
+[
+  {
+    "id": "M01A.1",
+    "split": "development",
+    "thread": "M01A",
+    "topic": "Sale and leaseback",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.3"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M01A.2",
+    "split": "development",
+    "thread": "M01A",
+    "topic": "Sale and leaseback",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.2"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M01A.3",
+    "split": "development",
+    "thread": "M01A",
+    "topic": "Sale and leaseback",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M3.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M01A.4",
+    "split": "development",
+    "thread": "M01A",
+    "topic": "Sale and leaseback",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M4.1"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M01B.1",
+    "split": "development",
+    "thread": "M01B",
+    "topic": "Sale and leaseback",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.3"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M02A.1",
+    "split": "development",
+    "thread": "M02A",
+    "topic": "Sale and leaseback",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M02B.1",
+    "split": "development",
+    "thread": "M02B",
+    "topic": "Sale and leaseback",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M02B.2",
+    "split": "development",
+    "thread": "M02B",
+    "topic": "Sale and leaseback",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.2"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M02B.3",
+    "split": "development",
+    "thread": "M02B",
+    "topic": "Sale and leaseback",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M3.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M03A.1",
+    "split": "development",
+    "thread": "M03A",
+    "topic": "Sale and leaseback",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "M03A.2",
+    "split": "development",
+    "thread": "M03A",
+    "topic": "Sale and leaseback",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M2.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M03A.3",
+    "split": "development",
+    "thread": "M03A",
+    "topic": "Sale and leaseback",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M3.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M03B.1",
+    "split": "development",
+    "thread": "M03B",
+    "topic": "Sale and leaseback",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M04A.1",
+    "split": "development",
+    "thread": "M04A",
+    "topic": "Sale and leaseback",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "contents",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M04B.1",
+    "split": "development",
+    "thread": "M04B",
+    "topic": "Sale and leaseback",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M04B.2",
+    "split": "development",
+    "thread": "M04B",
+    "topic": "Sale and leaseback",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.2"
+      ],
+      "status": "hold"
+    }
+  },
+  {
+    "id": "M04B.3",
+    "split": "development",
+    "thread": "M04B",
+    "topic": "Sale and leaseback",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M3.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M04B.4",
+    "split": "development",
+    "thread": "M04B",
+    "topic": "Sale and leaseback",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M4.2"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M05A.1",
+    "split": "development",
+    "thread": "M05A",
+    "topic": "Negation and old quotes",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M05A.2",
+    "split": "development",
+    "thread": "M05A",
+    "topic": "Negation and old quotes",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.2"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M05A.3",
+    "split": "development",
+    "thread": "M05A",
+    "topic": "Negation and old quotes",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "contents",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M3.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M05A.4",
+    "split": "development",
+    "thread": "M05A",
+    "topic": "Negation and old quotes",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M4.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M05B.1",
+    "split": "development",
+    "thread": "M05B",
+    "topic": "Negation and old quotes",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S3"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M06A.1",
+    "split": "development",
+    "thread": "M06A",
+    "topic": "Negation and old quotes",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "income",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M06B.1",
+    "split": "development",
+    "thread": "M06B",
+    "topic": "Negation and old quotes",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M06B.2",
+    "split": "development",
+    "thread": "M06B",
+    "topic": "Negation and old quotes",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "income",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M2.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M07A.1",
+    "split": "development",
+    "thread": "M07A",
+    "topic": "Negation and old quotes",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M07A.2",
+    "split": "development",
+    "thread": "M07A",
+    "topic": "Negation and old quotes",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M07B.1",
+    "split": "development",
+    "thread": "M07B",
+    "topic": "Negation and old quotes",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M08A.1",
+    "split": "development",
+    "thread": "M08A",
+    "topic": "Negation and old quotes",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M08B.1",
+    "split": "development",
+    "thread": "M08B",
+    "topic": "Negation and old quotes",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S3"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M08B.2",
+    "split": "development",
+    "thread": "M08B",
+    "topic": "Negation and old quotes",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.2"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "M08B.3",
+    "split": "development",
+    "thread": "M08B",
+    "topic": "Negation and old quotes",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M3.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M09A.1",
+    "split": "development",
+    "thread": "M09A",
+    "topic": "Effective date",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M09A.2",
+    "split": "development",
+    "thread": "M09A",
+    "topic": "Effective date",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.2"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M09B.1",
+    "split": "development",
+    "thread": "M09B",
+    "topic": "Effective date",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M10A.1",
+    "split": "development",
+    "thread": "M10A",
+    "topic": "Effective date",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "M10B.1",
+    "split": "development",
+    "thread": "M10B",
+    "topic": "Effective date",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M10B.2",
+    "split": "development",
+    "thread": "M10B",
+    "topic": "Effective date",
+    "truth": {
+      "edits": [
+        {
+          "action": "add",
+          "component": "whole",
+          "site": "new"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M11A.1",
+    "split": "development",
+    "thread": "M11A",
+    "topic": "Effective date",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M11A.2",
+    "split": "development",
+    "thread": "M11A",
+    "topic": "Effective date",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "hold"
+    }
+  },
+  {
+    "id": "M11A.3",
+    "split": "development",
+    "thread": "M11A",
+    "topic": "Effective date",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M3.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M11B.1",
+    "split": "development",
+    "thread": "M11B",
+    "topic": "Effective date",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M12A.1",
+    "split": "development",
+    "thread": "M12A",
+    "topic": "Effective date",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S3"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M12B.1",
+    "split": "development",
+    "thread": "M12B",
+    "topic": "Effective date",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M12B.2",
+    "split": "development",
+    "thread": "M12B",
+    "topic": "Effective date",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "contents",
+          "site": "S3"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M2.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M13A.1",
+    "split": "development",
+    "thread": "M13A",
+    "topic": "Which building",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M13B.1",
+    "split": "development",
+    "thread": "M13B",
+    "topic": "Which building",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "M13B.2",
+    "split": "development",
+    "thread": "M13B",
+    "topic": "Which building",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M2.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M13B.3",
+    "split": "development",
+    "thread": "M13B",
+    "topic": "Which building",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "building",
+          "site": "S3"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M3.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M13B.4",
+    "split": "development",
+    "thread": "M13B",
+    "topic": "Which building",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M4.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M14A.1",
+    "split": "development",
+    "thread": "M14A",
+    "topic": "Which building",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [
+        "M1.1"
+      ],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M14A.2",
+    "split": "development",
+    "thread": "M14A",
+    "topic": "Which building",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M2.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M14B.1",
+    "split": "development",
+    "thread": "M14B",
+    "topic": "Which building",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        }
+      ],
+      "optional": [
+        "M1.1"
+      ],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M15A.1",
+    "split": "development",
+    "thread": "M15A",
+    "topic": "Which building",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M15B.1",
+    "split": "development",
+    "thread": "M15B",
+    "topic": "Which building",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S1"
+        },
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M15B.2",
+    "split": "development",
+    "thread": "M15B",
+    "topic": "Which building",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M16A.1",
+    "split": "development",
+    "thread": "M16A",
+    "topic": "Which building",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M16A.2",
+    "split": "development",
+    "thread": "M16A",
+    "topic": "Which building",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.2"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M16B.1",
+    "split": "development",
+    "thread": "M16B",
+    "topic": "Which building",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "M17A.1",
+    "split": "development",
+    "thread": "M17A",
+    "topic": "Coverage component",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "income",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M17B.1",
+    "split": "development",
+    "thread": "M17B",
+    "topic": "Coverage component",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "income",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M17B.2",
+    "split": "development",
+    "thread": "M17B",
+    "topic": "Coverage component",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M17B.3",
+    "split": "development",
+    "thread": "M17B",
+    "topic": "Coverage component",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M3.1"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "M18A.1",
+    "split": "development",
+    "thread": "M18A",
+    "topic": "Coverage component",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S1"
+        },
+        {
+          "action": "remove",
+          "component": "income",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M18A.2",
+    "split": "development",
+    "thread": "M18A",
+    "topic": "Coverage component",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "M18B.1",
+    "split": "development",
+    "thread": "M18B",
+    "topic": "Coverage component",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M19A.1",
+    "split": "development",
+    "thread": "M19A",
+    "topic": "Coverage component",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "contents",
+          "site": "S3"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M19B.1",
+    "split": "development",
+    "thread": "M19B",
+    "topic": "Coverage component",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M19B.2",
+    "split": "development",
+    "thread": "M19B",
+    "topic": "Coverage component",
+    "truth": {
+      "edits": [
+        {
+          "action": "add",
+          "component": "contents",
+          "site": "new"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M19B.3",
+    "split": "development",
+    "thread": "M19B",
+    "topic": "Coverage component",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M3.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M20A.1",
+    "split": "development",
+    "thread": "M20A",
+    "topic": "Coverage component",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "contents",
+          "site": "S2"
+        },
+        {
+          "action": "remove",
+          "component": "income",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M20A.2",
+    "split": "development",
+    "thread": "M20A",
+    "topic": "Coverage component",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "building",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M20B.1",
+    "split": "development",
+    "thread": "M20B",
+    "topic": "Coverage component",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S2"
+        },
+        {
+          "action": "remove",
+          "component": "contents",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M21A.1",
+    "split": "development",
+    "thread": "M21A",
+    "topic": "Different kind of money",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M21B.1",
+    "split": "development",
+    "thread": "M21B",
+    "topic": "Different kind of money",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "building",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M21B.2",
+    "split": "development",
+    "thread": "M21B",
+    "topic": "Different kind of money",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M22A.1",
+    "split": "development",
+    "thread": "M22A",
+    "topic": "Different kind of money",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "income",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M22A.2",
+    "split": "development",
+    "thread": "M22A",
+    "topic": "Different kind of money",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M22B.1",
+    "split": "development",
+    "thread": "M22B",
+    "topic": "Different kind of money",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M23A.1",
+    "split": "development",
+    "thread": "M23A",
+    "topic": "Different kind of money",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M23B.1",
+    "split": "development",
+    "thread": "M23B",
+    "topic": "Different kind of money",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M23B.2",
+    "split": "development",
+    "thread": "M23B",
+    "topic": "Different kind of money",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "hold"
+    }
+  },
+  {
+    "id": "M24A.1",
+    "split": "development",
+    "thread": "M24A",
+    "topic": "Different kind of money",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M24A.2",
+    "split": "development",
+    "thread": "M24A",
+    "topic": "Different kind of money",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M2.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M24B.1",
+    "split": "development",
+    "thread": "M24B",
+    "topic": "Different kind of money",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "building",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M25A.1",
+    "split": "development",
+    "thread": "M25A",
+    "topic": "One answer at a time",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "M25A.2",
+    "split": "development",
+    "thread": "M25A",
+    "topic": "One answer at a time",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M25A.3",
+    "split": "development",
+    "thread": "M25A",
+    "topic": "One answer at a time",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M3.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M25A.4",
+    "split": "development",
+    "thread": "M25A",
+    "topic": "One answer at a time",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M4.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M25B.1",
+    "split": "development",
+    "thread": "M25B",
+    "topic": "One answer at a time",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M26A.1",
+    "split": "development",
+    "thread": "M26A",
+    "topic": "One answer at a time",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M26B.1",
+    "split": "development",
+    "thread": "M26B",
+    "topic": "One answer at a time",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "income",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M26B.2",
+    "split": "development",
+    "thread": "M26B",
+    "topic": "One answer at a time",
+    "truth": {
+      "edits": [],
+      "optional": [
+        "M2.1"
+      ],
+      "required": [
+        "M2.2"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M27A.1",
+    "split": "development",
+    "thread": "M27A",
+    "topic": "One answer at a time",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "hold"
+    }
+  },
+  {
+    "id": "M27A.2",
+    "split": "development",
+    "thread": "M27A",
+    "topic": "One answer at a time",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M27A.3",
+    "split": "development",
+    "thread": "M27A",
+    "topic": "One answer at a time",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M3.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M27A.4",
+    "split": "development",
+    "thread": "M27A",
+    "topic": "One answer at a time",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M4.1"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M27B.1",
+    "split": "development",
+    "thread": "M27B",
+    "topic": "One answer at a time",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M28A.1",
+    "split": "development",
+    "thread": "M28A",
+    "topic": "One answer at a time",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M28B.1",
+    "split": "development",
+    "thread": "M28B",
+    "topic": "One answer at a time",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "M28B.2",
+    "split": "development",
+    "thread": "M28B",
+    "topic": "One answer at a time",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M2.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M29A.1",
+    "split": "development",
+    "thread": "M29A",
+    "topic": "Relocation",
+    "truth": {
+      "edits": [
+        {
+          "action": "add",
+          "component": "whole",
+          "site": "new"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M29B.1",
+    "split": "development",
+    "thread": "M29B",
+    "topic": "Relocation",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        },
+        {
+          "action": "add",
+          "component": "whole",
+          "site": "new"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M29B.2",
+    "split": "development",
+    "thread": "M29B",
+    "topic": "Relocation",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M30A.1",
+    "split": "development",
+    "thread": "M30A",
+    "topic": "Relocation",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S1"
+        },
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M30A.2",
+    "split": "development",
+    "thread": "M30A",
+    "topic": "Relocation",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.2"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M30B.1",
+    "split": "development",
+    "thread": "M30B",
+    "topic": "Relocation",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M31A.1",
+    "split": "development",
+    "thread": "M31A",
+    "topic": "Relocation",
+    "truth": {
+      "edits": [
+        {
+          "action": "add",
+          "component": "contents",
+          "site": "new"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M31A.2",
+    "split": "development",
+    "thread": "M31A",
+    "topic": "Relocation",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "M31A.3",
+    "split": "development",
+    "thread": "M31A",
+    "topic": "Relocation",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M3.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M31B.1",
+    "split": "development",
+    "thread": "M31B",
+    "topic": "Relocation",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M32A.1",
+    "split": "development",
+    "thread": "M32A",
+    "topic": "Relocation",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        },
+        {
+          "action": "add",
+          "component": "whole",
+          "site": "new"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M32B.1",
+    "split": "development",
+    "thread": "M32B",
+    "topic": "Relocation",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S1"
+        },
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M32B.2",
+    "split": "development",
+    "thread": "M32B",
+    "topic": "Relocation",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M33A.1",
+    "split": "development",
+    "thread": "M33A",
+    "topic": "Instruction or background",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M33A.2",
+    "split": "development",
+    "thread": "M33A",
+    "topic": "Instruction or background",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M33B.1",
+    "split": "development",
+    "thread": "M33B",
+    "topic": "Instruction or background",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M34A.1",
+    "split": "development",
+    "thread": "M34A",
+    "topic": "Instruction or background",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M34A.2",
+    "split": "development",
+    "thread": "M34A",
+    "topic": "Instruction or background",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "income",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M2.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M34B.1",
+    "split": "development",
+    "thread": "M34B",
+    "topic": "Instruction or background",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "hold"
+    }
+  },
+  {
+    "id": "M35A.1",
+    "split": "development",
+    "thread": "M35A",
+    "topic": "Instruction or background",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M35B.1",
+    "split": "development",
+    "thread": "M35B",
+    "topic": "Instruction or background",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "whole",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M35B.2",
+    "split": "development",
+    "thread": "M35B",
+    "topic": "Instruction or background",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M36A.1",
+    "split": "development",
+    "thread": "M36A",
+    "topic": "Instruction or background",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S3"
+        }
+      ],
+      "optional": [
+        "M1.1"
+      ],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M36A.2",
+    "split": "development",
+    "thread": "M36A",
+    "topic": "Instruction or background",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "hold"
+    }
+  },
+  {
+    "id": "M36B.1",
+    "split": "development",
+    "thread": "M36B",
+    "topic": "Instruction or background",
+    "truth": {
+      "edits": [],
+      "optional": [
+        "M1.1"
+      ],
+      "required": [
+        "M1.2"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M37A.1",
+    "split": "development",
+    "thread": "M37A",
+    "topic": "Missing referent",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "M37A.2",
+    "split": "development",
+    "thread": "M37A",
+    "topic": "Missing referent",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M37B.1",
+    "split": "development",
+    "thread": "M37B",
+    "topic": "Missing referent",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M38A.1",
+    "split": "development",
+    "thread": "M38A",
+    "topic": "Missing referent",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "M38B.1",
+    "split": "development",
+    "thread": "M38B",
+    "topic": "Missing referent",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M38B.2",
+    "split": "development",
+    "thread": "M38B",
+    "topic": "Missing referent",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M2.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M38B.3",
+    "split": "development",
+    "thread": "M38B",
+    "topic": "Missing referent",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M3.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M39A.1",
+    "split": "development",
+    "thread": "M39A",
+    "topic": "Missing referent",
+    "truth": {
+      "edits": [],
+      "optional": [
+        "M1.1"
+      ],
+      "required": [
+        "M1.2"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "M39A.2",
+    "split": "development",
+    "thread": "M39A",
+    "topic": "Missing referent",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M39B.1",
+    "split": "development",
+    "thread": "M39B",
+    "topic": "Missing referent",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "contents",
+          "site": "S1"
+        }
+      ],
+      "optional": [
+        "M1.1"
+      ],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M40A.1",
+    "split": "development",
+    "thread": "M40A",
+    "topic": "Missing referent",
+    "truth": {
+      "edits": [
+        {
+          "action": "add",
+          "component": "whole",
+          "site": "new"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M40B.1",
+    "split": "development",
+    "thread": "M40B",
+    "topic": "Missing referent",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "M40B.2",
+    "split": "development",
+    "thread": "M40B",
+    "topic": "Missing referent",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M41A.1",
+    "split": "validation",
+    "thread": "M41A",
+    "topic": "Indirect and shorthand",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M41A.2",
+    "split": "validation",
+    "thread": "M41A",
+    "topic": "Indirect and shorthand",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M41B.1",
+    "split": "validation",
+    "thread": "M41B",
+    "topic": "Indirect and shorthand",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S2"
+        },
+        {
+          "action": "remove",
+          "component": "income",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M42A.1",
+    "split": "validation",
+    "thread": "M42A",
+    "topic": "Indirect and shorthand",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        }
+      ],
+      "optional": [
+        "M1.1"
+      ],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M42B.1",
+    "split": "validation",
+    "thread": "M42B",
+    "topic": "Indirect and shorthand",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [
+        "M1.1"
+      ],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M42B.2",
+    "split": "validation",
+    "thread": "M42B",
+    "topic": "Indirect and shorthand",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M43A.1",
+    "split": "validation",
+    "thread": "M43A",
+    "topic": "Indirect and shorthand",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "M43A.2",
+    "split": "validation",
+    "thread": "M43A",
+    "topic": "Indirect and shorthand",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "hold"
+    }
+  },
+  {
+    "id": "M43B.1",
+    "split": "validation",
+    "thread": "M43B",
+    "topic": "Indirect and shorthand",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M44A.1",
+    "split": "validation",
+    "thread": "M44A",
+    "topic": "Indirect and shorthand",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "income",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M44B.1",
+    "split": "validation",
+    "thread": "M44B",
+    "topic": "Indirect and shorthand",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "contents",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M44B.2",
+    "split": "validation",
+    "thread": "M44B",
+    "topic": "Indirect and shorthand",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "income",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M45A.1",
+    "split": "validation",
+    "thread": "M45A",
+    "topic": "Indirect and shorthand",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S3"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M45B.1",
+    "split": "validation",
+    "thread": "M45B",
+    "topic": "Indirect and shorthand",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S3"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M45B.2",
+    "split": "validation",
+    "thread": "M45B",
+    "topic": "Indirect and shorthand",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M46A.1",
+    "split": "validation",
+    "thread": "M46A",
+    "topic": "Quoted instructions and attachments",
+    "truth": {
+      "edits": [],
+      "optional": [
+        "M1.1"
+      ],
+      "required": [
+        "M1.2"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M46A.2",
+    "split": "validation",
+    "thread": "M46A",
+    "topic": "Quoted instructions and attachments",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "M46B.1",
+    "split": "validation",
+    "thread": "M46B",
+    "topic": "Quoted instructions and attachments",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [
+        "M1.1"
+      ],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M47A.1",
+    "split": "validation",
+    "thread": "M47A",
+    "topic": "Quoted instructions and attachments",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S3"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.3"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M47A.2",
+    "split": "validation",
+    "thread": "M47A",
+    "topic": "Quoted instructions and attachments",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M47B.1",
+    "split": "validation",
+    "thread": "M47B",
+    "topic": "Quoted instructions and attachments",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.3"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M48A.1",
+    "split": "validation",
+    "thread": "M48A",
+    "topic": "Quoted instructions and attachments",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M48B.1",
+    "split": "validation",
+    "thread": "M48B",
+    "topic": "Quoted instructions and attachments",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M48B.2",
+    "split": "validation",
+    "thread": "M48B",
+    "topic": "Quoted instructions and attachments",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M49A.1",
+    "split": "validation",
+    "thread": "M49A",
+    "topic": "Quoted instructions and attachments",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S2"
+        }
+      ],
+      "optional": [
+        "M1.1"
+      ],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "M49A.2",
+    "split": "validation",
+    "thread": "M49A",
+    "topic": "Quoted instructions and attachments",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "M49B.1",
+    "split": "validation",
+    "thread": "M49B",
+    "topic": "Quoted instructions and attachments",
+    "truth": {
+      "edits": [],
+      "optional": [
+        "M1.1"
+      ],
+      "required": [
+        "M1.2"
+      ],
+      "status": "hold"
+    }
+  },
+  {
+    "id": "M50A.1",
+    "split": "validation",
+    "thread": "M50A",
+    "topic": "Quoted instructions and attachments",
+    "truth": {
+      "edits": [],
+      "optional": [
+        "M1.1"
+      ],
+      "required": [
+        "M1.2"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "M50A.2",
+    "split": "validation",
+    "thread": "M50A",
+    "topic": "Quoted instructions and attachments",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "M50B.1",
+    "split": "validation",
+    "thread": "M50B",
+    "topic": "Quoted instructions and attachments",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [
+        "M1.1"
+      ],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S01A",
+    "split": "subject",
+    "thread": "S01A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S01B",
+    "split": "subject",
+    "thread": "S01B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S02A",
+    "split": "subject",
+    "thread": "S02A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "S02B",
+    "split": "subject",
+    "thread": "S02B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S03A",
+    "split": "subject",
+    "thread": "S03A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "income",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S03B",
+    "split": "subject",
+    "thread": "S03B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "contents",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S04A",
+    "split": "subject",
+    "thread": "S04A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "hold"
+    }
+  },
+  {
+    "id": "S04B",
+    "split": "subject",
+    "thread": "S04B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "S05A",
+    "split": "subject",
+    "thread": "S05A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S05B",
+    "split": "subject",
+    "thread": "S05B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S3"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S06A",
+    "split": "subject",
+    "thread": "S06A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "building",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S06B",
+    "split": "subject",
+    "thread": "S06B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "S07A",
+    "split": "subject",
+    "thread": "S07A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "other"
+    }
+  },
+  {
+    "id": "S07B",
+    "split": "subject",
+    "thread": "S07B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S08A",
+    "split": "subject",
+    "thread": "S08A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "S08B",
+    "split": "subject",
+    "thread": "S08B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S3"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S09A",
+    "split": "subject",
+    "thread": "S09A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S09B",
+    "split": "subject",
+    "thread": "S09B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "S10A",
+    "split": "subject",
+    "thread": "S10A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "add",
+          "component": "whole",
+          "site": "new"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S10B",
+    "split": "subject",
+    "thread": "S10B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        },
+        {
+          "action": "add",
+          "component": "whole",
+          "site": "new"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S11A",
+    "split": "subject",
+    "thread": "S11A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S2"
+        },
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S11B",
+    "split": "subject",
+    "thread": "S11B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "S12A",
+    "split": "subject",
+    "thread": "S12A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "hold"
+    }
+  },
+  {
+    "id": "S12B",
+    "split": "subject",
+    "thread": "S12B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "S13A",
+    "split": "subject",
+    "thread": "S13A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S13B",
+    "split": "subject",
+    "thread": "S13B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S14A",
+    "split": "subject",
+    "thread": "S14A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S14B",
+    "split": "subject",
+    "thread": "S14B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S15A",
+    "split": "subject",
+    "thread": "S15A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S15B",
+    "split": "subject",
+    "thread": "S15B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S16A",
+    "split": "subject",
+    "thread": "S16A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S16B",
+    "split": "subject",
+    "thread": "S16B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S17A",
+    "split": "subject",
+    "thread": "S17A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "income",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S17B",
+    "split": "subject",
+    "thread": "S17B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "income",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S18A",
+    "split": "subject",
+    "thread": "S18A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S1"
+        },
+        {
+          "action": "remove",
+          "component": "income",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S18B",
+    "split": "subject",
+    "thread": "S18B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S19A",
+    "split": "subject",
+    "thread": "S19A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "S19B",
+    "split": "subject",
+    "thread": "S19B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "contents",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S20A",
+    "split": "subject",
+    "thread": "S20A",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S20B",
+    "split": "subject",
+    "thread": "S20B",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.S"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S21C",
+    "split": "subject",
+    "thread": "S21C",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "S22C",
+    "split": "subject",
+    "thread": "S22C",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "S23C",
+    "split": "subject",
+    "thread": "S23C",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S24C",
+    "split": "subject",
+    "thread": "S24C",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "same"
+    }
+  },
+  {
+    "id": "S25C",
+    "split": "subject",
+    "thread": "S25C",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "unclear"
+    }
+  },
+  {
+    "id": "S26C",
+    "split": "subject",
+    "thread": "S26C",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "income",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    }
+  },
+  {
+    "id": "S27C",
+    "split": "subject",
+    "thread": "S27C",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "hold"
+    }
+  },
+  {
+    "id": "S28C",
+    "split": "subject",
+    "thread": "S28C",
+    "topic": "Subject test",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "other"
+    }
+  }
+]

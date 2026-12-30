@@ -1,0 +1,12 @@
+{
+  "tests/fixtures/unrecorded.zip": "480552a53ed8b104a8acb72b1e63eff10d0c9a401698ee5432253f13b3101401",
+  "tests/fixtures/unrecorded.json": "19ff6a7c6e2422c9fb996ede3125ac8ec187b008d8ad47ce888698855b872523",
+  "domain/model.ts": "326af3a075fdcf6cd32bc801def035191ea516006fc3214670c23cea41b3eac7",
+  "domain/scope.ts": "8a55af6d838bfaad70ce14e09f34ea21fe52ae144740da7e5d842e8a20d948dd",
+  "server/language.ts": "5ecdef1ff5c49b7e963fb7e3c8f0c12d9102661032e6797d789374a1a5aacc55",
+  "server/mail.ts": "ede2ff9f4759a403bf0368700b5a46ef27cfeb83508294fcc26798db13f4c40e",
+  "server/analysis.ts": "5a083c0337f94af9281db8dd1cce3664bcc373c6ce6011afc573416c8cc3c25a",
+  "server/pdf.ts": "d188107f5ddcd65d6cc044557bb57db0e90066c8c61cdfa3153221cba6e97137",
+  "server/workbook.ts": "8cbdd514732a6667f5cab0a8037605a4809e52bcf0a9c54c7d5ece3a496b79a5",
+  "server/workflow.ts": "b513eeb25813d04f463fa7405ce93eb96a28231af7a0748afa32df31bcff1032"
+}

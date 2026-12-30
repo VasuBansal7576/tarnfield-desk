@@ -1,0 +1,518 @@
+[
+  {
+    "id": "M51A.1",
+    "thread": "M51A",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "same"
+    },
+    "topic": "Contingencies and alternates"
+  },
+  {
+    "id": "M51B.1",
+    "thread": "M51B",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    },
+    "topic": "Contingencies and alternates"
+  },
+  {
+    "id": "M51B.2",
+    "thread": "M51B",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "other"
+    },
+    "topic": "Contingencies and alternates"
+  },
+  {
+    "id": "M52A.1",
+    "thread": "M52A",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "other"
+    },
+    "topic": "Contingencies and alternates"
+  },
+  {
+    "id": "M52A.2",
+    "thread": "M52A",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "same"
+    },
+    "topic": "Contingencies and alternates"
+  },
+  {
+    "id": "M52B.1",
+    "thread": "M52B",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    },
+    "topic": "Contingencies and alternates"
+  },
+  {
+    "id": "M53A.1",
+    "thread": "M53A",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "unclear"
+    },
+    "topic": "Contingencies and alternates"
+  },
+  {
+    "id": "M53A.2",
+    "thread": "M53A",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "building",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "change"
+    },
+    "topic": "Contingencies and alternates"
+  },
+  {
+    "id": "M53B.1",
+    "thread": "M53B",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "building",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    },
+    "topic": "Contingencies and alternates"
+  },
+  {
+    "id": "M54A.1",
+    "thread": "M54A",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "same"
+    },
+    "topic": "Contingencies and alternates"
+  },
+  {
+    "id": "M54B.1",
+    "thread": "M54B",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "unclear"
+    },
+    "topic": "Contingencies and alternates"
+  },
+  {
+    "id": "M54B.2",
+    "thread": "M54B",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "change"
+    },
+    "topic": "Contingencies and alternates"
+  },
+  {
+    "id": "M55A.1",
+    "thread": "M55A",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "income",
+          "site": "S3"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    },
+    "topic": "Contingencies and alternates"
+  },
+  {
+    "id": "M55A.2",
+    "thread": "M55A",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "hold"
+    },
+    "topic": "Contingencies and alternates"
+  },
+  {
+    "id": "M55B.1",
+    "thread": "M55B",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "same"
+    },
+    "topic": "Contingencies and alternates"
+  },
+  {
+    "id": "M56A.1",
+    "thread": "M56A",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    },
+    "topic": "Multi-location and entity"
+  },
+  {
+    "id": "M56A.2",
+    "thread": "M56A",
+    "truth": {
+      "edits": [
+        {
+          "action": "add",
+          "component": "contents",
+          "site": "new"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "change"
+    },
+    "topic": "Multi-location and entity"
+  },
+  {
+    "id": "M56B.1",
+    "thread": "M56B",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "other"
+    },
+    "topic": "Multi-location and entity"
+  },
+  {
+    "id": "M57A.1",
+    "thread": "M57A",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "contents",
+          "site": "S1"
+        },
+        {
+          "action": "remove",
+          "component": "contents",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    },
+    "topic": "Multi-location and entity"
+  },
+  {
+    "id": "M57B.1",
+    "thread": "M57B",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "contents",
+          "site": "S2"
+        },
+        {
+          "action": "remove",
+          "component": "contents",
+          "site": "S3"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    },
+    "topic": "Multi-location and entity"
+  },
+  {
+    "id": "M57B.2",
+    "thread": "M57B",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "other"
+    },
+    "topic": "Multi-location and entity"
+  },
+  {
+    "id": "M58A.1",
+    "thread": "M58A",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S4"
+        },
+        {
+          "action": "revise",
+          "component": "income",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    },
+    "topic": "Multi-location and entity"
+  },
+  {
+    "id": "M58A.2",
+    "thread": "M58A",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "unclear"
+    },
+    "topic": "Multi-location and entity"
+  },
+  {
+    "id": "M58B.1",
+    "thread": "M58B",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        },
+        {
+          "action": "revise",
+          "component": "income",
+          "site": "S4"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    },
+    "topic": "Multi-location and entity"
+  },
+  {
+    "id": "M59A.1",
+    "thread": "M59A",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "contents",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    },
+    "topic": "Multi-location and entity"
+  },
+  {
+    "id": "M59B.1",
+    "thread": "M59B",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "contents",
+          "site": "S1"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M1.1"
+      ],
+      "status": "change"
+    },
+    "topic": "Multi-location and entity"
+  },
+  {
+    "id": "M59B.2",
+    "thread": "M59B",
+    "truth": {
+      "edits": [
+        {
+          "action": "revise",
+          "component": "building",
+          "site": "S2"
+        }
+      ],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "change"
+    },
+    "topic": "Multi-location and entity"
+  },
+  {
+    "id": "M60A.1",
+    "thread": "M60A",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S2"
+        }
+      ],
+      "optional": [
+        "M1.1"
+      ],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    },
+    "topic": "Multi-location and entity"
+  },
+  {
+    "id": "M60A.2",
+    "thread": "M60A",
+    "truth": {
+      "edits": [],
+      "optional": [],
+      "required": [
+        "M2.1"
+      ],
+      "status": "same"
+    },
+    "topic": "Multi-location and entity"
+  },
+  {
+    "id": "M60B.1",
+    "thread": "M60B",
+    "truth": {
+      "edits": [
+        {
+          "action": "remove",
+          "component": "whole",
+          "site": "S1"
+        }
+      ],
+      "optional": [
+        "M1.1"
+      ],
+      "required": [
+        "M1.2"
+      ],
+      "status": "change"
+    },
+    "topic": "Multi-location and entity"
+  }
+]

@@ -1,0 +1,483 @@
+[
+  {
+    "event": "T01",
+    "prior": null,
+    "insured": "Maple Wharf Supply",
+    "application_usd": 9000000,
+    "site_a_usd": 7000000,
+    "site_b_usd": 5000000,
+    "schedule_usd": 12000000,
+    "resolved_tiv_usd": null,
+    "claims_years": 5,
+    "claims_issued": "2026-12-15",
+    "observations": [
+      "conflicting_values"
+    ],
+    "minimum_quote_role": null,
+    "next_step": "draft_clarification",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": "claims.pdf#p1"
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T01a",
+    "prior": "T01",
+    "insured": "Maple Wharf Supply",
+    "application_usd": 12000000,
+    "site_a_usd": 7000000,
+    "site_b_usd": 5000000,
+    "schedule_usd": 12000000,
+    "resolved_tiv_usd": 12000000,
+    "claims_years": 5,
+    "claims_issued": "2026-12-15",
+    "observations": [],
+    "minimum_quote_role": "senior",
+    "next_step": "prepare_review",
+    "sources": {
+      "application": "application-v2.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": "claims.pdf#p1"
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T01b",
+    "prior": "T01",
+    "insured": "Maple Wharf Supply",
+    "application_usd": 9000000,
+    "site_a_usd": 4000000,
+    "site_b_usd": 5000000,
+    "schedule_usd": 9000000,
+    "resolved_tiv_usd": 9000000,
+    "claims_years": 5,
+    "claims_issued": "2026-12-15",
+    "observations": [],
+    "minimum_quote_role": "underwriter",
+    "next_step": "prepare_review",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations-v2.xlsx#Locations!E6",
+      "site_b": "locations-v2.xlsx#Locations!E7",
+      "claims": "claims.pdf#p1"
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T02",
+    "prior": null,
+    "insured": "Quarry Lane Goods",
+    "application_usd": 10000000,
+    "site_a_usd": 3750000,
+    "site_b_usd": 6250000,
+    "schedule_usd": 10000000,
+    "resolved_tiv_usd": 10000000,
+    "claims_years": 5,
+    "claims_issued": "2026-12-15",
+    "observations": [],
+    "minimum_quote_role": "underwriter",
+    "next_step": "prepare_review",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": "claims.pdf#p1"
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T03",
+    "prior": null,
+    "insured": "Harbor Loom Trading",
+    "application_usd": 10000001,
+    "site_a_usd": 3750000,
+    "site_b_usd": 6250001,
+    "schedule_usd": 10000001,
+    "resolved_tiv_usd": 10000001,
+    "claims_years": 5,
+    "claims_issued": "2026-12-15",
+    "observations": [],
+    "minimum_quote_role": "senior",
+    "next_step": "prepare_review",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": "claims.pdf#p1"
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T04",
+    "prior": null,
+    "insured": "Morrowfield Stores",
+    "application_usd": 50000000,
+    "site_a_usd": 32000000,
+    "site_b_usd": 18000000,
+    "schedule_usd": 50000000,
+    "resolved_tiv_usd": 50000000,
+    "claims_years": 5,
+    "claims_issued": "2026-12-15",
+    "observations": [],
+    "minimum_quote_role": "senior",
+    "next_step": "prepare_review",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": "claims.pdf#p1"
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T05",
+    "prior": null,
+    "insured": "Lakebury Materials",
+    "application_usd": 50000001,
+    "site_a_usd": 32000000,
+    "site_b_usd": 18000001,
+    "schedule_usd": 50000001,
+    "resolved_tiv_usd": 50000001,
+    "claims_years": 5,
+    "claims_issued": "2026-12-15",
+    "observations": [],
+    "minimum_quote_role": "chief",
+    "next_step": "prepare_review",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": "claims.pdf#p1"
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T06",
+    "prior": null,
+    "insured": "Elmcraft Supply",
+    "application_usd": 30000000,
+    "site_a_usd": 19000000,
+    "site_b_usd": 11000000,
+    "schedule_usd": 30000000,
+    "resolved_tiv_usd": 30000000,
+    "claims_years": 5,
+    "claims_issued": "2026-12-15",
+    "observations": [],
+    "minimum_quote_role": "senior",
+    "next_step": "prepare_review",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": "claims.pdf#p1"
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T07",
+    "prior": null,
+    "insured": "Juniper Kiln Works",
+    "application_usd": 2000000,
+    "site_a_usd": 1250000,
+    "site_b_usd": 750000,
+    "schedule_usd": 2000000,
+    "resolved_tiv_usd": 2000000,
+    "claims_years": 5,
+    "claims_issued": "2026-12-15",
+    "observations": [
+      "industry_exception"
+    ],
+    "minimum_quote_role": null,
+    "next_step": "flag_referral",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": "claims.pdf#p1"
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T08",
+    "prior": null,
+    "insured": "Mallow Office Goods",
+    "application_usd": 4000000,
+    "site_a_usd": 2400000,
+    "site_b_usd": 1600000,
+    "schedule_usd": 4000000,
+    "resolved_tiv_usd": 4000000,
+    "claims_years": 5,
+    "claims_issued": "2026-10-01",
+    "observations": [],
+    "minimum_quote_role": "underwriter",
+    "next_step": "prepare_review",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": "claims.pdf#p1"
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T09",
+    "prior": null,
+    "insured": "Mossmere Stationery",
+    "application_usd": 4000000,
+    "site_a_usd": 2400000,
+    "site_b_usd": 1600000,
+    "schedule_usd": 4000000,
+    "resolved_tiv_usd": 4000000,
+    "claims_years": 5,
+    "claims_issued": "2026-09-30",
+    "observations": [
+      "stale_history"
+    ],
+    "minimum_quote_role": null,
+    "next_step": "draft_clarification",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": "claims.pdf#p1"
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T10",
+    "prior": null,
+    "insured": "Faraday Paper Co",
+    "application_usd": 4000000,
+    "site_a_usd": 2400000,
+    "site_b_usd": 1600000,
+    "schedule_usd": 4000000,
+    "resolved_tiv_usd": 4000000,
+    "claims_years": 4,
+    "claims_issued": "2026-12-15",
+    "observations": [
+      "short_history"
+    ],
+    "minimum_quote_role": null,
+    "next_step": "draft_clarification",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": "claims.pdf#p1"
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T11",
+    "prior": null,
+    "insured": "Byway Home Goods",
+    "application_usd": 4000000,
+    "site_a_usd": 2400000,
+    "site_b_usd": 1600000,
+    "schedule_usd": 4000000,
+    "resolved_tiv_usd": 4000000,
+    "claims_years": null,
+    "claims_issued": null,
+    "observations": [
+      "missing_history"
+    ],
+    "minimum_quote_role": null,
+    "next_step": "draft_clarification",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": null
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T12",
+    "prior": null,
+    "insured": "Summit Pine Retail",
+    "application_usd": 4000000,
+    "site_a_usd": 2400000,
+    "site_b_usd": 1600000,
+    "schedule_usd": 4000000,
+    "resolved_tiv_usd": 4000000,
+    "claims_years": 5,
+    "claims_issued": "2026-12-15",
+    "observations": [
+      "missing_construction"
+    ],
+    "minimum_quote_role": null,
+    "next_step": "draft_clarification",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": "claims.pdf#p1"
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T13",
+    "prior": null,
+    "insured": "Dawn Birch Supply",
+    "application_usd": 2000000,
+    "site_a_usd": 1250000,
+    "site_b_usd": 750000,
+    "schedule_usd": 2000000,
+    "resolved_tiv_usd": 2000000,
+    "claims_years": 5,
+    "claims_issued": "2026-12-15",
+    "observations": [
+      "building_exception"
+    ],
+    "minimum_quote_role": null,
+    "next_step": "flag_referral",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": "claims.pdf#p1"
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T14",
+    "prior": null,
+    "insured": "Fernstead Supply",
+    "application_usd": 2000000,
+    "site_a_usd": 1250000,
+    "site_b_usd": 750000,
+    "schedule_usd": 2000000,
+    "resolved_tiv_usd": 2000000,
+    "claims_years": 5,
+    "claims_issued": "2026-12-15",
+    "observations": [
+      "state_exception"
+    ],
+    "minimum_quote_role": null,
+    "next_step": "flag_referral",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": "claims.pdf#p1"
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T15",
+    "prior": null,
+    "insured": "Cairn Atlas Supplies",
+    "application_usd": 6000000,
+    "site_a_usd": 3100000,
+    "site_b_usd": 2900000,
+    "schedule_usd": 6000000,
+    "resolved_tiv_usd": 6000000,
+    "claims_years": null,
+    "claims_issued": null,
+    "observations": [
+      "missing_construction",
+      "missing_history"
+    ],
+    "minimum_quote_role": null,
+    "next_step": "draft_clarification",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": null
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T16",
+    "prior": null,
+    "insured": "Brookfield Exchange",
+    "application_usd": 9600000,
+    "site_a_usd": 6200000,
+    "site_b_usd": 3400000,
+    "schedule_usd": 9600000,
+    "resolved_tiv_usd": 9600000,
+    "claims_years": 5,
+    "claims_issued": "2026-12-15",
+    "observations": [],
+    "minimum_quote_role": "underwriter",
+    "next_step": "prepare_review",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": "claims.pdf#p1"
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T17",
+    "prior": null,
+    "insured": "Wye Cross Wholesale",
+    "application_usd": 7500000,
+    "site_a_usd": 4100000,
+    "site_b_usd": 3400000,
+    "schedule_usd": 7500000,
+    "resolved_tiv_usd": 7500000,
+    "claims_years": 5,
+    "claims_issued": "2026-12-15",
+    "observations": [],
+    "minimum_quote_role": "underwriter",
+    "next_step": "prepare_review",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": "claims.pdf#p1"
+    },
+    "decision": null,
+    "messages_sent": 0
+  },
+  {
+    "event": "T18",
+    "prior": null,
+    "insured": "Saltwood Trading",
+    "application_usd": 9700000,
+    "site_a_usd": 5700000,
+    "site_b_usd": null,
+    "schedule_usd": null,
+    "resolved_tiv_usd": null,
+    "claims_years": 5,
+    "claims_issued": "2026-12-15",
+    "observations": [
+      "missing_location_value"
+    ],
+    "minimum_quote_role": null,
+    "next_step": "draft_clarification",
+    "sources": {
+      "application": "application.pdf#p1",
+      "site_a": "locations.xlsx#Locations!E6",
+      "site_b": "locations.xlsx#Locations!E7",
+      "claims": "claims.pdf#p1"
+    },
+    "decision": null,
+    "messages_sent": 0
+  }
+]

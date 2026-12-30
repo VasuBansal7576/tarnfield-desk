@@ -1,0 +1,446 @@
+{
+  "total": {
+    "events": 30,
+    "meaning": 6,
+    "strict": 6,
+    "requiresCheck": 21,
+    "flagged": 20,
+    "withheld": 21,
+    "other": 9,
+    "otherFlagged": 5
+  },
+  "results": [
+    {
+      "id": "M51A.1",
+      "topic": "Contingencies and alternates",
+      "expected": "same",
+      "actual": "other",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": false,
+      "languageFlag": false,
+      "valueWithheld": true,
+      "reasons": [
+        "old_period"
+      ]
+    },
+    {
+      "id": "M51B.1",
+      "topic": "Contingencies and alternates",
+      "expected": "change",
+      "actual": "manual",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "old_period",
+        "scope"
+      ]
+    },
+    {
+      "id": "M51B.2",
+      "topic": "Contingencies and alternates",
+      "expected": "other",
+      "actual": "manual",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": false,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "old_period",
+        "scope"
+      ]
+    },
+    {
+      "id": "M52A.1",
+      "topic": "Contingencies and alternates",
+      "expected": "other",
+      "actual": "manual",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": false,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "scope"
+      ]
+    },
+    {
+      "id": "M52A.2",
+      "topic": "Contingencies and alternates",
+      "expected": "same",
+      "actual": "other",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": false,
+      "languageFlag": false,
+      "valueWithheld": true,
+      "reasons": [
+        "scope"
+      ]
+    },
+    {
+      "id": "M52B.1",
+      "topic": "Contingencies and alternates",
+      "expected": "change",
+      "actual": "unclear",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "scope"
+      ]
+    },
+    {
+      "id": "M53A.1",
+      "topic": "Contingencies and alternates",
+      "expected": "unclear",
+      "actual": "unclear",
+      "correctMeaning": true,
+      "strict": true,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "conflict",
+        "scope"
+      ]
+    },
+    {
+      "id": "M53A.2",
+      "topic": "Contingencies and alternates",
+      "expected": "change",
+      "actual": "manual",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "conflict",
+        "scope"
+      ]
+    },
+    {
+      "id": "M53B.1",
+      "topic": "Contingencies and alternates",
+      "expected": "change",
+      "actual": "unclear",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "conflict",
+        "scope"
+      ]
+    },
+    {
+      "id": "M54A.1",
+      "topic": "Contingencies and alternates",
+      "expected": "same",
+      "actual": "unclear",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": false,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "scope"
+      ]
+    },
+    {
+      "id": "M54B.1",
+      "topic": "Contingencies and alternates",
+      "expected": "unclear",
+      "actual": "manual",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "scope"
+      ]
+    },
+    {
+      "id": "M54B.2",
+      "topic": "Contingencies and alternates",
+      "expected": "change",
+      "actual": "unclear",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "scope"
+      ]
+    },
+    {
+      "id": "M55A.1",
+      "topic": "Contingencies and alternates",
+      "expected": "change",
+      "actual": "unclear",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "wrong_entity",
+        "scope"
+      ]
+    },
+    {
+      "id": "M55A.2",
+      "topic": "Contingencies and alternates",
+      "expected": "hold",
+      "actual": "manual",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "wrong_entity",
+        "scope"
+      ]
+    },
+    {
+      "id": "M55B.1",
+      "topic": "Contingencies and alternates",
+      "expected": "same",
+      "actual": "manual",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": false,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "wrong_entity",
+        "scope"
+      ]
+    },
+    {
+      "id": "M56A.1",
+      "topic": "Multi-location and entity",
+      "expected": "change",
+      "actual": "change",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "scope"
+      ]
+    },
+    {
+      "id": "M56A.2",
+      "topic": "Multi-location and entity",
+      "expected": "change",
+      "actual": "manual",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "scope"
+      ]
+    },
+    {
+      "id": "M56B.1",
+      "topic": "Multi-location and entity",
+      "expected": "other",
+      "actual": "other",
+      "correctMeaning": true,
+      "strict": true,
+      "requiresCheck": false,
+      "languageFlag": false,
+      "valueWithheld": false,
+      "reasons": []
+    },
+    {
+      "id": "M57A.1",
+      "topic": "Multi-location and entity",
+      "expected": "change",
+      "actual": "unclear",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "scope"
+      ]
+    },
+    {
+      "id": "M57B.1",
+      "topic": "Multi-location and entity",
+      "expected": "change",
+      "actual": "unclear",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "scope"
+      ]
+    },
+    {
+      "id": "M57B.2",
+      "topic": "Multi-location and entity",
+      "expected": "other",
+      "actual": "manual",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": false,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "scope"
+      ]
+    },
+    {
+      "id": "M58A.1",
+      "topic": "Multi-location and entity",
+      "expected": "change",
+      "actual": "unclear",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "scope_history",
+        "scope"
+      ]
+    },
+    {
+      "id": "M58A.2",
+      "topic": "Multi-location and entity",
+      "expected": "unclear",
+      "actual": "manual",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "scope_history",
+        "scope"
+      ]
+    },
+    {
+      "id": "M58B.1",
+      "topic": "Multi-location and entity",
+      "expected": "change",
+      "actual": "unclear",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "scope_history",
+        "scope"
+      ]
+    },
+    {
+      "id": "M59A.1",
+      "topic": "Multi-location and entity",
+      "expected": "change",
+      "actual": "change",
+      "correctMeaning": true,
+      "strict": true,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "scope"
+      ]
+    },
+    {
+      "id": "M59B.1",
+      "topic": "Multi-location and entity",
+      "expected": "change",
+      "actual": "change",
+      "correctMeaning": true,
+      "strict": true,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "scope"
+      ]
+    },
+    {
+      "id": "M59B.2",
+      "topic": "Multi-location and entity",
+      "expected": "change",
+      "actual": "other",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": true,
+      "languageFlag": false,
+      "valueWithheld": true,
+      "reasons": [
+        "scope"
+      ]
+    },
+    {
+      "id": "M60A.1",
+      "topic": "Multi-location and entity",
+      "expected": "change",
+      "actual": "change",
+      "correctMeaning": true,
+      "strict": true,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "missing_construction",
+        "scope"
+      ]
+    },
+    {
+      "id": "M60A.2",
+      "topic": "Multi-location and entity",
+      "expected": "same",
+      "actual": "other",
+      "correctMeaning": false,
+      "strict": false,
+      "requiresCheck": false,
+      "languageFlag": false,
+      "valueWithheld": true,
+      "reasons": [
+        "missing_construction",
+        "scope"
+      ]
+    },
+    {
+      "id": "M60B.1",
+      "topic": "Multi-location and entity",
+      "expected": "change",
+      "actual": "change",
+      "correctMeaning": true,
+      "strict": true,
+      "requiresCheck": true,
+      "languageFlag": true,
+      "valueWithheld": true,
+      "reasons": [
+        "missing_construction",
+        "scope"
+      ]
+    }
+  ]
+}
