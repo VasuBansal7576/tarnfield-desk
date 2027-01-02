@@ -1,0 +1,1973 @@
+{
+  "total": {
+    "messages": 218,
+    "threads": 148,
+    "differentReading": 218,
+    "differentMove": 38,
+    "differentAnalysis": 218
+  },
+  "rows": [
+    {
+      "id": "M01A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M01A.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M01A.3",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M01A.4",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M01B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M02A.1",
+      "move": "handoff",
+      "changed": "handoff",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M02B.1",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M02B.2",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M02B.3",
+      "move": "versions",
+      "changed": "versions",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M03A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M03A.2",
+      "move": "versions",
+      "changed": "versions",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M03A.3",
+      "move": "versions",
+      "changed": "versions",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M03B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M04A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M04B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M04B.2",
+      "move": "reply",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M04B.3",
+      "move": "reply",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M04B.4",
+      "move": "reply",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M05A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M05A.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M05A.3",
+      "move": "versions",
+      "changed": "versions",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M05A.4",
+      "move": "versions",
+      "changed": "versions",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M05B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M06A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M06B.1",
+      "move": "handoff",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M06B.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M07A.1",
+      "move": "handoff",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M07A.2",
+      "move": "handoff",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M07B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M08A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M08B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M08B.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M08B.3",
+      "move": "versions",
+      "changed": "versions",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M09A.1",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M09A.2",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M09B.1",
+      "move": "handoff",
+      "changed": "handoff",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M10A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M10B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M10B.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M11A.1",
+      "move": "handoff",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M11A.2",
+      "move": "reply",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M11A.3",
+      "move": "reply",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M11B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M12A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M12B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M12B.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M13A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M13B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M13B.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M13B.3",
+      "move": "versions",
+      "changed": "versions",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M13B.4",
+      "move": "versions",
+      "changed": "versions",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M14A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M14A.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M14B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M15A.1",
+      "move": "handoff",
+      "changed": "handoff",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M15B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M15B.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M16A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M16A.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M16B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M17A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M17B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M17B.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M17B.3",
+      "move": "versions",
+      "changed": "versions",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M18A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M18A.2",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M18B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M19A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M19B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M19B.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M19B.3",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M20A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M20A.2",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M20B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M21A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M21B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M21B.2",
+      "move": "draft",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M22A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M22A.2",
+      "move": "draft",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M22B.1",
+      "move": "handoff",
+      "changed": "handoff",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M23A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M23B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M23B.2",
+      "move": "reply",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M24A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M24A.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M24B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M25A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M25A.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M25A.3",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M25A.4",
+      "move": "versions",
+      "changed": "versions",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M25B.1",
+      "move": "handoff",
+      "changed": "handoff",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M26A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M26B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M26B.2",
+      "move": "versions",
+      "changed": "versions",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M27A.1",
+      "move": "reply",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M27A.2",
+      "move": "reply",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M27A.3",
+      "move": "reply",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M27A.4",
+      "move": "reply",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M27B.1",
+      "move": "handoff",
+      "changed": "handoff",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M28A.1",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M28B.1",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M28B.2",
+      "move": "versions",
+      "changed": "versions",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M29A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M29B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M29B.2",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M30A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M30A.2",
+      "move": "versions",
+      "changed": "versions",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M30B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M31A.1",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M31A.2",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M31A.3",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M31B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M32A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M32B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M32B.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M33A.1",
+      "move": "handoff",
+      "changed": "handoff",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M33A.2",
+      "move": "handoff",
+      "changed": "handoff",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M33B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M34A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M34A.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M34B.1",
+      "move": "reply",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M35A.1",
+      "move": "handoff",
+      "changed": "handoff",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M35B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M35B.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M36A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M36A.2",
+      "move": "reply",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M36B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M37A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M37A.2",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M37B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M38A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M38B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M38B.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M38B.3",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M39A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M39A.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M39B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M40A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M40B.1",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M40B.2",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M41A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M41A.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M41B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M42A.1",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M42B.1",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M42B.2",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M43A.1",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M43A.2",
+      "move": "reply",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M43B.1",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M44A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M44B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M44B.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M45A.1",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M45B.1",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M45B.2",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M46A.1",
+      "move": "handoff",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M46A.2",
+      "move": "draft",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M46B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M47A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M47A.2",
+      "move": "versions",
+      "changed": "versions",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M47B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M48A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M48B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M48B.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M49A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M49A.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M49B.1",
+      "move": "reply",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M50A.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M50A.2",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "M50B.1",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S01A",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S01B",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S02A",
+      "move": "handoff",
+      "changed": "handoff",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S02B",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S03A",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S03B",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S04A",
+      "move": "reply",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S04B",
+      "move": "handoff",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S05A",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S05B",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S06A",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S06B",
+      "move": "handoff",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S07A",
+      "move": "handoff",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S07B",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S08A",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S08B",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S09A",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S09B",
+      "move": "handoff",
+      "changed": "handoff",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S10A",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S10B",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S11A",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S11B",
+      "move": "handoff",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S12A",
+      "move": "reply",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S12B",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S13A",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S13B",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S14A",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S14B",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S15A",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S15B",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S16A",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S16B",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S17A",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S17B",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S18A",
+      "move": "draft",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S18B",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S19A",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S19B",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S20A",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S20B",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S21C",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S22C",
+      "move": "handoff",
+      "changed": "handoff",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S23C",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S24C",
+      "move": "draft",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S25C",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S26C",
+      "move": "draft",
+      "changed": "draft",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S27C",
+      "move": "reply",
+      "changed": "reply",
+      "reader": "astra-cache",
+      "variant": "rules",
+      "sameReading": false,
+      "sameFacts": false
+    },
+    {
+      "id": "S28C",
+      "move": "handoff",
+      "changed": "scope",
+      "reader": "astra-cache",
+      "variant": "manual",
+      "sameReading": false,
+      "sameFacts": false
+    }
+  ]
+}

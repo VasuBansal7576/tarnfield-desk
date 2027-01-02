@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "work/**",
     // prepare:desk copies PDF.js's prebuilt worker from the installed package.
     "public/pdf.worker.min.mjs",
+    "public/scan/**",
+    "public/ai/**",
   ]),
   {
     files: ["components/ui/**/*.{ts,tsx}", "hooks/use-mobile.ts"],

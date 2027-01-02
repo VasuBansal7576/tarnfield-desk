@@ -1,8 +1,12 @@
-@layer reset,shell,cases,panels,evidence,responsive;
+@layer reset,shell,cases,panels,evidence,review,responsive,work;
 @import './cases.css';
 @import './panels.css';
 @import './evidence.css';
+@import './review.css';
 @import './responsive.css';
+@import './work.css';
+@import './outcomes.css';
+@import './agent.css';
 @font-face {
   font-family: Inter;
   src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');

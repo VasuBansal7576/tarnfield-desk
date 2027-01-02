@@ -1,4 +1,6 @@
 'use client'
+import { scanCandidates } from '../domain/scan'
+import { specialistTargets } from '../domain/secondLook'
 import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react'
 import {
   ScanSearch,
@@ -36,10 +38,14 @@ import {
   type Role,
   type Message,
 } from '../domain/model'
-import { canClearScope, exclusionOffer, unresolved } from '../domain/scope'
+import { pendingNotice } from '../domain/delivery'
+import { brokerPlan } from '../domain/requests'
+import { canClearScope, exclusionOffer, unresolved, releaseChoices } from '../domain/scope'
+
+import type { MailPlan } from '../domain/inbox'
 
 export type Area = 'inbox' | 'records' | 'activity'
-export type Tab = 'overview' | 'files' | 'mail' | 'history'
+export type Tab = 'overview' | 'agent' | 'files' | 'mail' | 'history'
 export type Panel =
   | 'role'
   | 'new'
@@ -56,7 +62,11 @@ export type Panel =
   | 'analysis'
   | 'receipt'
   | 'more'
+  | 'notify'
   | 'manual'
+  | 'priority'
+  | 'flag'
+  | 'scan'
 export type Popup = Panel | null
 export type Input =
   | { sample: string }
@@ -64,11 +74,13 @@ export type Input =
   | { body: string; sender: string; subject: string; files: { name: string; data: string }[] }
 export type RequestBody =
   | { op: 'act'; action: Record<string, unknown> }
+  | { op: 'review'; confirmation: Record<string, unknown> }
   | { op: 'role'; target: Role }
   | { op: 'reset' }
   | { op: 'new' | 'reply'; input: Input }
 export type Workspace = {
   data: Desk
+  now: number
   s: Submission
   tab: Tab
   area: Area
@@ -76,6 +88,8 @@ export type Workspace = {
   busy: boolean
   error: string
   mobileList: boolean
+  seat: Role | null
+  pendingUpdate: boolean
   go: (where: Area) => void
   choose: (id: string, tab?: Tab) => void
   open: (p: Popup) => void
@@ -83,6 +97,7 @@ export type Workspace = {
   inspect: (source: Source | null) => void
   reload: () => void
   fail: (error: string) => void
+  batch: (files: File[], confirm?: string) => Promise<MailPlan | undefined>
   run: (what: RequestBody, success: string) => Promise<boolean>
 }
 export const SessionContext = createContext<Workspace | null>(null)
@@ -144,15 +159,26 @@ export const versionOptions = (s: Submission) =>
     )
     return candidates.length ? [{ old, candidates }] : []
   })
-export function nextMove(s: Submission, role: Role) {
+export function nextMove(s: Submission, role: Role, now = s.updated) {
   const probs = s.analysis.problems
+  if (pendingNotice(s) && role === s.owner)
+    return { key: 'notify', label: 'Review response', Icon: Mail } as const
   if (isClosed(s)) return { key: 'receipt', label: 'View policy record', Icon: ShieldCheck } as const
   if (role === 'auditor') return { key: 'history', label: 'Review history', Icon: History } as const
   if (role !== s.owner)
     return { key: 'role', label: 'Switch to ' + PEOPLE[s.owner].short.toLowerCase(), Icon: Users } as const
   if (s.stage === 'manual') return { key: 'return', label: 'Return findings', Icon: FileClock } as const
   if (role !== 'assistant') return { key: 'decision', label: 'Record decision', Icon: PenLine } as const
-  if (s.stage === 'waiting' || !canClearScope(s))
+  const broker = brokerPlan(s, now)
+  if (!broker.paused && specialistTargets(s)?.kind === 'operations')
+    return { key: 'manual', label: 'Review occupancy', Icon: ClipboardCheck } as const
+  if (!broker.paused && probs.some((p) => p.code === 'unclassified'))
+    return { key: 'manual', label: 'Request a second reading', Icon: ClipboardCheck } as const
+  if (broker.reminder)
+    return { key: 'draft', label: s.draft ? 'Review follow-up' : 'Draft follow-up', Icon: Mail } as const
+  if (broker.paused && releaseChoices(s).length)
+    return { key: 'scope', label: 'Verify release', Icon: MessagesSquare } as const
+  if (s.stage === 'waiting' || (isHeld(s) && !canClearScope(s)))
     return { key: 'reply', label: 'Add broker reply', Icon: MailPlus } as const
   if (probs.some((x) => x.code === 'versions' || x.code === 'unsupported') && versionOptions(s).length)
     return { key: 'versions', label: 'Compare versions', Icon: FileClock } as const
@@ -160,24 +186,42 @@ export function nextMove(s: Submission, role: Role) {
   if (probs.some((x) => x.code === 'gl_only' || x.code === 'unsupported') && !isHeld(s))
     return { key: 'manual', label: 'Request manual review', Icon: ClipboardCheck } as const
   if (exclusionOffer(s)) return { key: 'scope', label: 'Review instruction', Icon: MessagesSquare } as const
-  if (s.draft || s.analysis.draft)
+  if (s.draft || broker.draft)
     return { key: 'draft', label: s.draft ? 'Review draft' : 'Draft request', Icon: Mail } as const
-  if (probs.some((p) => p.group === 'scope'))
+  if (probs.some((p) => p.group === 'scope') && canClearScope(s))
     return { key: 'scope', label: 'Review instruction', Icon: MessagesSquare } as const
+  if (s.messages.at(-1)?.reading.intent === 'manual' && !broker.paused && !s.returned)
+    return { key: 'manual', label: 'Request manual review', Icon: ClipboardCheck } as const
   return { key: 'reply', label: 'Add broker reply', Icon: MailPlus } as const
 }
 export function NextButton() {
-  const { s, data, open, page, busy } = useWorkspace()
-  const { key, label, Icon } = nextMove(s, data.role)
+  const { s, data, open, page, busy, now } = useWorkspace()
+  const next = nextMove(s, data.role, now)
+  const { key, label, Icon } =
+    next.key === 'manual' && scanCandidates(s).length && !brokerPlan(s, now).paused
+      ? { key: 'scan' as const, label: 'Read scans locally', Icon: ScanSearch }
+      : next
   return (
     <button
       data-testid="next"
       className="btn primary"
-      onClick={() => (key === 'history' ? page('history') : open(key))}
+      onClick={() => {
+        if (key === 'scan') return open('scan')
+        const form = document.querySelector<HTMLElement>('[data-current-task="' + key + '"]')
+        if (form) {
+          form.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+          const input = form.querySelector<HTMLElement>(
+            '[data-first], textarea, input:not([type=hidden]), button:not(:disabled)',
+          )
+          input?.focus({ preventScroll: true })
+          form.animate([{ boxShadow: '0 0 0 3px #94b6ee' }, { boxShadow: 'none' }], { duration: 850 })
+        } else if (key === 'history') page('history')
+        else open(key)
+      }}
       disabled={busy}
     >
       <Icon />
-      {label}
+      {key === 'draft' && s.analysis.draft ? 'Review request' : label}
     </button>
   )
 }
@@ -217,9 +261,9 @@ export function Brand() {
   return (
     <span className="brand">
       <svg width="34" height="34" viewBox="5 5 30 30" fill="none" aria-hidden="true">
-        <path fill="#89CEFF" d="M6 8h28l-3.7 7.4H9.7z" />
-        <path fill="#448aff" d="M11.2 18h8.1v15z" />
-        <path fill="#c8ebff" d="M21 18h8l-8 15z" />
+        <path fill="#aff2db" d="M6 8h28l-3.7 7.4H9.7z" />
+        <path fill="#45bfaa" d="M11.2 18h8.1v15z" />
+        <path fill="#e4f8f1" d="M21 18h8l-8 15z" />
       </svg>
       Tarnfield
     </span>
@@ -260,11 +304,25 @@ const logos = [
     <rect x="10" y="3" width="4" height="18" rx="1" />
     <rect x="17" y="6" width="4" height="15" rx="1" />
   </g>,
+  <g key="quarry">
+    <path d="M3 8 8 3h9l5 5-10 13zm4 1 5 7 5-7-2-2H9z" fillRule="evenodd" />
+    <path d="m13 17 3-2 5 6h-5z" />
+  </g>,
+  <g key="alder">
+    <path d="m2 21 8-18h4l8 18h-4L12 8 6 21z" />
+    <circle cx="12" cy="17" r="2.5" />
+  </g>,
+  <g key="westbrook">
+    <path d="M1 5h4l3 10 3-8h2l3 8 3-10h4l-5 15h-4l-2-6-2 6H6z" />
+  </g>,
+  <g key="juniper">
+    <path d="M12 1 6 11l5-1v12h2V10l5 1zM2 8l1 8 7 3-1-6zM22 8l-1 8-7 3 1-6z" />
+  </g>,
   <g key="other">
     <path d="M12 2 2 12l10 10 10-10zm0 5 5 5-5 5-5-5z" fillRule="evenodd" />
   </g>,
 ]
-const markKeys = ['T01', 'N01', 'N02', 'N04', 'M01B-1', 'N05', 'N03', 'A14-1']
+const markKeys = ['T01', 'N01', 'N02', 'N04', 'M01B-1', 'N05', 'N03', 'A14-1', 'T02', 'M06-1', 'N06', 'J01']
 export function Mark({ s }: { s: Submission }) {
   const i = markKeys.indexOf(s.example || '')
   return (
@@ -313,7 +371,10 @@ export const docValue = (f: DocumentFile) =>
       : f.history
         ? 'Issued ' + fmtDate(f.history.issued)
         : 'Manual review'
-export const mainField = (f: DocumentFile) => f.sheet?.totalRef || (f.history ? 'issued' : 'value')
+export const mainField = (f: DocumentFile) =>
+  f.sheet?.totalRef ||
+  f.concerns?.find((c) => f.marks[c.field]?.disagreement)?.field ||
+  (f.history ? 'issued' : 'value')
 
 export function Modal({
   title,

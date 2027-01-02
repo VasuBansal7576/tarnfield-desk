@@ -1,4 +1,4 @@
-/** Apply only the initial schema to an empty local demo database. Never addresses a remote DB. */
+/** Apply the versioned schema to this local demo database. Never addresses a remote DB. */
 import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 if (!existsSync('dist/server/wrangler.json'))
@@ -15,7 +15,7 @@ const execute = (...args) => {
     '--config',
     'dist/server/wrangler.json',
     '--persist-to',
-    '.wrangler/state',
+    '.wrangler/v5',
     '--json',
     ...args,
   ]
@@ -26,12 +26,13 @@ const execute = (...args) => {
 const tables = () => {
   const result = execute(
     '--command',
-    "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('journal','desks') ORDER BY name",
+    "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('journal','desks','transfers') ORDER BY name",
   )
   return result[0].results.map((x) => x.name).join()
 }
 const existing = tables()
 if (!existing) execute('--file', 'drizzle/0000_sturdy_magik.sql')
-if (tables() !== 'desks,journal')
-  throw Error('Local schema is incomplete. Inspect .wrangler/state before making changes.')
+if (tables() === 'desks,journal') execute('--file', 'drizzle/0001_policy_delivery.sql')
+if (tables() !== 'desks,journal,transfers')
+  throw Error('Local schema is incomplete. Inspect .wrangler/v5 before making changes.')
 console.log(existing ? 'Local database already initialized.' : 'Local database ready.')

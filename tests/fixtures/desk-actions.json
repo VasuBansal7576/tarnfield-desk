@@ -1,0 +1,335 @@
+{
+  "description": "One scripted Ardia run per build, original documents opened in both. Count button, summary, radio and checkbox clicks separately from edited text fields. Simulated incoming mail clicks included and categorized. No typing speed, focus, scrolling or waiting measured.",
+  "case": "Quarry Lane Goods",
+  "files": [
+    "T02",
+    "T02C",
+    "T02D"
+  ],
+  "previous": {
+    "start": {
+      "role": "assistant",
+      "rev": 3,
+      "stage": "review",
+      "owner": "assistant",
+      "hashes": [
+        "3b3911040ec61a1e4fa75d76af94d15a5251ad90dfc7e812c4330058b3f747bc",
+        "f5080ca4525d1c337dc3fa54f1b35b8cce0a8e0811e58ddfa07aa775bcc669d7"
+      ],
+      "retired": [],
+      "guide": "TF-CP-2026.12",
+      "minimum": null,
+      "events": [],
+      "sent": 0
+    },
+    "end": {
+      "role": "assistant",
+      "rev": 8,
+      "stage": "underwriting",
+      "total": 10500000,
+      "owner": "underwriter",
+      "hashes": [
+        "3b3911040ec61a1e4fa75d76af94d15a5251ad90dfc7e812c4330058b3f747bc",
+        "f5080ca4525d1c337dc3fa54f1b35b8cce0a8e0811e58ddfa07aa775bcc669d7",
+        "f4f218a9d8bbbc2d045939b1741344a72abc8363f4b4070d4b41571f6a479034"
+      ],
+      "chosen": "M3.1",
+      "retired": [
+        "52d998fe06caf77446424cf5c316b64cdc11d7b4ccb54b7e738bf9438b670a1c",
+        "3d30a2bd9d0f6dd493fa19f912ba61dab9d3e3de8e28b8b31686f0f2787b1a2a"
+      ],
+      "guide": "TF-CP-2026.12",
+      "minimum": "senior",
+      "events": [
+        "Request sent to simulated broker",
+        "Broker reply received",
+        "Current versions confirmed",
+        "Broker instruction reviewed",
+        "Verified and handed to underwriting"
+      ],
+      "sent": 1,
+      "request": [
+        "Revised location schedule",
+        "Revised application"
+      ]
+    },
+    "clicks": [
+      {
+        "phase": "original evidence",
+        "action": "Original schedule $6,250,000 Locations · E7"
+      },
+      {
+        "phase": "original evidence",
+        "action": "Close"
+      },
+      {
+        "phase": "original evidence",
+        "action": "Broker correction $6,750,000 Message 2 · M2.1"
+      },
+      {
+        "phase": "original evidence",
+        "action": "Close"
+      },
+      {
+        "phase": "request",
+        "action": "next"
+      },
+      {
+        "phase": "request",
+        "action": "I checked the figures and wording. Send this request to the simulated broker o"
+      },
+      {
+        "phase": "request",
+        "action": "send"
+      },
+      {
+        "phase": "simulate reply",
+        "action": "next"
+      },
+      {
+        "phase": "simulate reply",
+        "action": "Both corrected forms arrive together Attach to TF-1040"
+      },
+      {
+        "phase": "verify",
+        "action": "next"
+      },
+      {
+        "phase": "verify",
+        "action": "Replace the copy from message 1 with the one from message 3."
+      },
+      {
+        "phase": "verify",
+        "action": "Replace the copy from message 1 with the one from message 3."
+      },
+      {
+        "phase": "verify",
+        "action": "confirm-versions"
+      },
+      {
+        "phase": "verify",
+        "action": "next"
+      },
+      {
+        "phase": "verify",
+        "action": "supporting-line"
+      },
+      {
+        "phase": "verify",
+        "action": "I reviewed all 3 incoming messages. The current scope is accurate."
+      },
+      {
+        "phase": "verify",
+        "action": "Confirm scope"
+      },
+      {
+        "phase": "verify",
+        "action": "next"
+      },
+      {
+        "phase": "updated evidence",
+        "action": "application.pdf $10,500,000 Message 3 · e248dbaa4c"
+      },
+      {
+        "phase": "updated evidence",
+        "action": "Close"
+      },
+      {
+        "phase": "updated evidence",
+        "action": "locations.xlsx $10,500,000 Message 3 · 4ff5559255"
+      },
+      {
+        "phase": "updated evidence",
+        "action": "Close"
+      },
+      {
+        "phase": "verify",
+        "action": "I verified the insured value, the latest broker instructions and the supportin"
+      },
+      {
+        "phase": "verify",
+        "action": "handoff"
+      }
+    ],
+    "edited": [
+      {
+        "phase": "verify",
+        "field": "Why is this the current version?"
+      },
+      {
+        "phase": "verify",
+        "field": "How does the current file reflect these instructions?"
+      },
+      {
+        "phase": "verify",
+        "field": "verify-amount"
+      }
+    ],
+    "proof": [
+      [
+        "Filed schedule",
+        "locations.xlsx",
+        "locations.xlsx\n\nMessage 1 · 6 KB · SHA-256 3d30a2bd9d…\n\nLoca"
+      ],
+      [
+        "Broker correction",
+        "Leah Reed · Message 2",
+        "Leah Reed · Message 2\n\nleah@northquay.example · Dec 30, 2026"
+      ],
+      [
+        "Revised application",
+        "application.pdf",
+        "application.pdf\n\nMessage 3 · 2 KB · SHA-256 e248dbaa4c…\n\nPag"
+      ],
+      [
+        "Revised schedule",
+        "locations.xlsx",
+        "locations.xlsx\n\nMessage 3 · 6 KB · SHA-256 4ff5559255…\n\nLoca"
+      ]
+    ],
+    "phase": "verify"
+  },
+  "current": {
+    "start": {
+      "role": "assistant",
+      "rev": 3,
+      "stage": "review",
+      "owner": "assistant",
+      "hashes": [
+        "3b3911040ec61a1e4fa75d76af94d15a5251ad90dfc7e812c4330058b3f747bc",
+        "f5080ca4525d1c337dc3fa54f1b35b8cce0a8e0811e58ddfa07aa775bcc669d7"
+      ],
+      "retired": [],
+      "guide": "TF-CP-2026.12",
+      "minimum": null,
+      "events": [],
+      "sent": 0
+    },
+    "end": {
+      "role": "assistant",
+      "rev": 8,
+      "stage": "underwriting",
+      "total": 10500000,
+      "owner": "underwriter",
+      "hashes": [
+        "3b3911040ec61a1e4fa75d76af94d15a5251ad90dfc7e812c4330058b3f747bc",
+        "f5080ca4525d1c337dc3fa54f1b35b8cce0a8e0811e58ddfa07aa775bcc669d7",
+        "f4f218a9d8bbbc2d045939b1741344a72abc8363f4b4070d4b41571f6a479034"
+      ],
+      "chosen": "M3.1",
+      "retired": [
+        "52d998fe06caf77446424cf5c316b64cdc11d7b4ccb54b7e738bf9438b670a1c",
+        "3d30a2bd9d0f6dd493fa19f912ba61dab9d3e3de8e28b8b31686f0f2787b1a2a"
+      ],
+      "guide": "TF-CP-2026.12",
+      "minimum": "senior",
+      "events": [
+        "Request sent to simulated broker",
+        "Broker reply received",
+        "Current versions confirmed",
+        "Broker instruction reviewed",
+        "Verified and handed to underwriting"
+      ],
+      "sent": 1,
+      "request": [
+        "Revised location schedule",
+        "Revised application"
+      ]
+    },
+    "clicks": [
+      {
+        "phase": "original evidence",
+        "action": "Original schedule $6,250,000 Locations · E7"
+      },
+      {
+        "phase": "original evidence",
+        "action": "Close"
+      },
+      {
+        "phase": "original evidence",
+        "action": "Broker correction $6,750,000 Message 2 · M2.1"
+      },
+      {
+        "phase": "original evidence",
+        "action": "Close"
+      },
+      {
+        "phase": "request",
+        "action": "I checked the request and recipient."
+      },
+      {
+        "phase": "request",
+        "action": "send-inline"
+      },
+      {
+        "phase": "simulate reply",
+        "action": "Both corrected forms arrive together"
+      },
+      {
+        "phase": "updated evidence",
+        "action": "Application · page 1"
+      },
+      {
+        "phase": "updated evidence",
+        "action": "Close"
+      },
+      {
+        "phase": "updated evidence",
+        "action": "Rows agree with application $10,500,000"
+      },
+      {
+        "phase": "updated evidence",
+        "action": "Close"
+      },
+      {
+        "phase": "verify",
+        "action": "Use the revised application"
+      },
+      {
+        "phase": "verify",
+        "action": "Use the revised location schedule"
+      },
+      {
+        "phase": "verify",
+        "action": "Review note & version history"
+      },
+      {
+        "phase": "verify",
+        "action": "I verified the replacements and total against the originals and broker instruc"
+      },
+      {
+        "phase": "verify",
+        "action": "verify-together"
+      }
+    ],
+    "edited": [
+      {
+        "phase": "verify",
+        "field": "total-again"
+      }
+    ],
+    "proof": [
+      [
+        "Filed schedule",
+        "locations.xlsx",
+        "locations.xlsx\n\nMessage 1 · 6 KB · SHA-256 3d30a2bd9d…\n\nLoca"
+      ],
+      [
+        "Broker correction",
+        "Leah Reed · Message 2",
+        "Leah Reed · Message 2\n\nleah@northquay.example · Dec 30, 2026"
+      ],
+      [
+        "Revised application",
+        "application.pdf",
+        "application.pdf\n\nMessage 3 · 2 KB · SHA-256 e248dbaa4c…\n\nPag"
+      ],
+      [
+        "Revised schedule",
+        "locations.xlsx",
+        "locations.xlsx\n\nMessage 3 · 6 KB · SHA-256 4ff5559255…\n\nLoca"
+      ]
+    ],
+    "phase": "verify"
+  }
+}

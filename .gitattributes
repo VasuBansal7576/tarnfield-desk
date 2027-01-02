@@ -1,0 +1,5 @@
+# Preserve raw MIME transport bytes, zip archives, checkpoint and tokenizer hashes on every platform.
+*.eml binary
+*.zip binary
+*.onnx binary
+weights/vocab.txt -text -diff

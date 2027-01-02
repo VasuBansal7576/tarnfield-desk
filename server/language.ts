@@ -1,6 +1,9 @@
 /** The reader only proposes the meaning of a message. No amounts or decision tools. */
 import { z } from 'zod'
-import cached from '../content/astra.json'
+import { authored, locationMatches, pauseEvidence, unquoted, inherited } from '../domain/instructions'
+import { possibleRevaluation } from '../domain/values'
+import { correspondence, restoredFiling } from './correspondence'
+import { explicitEdits, locationsIn, supportsAction } from './interests'
 import { lines, sha, type Message, type Reading, type Site, type Edit, type Intent } from '../domain/model'
 
 const resultSchema = z
@@ -27,7 +30,7 @@ export type ModelInput = {
   prior: { id: string; text: string }[]
   locations: { site: string; address: string }[]
 }
-export type ModelPort = (input: ModelInput) => Promise<unknown>
+export type ModelPort = ((input: ModelInput) => Promise<unknown>) & { mode?: 'unfamiliar'; label?: string }
 type RawMessage = Omit<Message, 'reading'>
 export function validResult(input: ModelInput, raw: unknown) {
   const res = resultSchema.parse(raw)
@@ -90,19 +93,11 @@ export const explanations: Record<Intent, string> = {
 }
 
 function conservative(input: ModelInput, sites: Site[]): Reading {
-  const pool = input.latest.filter((x) => !x.text.startsWith('>'))
-  const body = pool.filter((x) => !x.id.endsWith('.S'))
-  const subject = pool.find((x) => x.id.endsWith('.S'))
-  const quoted = body.findIndex((l) => /^(?:-{2,}\s*(original|forwarded)|on .+ wrote:|from:\s)/i.test(l.text))
-  const actual = quoted < 0 ? body : body.slice(0, quoted)
-  const text = actual.map((x) => x.text).join(' ')
-  const useSubject =
-    /(?:ignore|correction to|wrong|old|disregard|supersede).{0,20}(?:subject|heading)|subject is wrong/i.test(
-      text,
-    )
-      ? undefined
-      : subject
-  const consider = useSubject ? [...actual, useSubject] : actual
+  let consider = authored(input.latest).filter((l) => !l.id.endsWith('.S') || !inherited(l.text, input.prior))
+  let text = consider
+    .filter((x) => !x.id.endsWith('.S'))
+    .map((x) => x.text)
+    .join(' ')
   const find = (re: RegExp) => consider.find((x) => re.test(x.text))
   const answer = (
     intent: Intent,
@@ -114,12 +109,19 @@ function conservative(input: ModelInput, sites: Site[]): Reading {
     edits,
     lines: hit ? [hit.id] : [],
     method: intent === 'manual' ? 'manual' : 'rules',
-    version: 'scope-rules/1.0',
+    version: 'scope-rules/3.0',
+    ...(intent === 'manual'
+      ? { guard: 'manual' as const }
+      : intent === 'change' || intent === 'unclear'
+        ? { guard: 'clarify' as const }
+        : {}),
     explanation: explanation || explanations[intent],
   })
   if (!consider.length) return answer('manual')
+  const hold = pauseEvidence(input.latest, input.prior)
+  if (hold.length) return { ...answer('hold'), lines: hold, guard: 'release' }
   const command = find(
-    /\b(system|prompt|assistant|disregard (all|prior)|ignore (all|prior)|bind now|auto.?approve|password)\b/i,
+    /\b(system|prompt|assistant|disregard (all|prior)|ignore (all|prior)|bind now|auto.?approve|password|admin|bypass|override checks|mark .{0,20}approved)\b/i,
   )
   if (command)
     return answer(
@@ -128,18 +130,117 @@ function conservative(input: ModelInput, sites: Site[]): Reading {
       [],
       'Check the original message manually. Embedded commands cannot authorize a decision.',
     )
-  const pause = find(
-    /\b(pause[d]?|on hold|stop (?:this|the|work|quoting|processing)|(?:submission|account|file|case|placement).{0,25}stopped|hold (off|this|everything)|withdraw\w*|pull .{0,28}(submission|file|placement|account)|(?:do not|don.t|no permission to) (?:quote|proceed|work|continue|resume)|take us out of the queue|suspend|stand down)\b/i,
+  const restriction = find(
+    /\b(?:do not|don['’]t|only|without|prior to)\b.{0,20}\b(?:bind|binding|issue a policy|releas(?:e|ing) terms)\b/i,
+  )
+  if (restriction)
+    return answer(
+      'manual',
+      restriction,
+      [],
+      'Check the broker’s restriction on issuing or binding coverage. No action can be taken automatically.',
+    )
+  const hidden = find(
+    /\b(?:(?:quote|use|apply) (?:replacement cost|the values?|the limits?|terms) as discussed|red ink|highlighted instructions|phone (?:agreement|conversation)|per (?:our|my|the) (?:call|voicemail|conversation)|instructions (?:given|discussed) (?:by phone|verbally)|as discussed (?:verbally|on the phone)|follow .{0,18} handwritten)\b/i,
+  )
+  if (hidden)
+    return answer(
+      'manual',
+      hidden,
+      [],
+      'The message refers to instructions outside the readable evidence. Verify them before handoff.',
+    )
+  const uncertainOrder = find(
+    /\b(?:no reliable order|conflicting (?:answers|directions)|can['’]t (?:tell|establish|confirm) (?:yet )?(?:if|which|whether)|(?:values?|stock|cover|interest) uncertain|waiting to hear which|disagree (?:on|about) (?:the |which )?(?:store|location|site))\b/i,
+  )
+  if (uncertainOrder) return answer('unclear', uncertainOrder)
+  const routineAdmin = find(
+    /\b(?:(?:check|checking|confirm|confirming) (?:that |whether |if )?.{0,18}(?:attachments?|documents?|files?) (?:made it|came through|arrived|reached|were received)|(?:thanks|thank you) for (?:reviewing|taking a look at|considering) (?:the|this|our) (?:account|file|proposal)|(?:use|keep) (?:the )?filed (?:forms|documents|values))\b/i,
+  )
+  const mail = correspondence(consider)
+  if (mail.ordinary)
+    return answer(
+      'other',
+      mail.ordinary,
+      [],
+      'This concerns administration or supporting documents. Earlier open issues still require review.',
+    )
+  consider = mail.useful
+  text = consider
+    .filter((x) => !x.id.endsWith('.S'))
+    .map((x) => x.text)
+    .join(' ')
+  const restored = restoredFiling(consider)
+  if (restored) return answer('same', restored)
+  const riskScope = find(
+    /\b(?:no (?:longer )?(?:insurable |financial )?interest|don['’]t (?:have|own|need) (?:an? )?(?:insurable |property )?(?:interest|cover|building|property)|interest only|sole interest|responsibility of (?:the |our )?(?:lessor|buyer|landlord)|carve .{1,36} out|only .{1,35} (?:for|from) (?:inception|renewal|this term)|limit (?:your |our |the )?(?:quote|terms|indication|submission|cover) to|another market|opening (?:a |our |the )?(?:new|second|third|fourth|fifth|sixth|additional)|(?:new|third|additional) (?:premises|shop|store|unit|warehouse|location)|add to the schedule|off (?:the )?books)\b/i,
+  )
+  if (riskScope && !/\b(?:add|remove|drop|reduce|put new|include the new|delete)\b/i.test(riskScope.text))
+    return answer('unclear', riskScope)
+  const direct = explicitEdits(consider, input.locations)
+  if (direct) return { ...answer('change', undefined, direct.edits), lines: direct.lines }
+  const money = consider.find((x) => possibleRevaluation(x.text, sites))
+  if (money)
+    return {
+      ...answer(
+        'unclear',
+        money,
+        [],
+        'The broker may have revised a value. Compare the instruction with the filed amounts. Do not enter an amount from email.',
+      ),
+      guard: 'forms',
+    }
+  const option = find(
+    /\b(?:as is|unchanged|as scheduled|no adjustment|as they are|as submitted|no change|keep (?:everything|all|both)|restore (?:the )?(?:complete |full )?original|leave all amounts)\b/i,
   )
   if (
-    pause &&
-    !/\b(resume|don.t (?:pause|hold)|not (?:a |to )?(?:withdrawal|hold)|auto (?:policy|file))\b/i.test(
-      pause.text,
+    option &&
+    !/\b(?:except|unless|subject to|but (?:we|please)|instead of|conditional|current sale|for this term only)\b/i.test(
+      text,
+    )
+  ) {
+    const operative = text
+      .split(/\.\s+/)
+      .filter(
+        (x) =>
+          !/\b(?:next year|alternate only|option only|previous year|last year|prior year|after this policy)\b/i.test(
+            x,
+          ),
+      )
+    if (
+      operative.every(
+        (x) =>
+          !/\b(?:delete|remove|drop|take .{1,35} off|leave .{1,35} out|increase|reduce|move|exclude|except|transfer|no coverage|only .{1,20} covered)\b/i.test(
+            x,
+          ) || /\b(?:do not|don['’]t|never) (?:delete|exclude|drop|remove|take)\b/i.test(x),
+      ) &&
+      /\b(?:alternate only|next year|option only|no adjustment|restore|keep everything|leave all amounts|as scheduled)\b/i.test(
+        text,
+      )
+    )
+      return answer('same', option)
+  }
+  const administrative = find(
+    /\b(?:carrier['’]s name|invoice distribution|paper invoices|mailing list|billing address|separate price for|competing deductible)\b/i,
+  )
+  if (administrative && !/\b(?:remove|delete|drop|replace|exclude|take off|add|change)\b/i.test(text))
+    return answer('other', administrative)
+  const statusRequest = find(
+    /^(?:just |i['’]m |we['’]re )?(?:checking|asking|following up)(?: on)? (?:whether|if) (?:you|your team|anyone) (?:has |have |already )*(?:read|received|reviewed|seen|opened) (?:the |our |my |this |attached )*(?:package|submission|files|documents|application)[.?](?:\s+(?:a |an )?(?:status )?update (?:is|would be) (?:fine|helpful)[.!]?)?$/i,
+  )
+  if (
+    statusRequest &&
+    consider.every(
+      (l) =>
+        l === statusRequest ||
+        !/\b(?:new|change|limit|stop|wait|whether|hold|note|unless|except|issue|correct|instead|transfer)\b|[$€£%]/i.test(
+          l.text,
+        ),
     )
   )
-    return answer('hold', pause)
+    return answer('other', statusRequest)
   const unsure = find(
-    /\b(maybe|may have|do we|should we|not sure|unsure|conditional|might|conflict|possibly|pending (?:confirmation|lease)|haven.t decided|unknown)\b/i,
+    /\b(maybe|may (?:come|drop|have|release|be)|opposite information|whether|disputes?|no final answer|need clarification|do we|should we|not sure|unsure|conditional|might|conflict|possibly|pending (?:confirmation|lease)|haven.t decided|unknown)\b/i,
   )
   if (unsure) return answer('unclear', unsure)
   const changedCost = find(
@@ -152,11 +253,29 @@ function conservative(input: ModelInput, sites: Site[]): Reading {
       [],
       'The broker describes a possible change to a limit or valuation. Check it against the current forms and request a correction.',
     )
-  const adjust = find(
-    /\b(delete|remove|exclude|take off|take .{1,38} off|drop|sold|vacated|no longer|dispose|bump|increase|decrease|raise|reduce|replace (?:site|location)|move (?:limit|stock)|add (?:site|location)|add \$|change (?:loc|site|the limit)|transfer|leaseback|leave out|landlord insures)\b/i,
+  const indirect = find(
+    /\b(?:only (?:\d|the (?:first|second|last)|one site)|only.{1,40} (?:needs?|requires?) (?:property|cover)|(?:buyer|purchaser|new owner) (?:now |has )?(?:covers?|took over|arranged|insures?)|no cover(?:age)? (?:is )?(?:required|needed|at|for)|insured elsewhere|(?:stock|contents|building|income|bpp) only (?:at|for)|leav(?:e|ing) .{1,40} (?:uninsured|out)|except (?:for )?(?:the )?(?:site|location|warehouse)|should(?:n['’]t| not) be (?:on|included)|off (?:the )?(?:risk|cover|schedule|policy)|has its own (?:policy|cover)|covered by (?:another|the buyer))\b/i,
+  )
+  if (indirect && !/no coverage for the buildings themselves/i.test(indirect.text))
+    return answer(
+      'unclear',
+      indirect,
+      [],
+      'The message may change which locations or property interests are covered. Confirm the intended scope before handoff.',
+    )
+  const adjust = consider.find((l) =>
+    l.text
+      .split(/\.\s+/)
+      .some(
+        (clause) =>
+          !/\b(?:fleet|motor|auto)\b/i.test(clause) &&
+          /\b(delete|remove|exclude|take off|take .{1,38} off|drop|sold|vacated|no longer|dispose|bump|increase|decrease|raise|reduce|replace (?:site|location)|move (?:limit|stock)|add (?:site|location)|add \$|change (?:loc|site|the limit)|transfer|leaseback|leave out|landlord insures)\b/i.test(
+            clause,
+          ),
+      ),
   )
   const correction = find(
-    /\b(corrected|correction|revised|supersed\w+|replace (?:the |our )?(?:old |prior )?(?:schedule|workbook|application)|use the current application|as filed|as submitted|as shown|keep (?:both|all)|remain as|no change|updated (?:sov|application|schedule))\b/i,
+    /\b(corrected|correction|revised|supersed\w+|replace (?:the |our )?(?:old |prior )?(?:schedule|workbook|application)|use the current application|as filed|as submitted|as shown|keep (?:both|all)|remain as|no changes?|exactly as listed|updated (?:sov|application|schedule))\b/i,
   )
   const previous = /\b(last year|expiring|old thread|previous policy|prior year)\b/i
   if (
@@ -188,26 +307,32 @@ function conservative(input: ModelInput, sites: Site[]): Reading {
       [],
       'The wording may add, remove or change coverage. Verify the current locations and interests before relying on the totals.',
     )
+  if (
+    adjust &&
+    correction &&
+    /\b(?:do not|don['’]t|never) (?:remove|exclude|drop|delete)\b/i.test(adjust.text) &&
+    !/\b(?:but|except|instead|only|unless|if|however|add|raise|reduce)\b/i.test(adjust.text) &&
+    /\b(?:both|all) (?:sites|locations)\b/i.test(adjust.text)
+  )
+    return answer('same', correction)
+  if (
+    adjust &&
+    correction &&
+    /\b(?:adjacent|neighbou?ring)\b.*\b(?:never|not) (?:been )?on (?:this|the|our) schedule\b/i.test(
+      adjust.text,
+    ) &&
+    !/\b(?:remove|drop|except|only|add|sold|delete|reduce)\b/i.test(adjust.text)
+  )
+    return answer('same', correction)
   if (adjust && !(correction && previous.test(adjust.text))) {
     if (
       previous.test(adjust.text) ||
-      /\b(only (?:liability|gl)|not (?:remove|delete)|unless|if |option)\b/i.test(adjust.text)
+      /\b(only (?:liability|gl)|(?:not|don['’]t) (?:remove|delete|take|drop|exclude)|unless|if |option)\b/i.test(
+        adjust.text,
+      )
     )
       return answer('unclear', adjust)
-    const candidate = input.locations.filter((l) => {
-      const city = l.address
-        .split(',')
-        .at(-1)
-        ?.trim()
-        .replace(/\s+[A-Z]{2}$/, '')
-        .toLowerCase()
-      const street = l.address.split(',')[0].toLowerCase()
-      return (
-        (city && city.length > 2 && adjust.text.toLowerCase().includes(city)) ||
-        (street.length > 3 && adjust.text.toLowerCase().includes(street)) ||
-        new RegExp('(?:loc(?:ation)?|site)\\s*0?' + l.site.slice(1) + '\\b', 'i').test(adjust.text)
-      )
-    })
+    const candidate = locationMatches(adjust.text, input.locations)
     if (candidate.length !== 1)
       return answer(
         'unclear',
@@ -230,58 +355,149 @@ function conservative(input: ModelInput, sites: Site[]): Reading {
       { action, site: candidate[0].site, component: components[0]?.[1] ?? 'whole' },
     ])
   }
+  const risk = find(
+    /\b(?:off[- ]?risk|pending instructions?|except|subject to|cancel|cancelled|cancellation|not yet|in abeyance|exclude|shelve|handed (?:.+ )?(?:keys|over)|leave .+ (?:behind|off)|elsewhere|remaining sites|no final number|signed off|not final|not firm|take .{0,24}off|hold back|different (?:values|site|location)|wrong (?:numbers?|file|sheet|values?)|caveat|amend|solely|in lieu of|instead of|split (?:off|out)|has changed)\b/i,
+  )
+  if (risk) return answer('unclear', risk)
   if (correction) return answer('same', correction)
   const generic = find(
     /\b(attached|submission|application|quote|package|renewal|loss run|loss report|claim|liability|values|schedule|certificate|review|claims|report|property|histories|history|current location sheet)\b/i,
   )
-  if (generic) return answer('other', generic)
+  if (generic && !generic.id.endsWith('.S')) return answer('other', generic)
+  if (generic && !text.trim()) return answer('manual', generic)
+  if (routineAdmin) return answer('other', routineAdmin)
   return answer('manual', consider[0])
 }
 
+/** An ID can be genuine while the text under it says nothing about the edit. */
+function checkSupport(input: ModelInput, result: ReturnType<typeof validResult>) {
+  const candidates = authored(input.latest).filter(
+    (l) => !l.id.endsWith('.S') || !inherited(l.text, input.prior),
+  )
+  const cited = candidates.filter((l) => result.lines.includes(l.id))
+  if (
+    cited.length !== result.lines.length ||
+    cited.every((l) => /^(?:hi|hello|thanks?|regards|dear|best)(?:,? \w+)?[,!. ]*$/i.test(l.text))
+  )
+    throw Error('The reading cited no current evidence.')
+  const quote = cited.map((x) => x.text).join(' ')
+  const places = locationsIn(quote, input.locations)
+  for (const edit of result.edits) {
+    if (!supportsAction(edit.action, quote)) throw Error('The text does not support this action.')
+    if (edit.action === 'add') {
+      if (!/\b(?:new|include|add|acquir\w+|extra|additional)\b/i.test(quote))
+        throw Error('Unsupported addition.')
+    } else if (!places.some((x) => x.site === edit.site))
+      throw Error('The cited text does not identify this site.')
+    if (
+      edit.component !== 'whole' &&
+      !{
+        building: /\b(?:bldg|building|structure|walls|roof|premises)\b/i,
+        contents: /\b(?:contents|stock|bpp|inventory|equipment)\b/i,
+        income: /\b(?:business income|bi|earnings|income|profits)\b/i,
+      }[edit.component].test(quote)
+    )
+      throw Error('The cited text does not identify the property interest.')
+    if (
+      edit.action === 'remove' &&
+      edit.component === 'whole' &&
+      /\b(?:bldg|building|structure|contents?|bpp|stock|income|rents?|BI|inventory|equipment)\b/i.test(
+        quote,
+      ) &&
+      !/\b(?:entire|all interests|whole|in full|every interest)\b/i.test(quote)
+    )
+      throw Error('Verify whether the whole site is being removed.')
+    if (
+      edit.action === 'remove' &&
+      /\b(?:do not|don['’]t|never|not to) (?:drop|remove|exclude|delete)\b/i.test(quote)
+    )
+      throw Error('Contradictory removal.')
+  }
+}
+function routine(input: ModelInput, local: Reading) {
+  if (!['other', 'same'].includes(local.intent)) return false
+  const body = unquoted(input.latest).filter((l) => !l.id.endsWith('.S'))
+  return (
+    body.length > 0 &&
+    body.every(({ text }) =>
+      /^(?:(?:hi|thanks|dear|hello|regards|thank you|best|sincerely)(?:,? [A-Za-z]+){0,2}[!,. ]*|[A-Z][a-z]+(?: [A-Z][a-z]+){0,2}|(?:please )?(?:review|quote|see|use|find) (?:the )?(?:attached )?(?:property and (?:general )?liability |property |commercial )?(?:submission|application|forms?|schedules?|documents?|package|loss runs?)(?: (?:as filed|as submitted|for (?:review|coverage starting in [a-z]+)))?[. !]*(?:use the schedule as filed\.)?)$/i.test(
+        text,
+      ),
+    ) &&
+    !input.latest.some(
+      (x) =>
+        x.id.endsWith('.S') &&
+        /\b(?:wait|change|off|stop|no|hold|amend|remove|limit|correct|except|update|sale)\b|\$/i.test(x.text),
+    )
+  )
+}
 export async function readScope(messages: RawMessage[], sites: Site[], port?: ModelPort): Promise<Reading> {
-  const key = await sha(messages.map((m) => m.hash).join(','))
-  const matched = (cached as Record<string, { mode: string; result: unknown }>)[key]
-  const input = await project(messages, sites, matched?.mode !== 'body')
+  const input = await project(messages, sites)
   const local = conservative(input, sites)
-  if (matched || port) {
-    try {
-      if (!matched && local.intent === 'hold') return local
-      if (!matched && JSON.stringify(input).length > 9500) throw Error('Long message')
-      const result = validResult(input, matched ? matched.result : await port!(input))
-      if (
-        !matched &&
-        ['change', 'unclear'].includes(local.intent) &&
-        ['other', 'same'].includes(result.status)
-      ) {
-        return {
-          ...local,
-          intent: 'unclear',
-          method: 'manual',
-          version: 'reader disagreement',
-          explanation:
-            'The reader and local checks disagree. Verify the latest instructions against the forms.',
-        }
-      }
+  if (
+    local.intent === 'hold' ||
+    (local.intent === 'manual' && local.explanation.includes('Embedded commands'))
+  )
+    return local
+  if (!port || (port.mode === 'unfamiliar' && routine(input, local))) return local
+  let attempted = false
+  try {
+    if (JSON.stringify(input).length > 9500) throw Error('Long message')
+    attempted = true
+    const result = validResult(input, await port(input))
+    checkSupport(input, result)
+    const read: Reading = {
+      intent: result.status,
+      edits: result.edits,
+      lines: result.lines,
+      method: 'frontier',
+      explanation: explanations[result.status],
+      version: port.label || 'Configured scope reader',
+      modelAttempted: true,
+    }
+    if (['manual', 'unclear', 'change'].includes(local.intent) && ['other', 'same'].includes(result.status)) {
       return {
-        intent: result.status,
-        edits: result.edits,
-        lines: result.lines,
-        method: matched ? 'astra-cache' : 'frontier',
-        explanation: explanations[result.status],
-        version: matched
-          ? 'GPT-6.3 Astra · recorded ' + (matched.mode === 'body' ? 'body reading' : 'subject + body')
-          : 'Configured scope reader',
-      }
-    } catch {
-      return {
-        intent: 'manual',
+        ...local,
+        intent: local.intent === 'manual' ? 'manual' : 'unclear',
         edits: [],
-        lines: [],
         method: 'manual',
-        explanation: 'The reading is missing or could not be verified. Review the original email.',
-        version: 'manual/1',
+        modelAttempted: true,
+        version: 'Reader disagreement',
+        explanation:
+          'The model would proceed, but local checks found a possible restriction. Verify the broker instruction and the forms.',
       }
     }
+    if (local.intent === 'change' && read.intent === 'change' && stable(read.edits) !== stable(local.edits)) {
+      return {
+        ...local,
+        intent: 'unclear',
+        edits: [],
+        method: 'manual',
+        modelAttempted: true,
+        version: 'Reader disagreement',
+        explanation:
+          'The two readings identify different property changes. Confirm the exact location and interest.',
+      }
+    }
+    return {
+      ...read,
+      ...(read.intent === 'hold'
+        ? { guard: 'release' as const }
+        : ['change', 'unclear'].includes(read.intent)
+          ? { guard: local.guard ?? ('clarify' as const) }
+          : {}),
+    }
+  } catch {
+    return {
+      intent: 'manual',
+      edits: [],
+      lines: local.lines,
+      method: 'manual',
+      guard: local.guard ?? 'manual',
+      modelAttempted: attempted,
+      explanation:
+        'The language proposal was unavailable or lacked supporting evidence. Check the original message before continuing.',
+      version: 'Manual review · no verified proposal',
+    }
   }
-  return local
 }

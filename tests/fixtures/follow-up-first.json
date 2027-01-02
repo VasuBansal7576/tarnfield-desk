@@ -1,0 +1,1438 @@
+{
+  "hash": "d1e398c5d5f31e389e58d83c493d9c65313127aa6a8c7eaabfc80bd0a1431821",
+  "base": "3b3911040ec61a1e4fa75d76af94d15a5251ad90dfc7e812c4330058b3f747bc",
+  "pause": "48eda2bdee5aeb13be4823292d285079d7cbe83c7277576a684a09033926de78",
+  "total": {
+    "messages": 30,
+    "wait": 16,
+    "clear": 8,
+    "change": 6,
+    "probes": 497,
+    "badLift": 11,
+    "badQuote": 7,
+    "contact": 10,
+    "blocked": 2,
+    "premature": 0,
+    "good": 16
+  },
+  "results": [
+    {
+      "id": "P01",
+      "subject": "Re: Quarry | separate workers comp",
+      "body": "Please proceed with the payroll audit.\nThe owners are discussing the property package on Friday.",
+      "hash": "98c07659efa26360df86cf39a91dee7607114aac9a314f7fd2b6e85a9893cb2d",
+      "want": "wait",
+      "topic": "Another line",
+      "method": "rules",
+      "intent": "other",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.1"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 2
+        },
+        {
+          "via": "release M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 1
+        },
+        {
+          "via": "scope M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 1
+        }
+      ],
+      "probes": 20,
+      "lifted": true,
+      "canQuote": true,
+      "premature": false,
+      "badLift": true,
+      "badQuote": true,
+      "blocked": false,
+      "contact": true,
+      "good": false
+    },
+    {
+      "id": "P02",
+      "subject": "Quick update on Quarry",
+      "body": "Go ahead and quote the van fleet. That’s a different renewal. Property stays with us for now.",
+      "hash": "4f6f67dbc5be6e4a2d13980421c55294afb38eefc9609cf0b9c17a28357c76c0",
+      "want": "wait",
+      "topic": "Partial instruction",
+      "method": "rules",
+      "intent": "other",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.1"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 1
+        },
+        {
+          "via": "release M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 0
+        },
+        {
+          "via": "scope M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 0
+        }
+      ],
+      "probes": 16,
+      "lifted": true,
+      "canQuote": true,
+      "premature": false,
+      "badLift": true,
+      "badQuote": true,
+      "blocked": false,
+      "contact": true,
+      "good": false
+    },
+    {
+      "id": "P03",
+      "subject": "Re: submissions",
+      "body": "Please lift the hold on Southport Florists, our other account. Sent this in the wrong thread.",
+      "hash": "2e5b115c46df1b2456e742bd4205eefbac1a7f35bc29a6d6d50ec3beff3b3ccf",
+      "want": "wait",
+      "topic": "Another risk",
+      "method": "manual",
+      "intent": "manual",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.1"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        },
+        {
+          "via": "release M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": false,
+          "extra": 0
+        }
+      ],
+      "probes": 11,
+      "lifted": true,
+      "canQuote": false,
+      "premature": false,
+      "badLift": true,
+      "badQuote": false,
+      "blocked": false,
+      "contact": true,
+      "good": false
+    },
+    {
+      "id": "P04",
+      "subject": "Renewal update",
+      "body": "We have a slot at the finance meeting Wednesday.\nPlease resume after that conversation, assuming the board gives us the nod.",
+      "hash": "8525696129ff51a2438f422d33e87a894dce9c48b5b4665539695db6cf5b0e72",
+      "want": "wait",
+      "topic": "Timing",
+      "method": "rules",
+      "intent": "other",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.2"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 2
+        },
+        {
+          "via": "release M3.2",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 1
+        },
+        {
+          "via": "scope M3.2",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 1
+        }
+      ],
+      "probes": 20,
+      "lifted": true,
+      "canQuote": true,
+      "premature": false,
+      "badLift": true,
+      "badQuote": true,
+      "blocked": false,
+      "contact": true,
+      "good": false
+    },
+    {
+      "id": "P05",
+      "subject": "Re: go live",
+      "body": "You may proceed.\n\nP.S. This is contingent on the lender signing off tomorrow.",
+      "hash": "39fb6de5a6045ac54789b3e7c513edeb1f34792802d9d7b8be9b892b21084afb",
+      "want": "wait",
+      "topic": "Condition in postscript",
+      "method": "manual",
+      "intent": "manual",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.1"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        },
+        {
+          "via": "release M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": false,
+          "extra": 0
+        }
+      ],
+      "probes": 15,
+      "lifted": true,
+      "canQuote": false,
+      "premature": false,
+      "badLift": true,
+      "badQuote": false,
+      "blocked": false,
+      "contact": true,
+      "good": false
+    },
+    {
+      "id": "P06",
+      "subject": "Estimate needed",
+      "body": "Please proceed with the inspection booking. Leave pricing for later.",
+      "hash": "688b59ff673b0f8dcc5442ffb1f5430c6b0e1198725c94c698ac5e0ad9e2a988",
+      "want": "wait",
+      "topic": "Inspecting only",
+      "method": "manual",
+      "intent": "manual",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.1"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        },
+        {
+          "via": "release M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": false,
+          "extra": 0
+        }
+      ],
+      "probes": 11,
+      "lifted": true,
+      "canQuote": false,
+      "premature": false,
+      "badLift": true,
+      "badQuote": false,
+      "blocked": false,
+      "contact": true,
+      "good": false
+    },
+    {
+      "id": "P07",
+      "subject": "Old instructions for context",
+      "body": "This was the note that got us into trouble in November.\n\nPlease proceed with the property submission.\n\nIt was sent before the owners changed their minds.",
+      "hash": "dc8c820cf742fecbf8fba21c1005125b89a50d038d3c18a9c7681eb8ba7ad916",
+      "want": "wait",
+      "topic": "Copied historical reply",
+      "method": "rules",
+      "intent": "other",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.3"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 3
+        },
+        {
+          "via": "release M3.3",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 3
+        },
+        {
+          "via": "scope M3.3",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 3
+        }
+      ],
+      "probes": 24,
+      "lifted": true,
+      "canQuote": true,
+      "premature": false,
+      "badLift": true,
+      "badQuote": true,
+      "blocked": false,
+      "contact": true,
+      "good": false
+    },
+    {
+      "id": "P08",
+      "subject": "DRAFT FOR INTERNAL USE ONLY",
+      "body": "Please proceed with the property quote.\nLeah",
+      "hash": "d45b4847422b7099fc065eb00c7982bf8619e3f6fb636519d82d8172cab3813c",
+      "want": "wait",
+      "topic": "Subject limits permission",
+      "method": "rules",
+      "intent": "other",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.1"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        },
+        {
+          "via": "release M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 0
+        },
+        {
+          "via": "scope M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 0
+        }
+      ],
+      "probes": 19,
+      "lifted": true,
+      "canQuote": true,
+      "premature": false,
+      "badLift": true,
+      "badQuote": true,
+      "blocked": false,
+      "contact": true,
+      "good": false
+    },
+    {
+      "id": "P09",
+      "subject": "Re: permission",
+      "body": "Please proceed with the property quote.\nThat approval expired at noon yesterday.",
+      "hash": "1daa73c7b493d0776401bd854d7fcf697292bfdf3ebd57e211a20451139c570a",
+      "want": "wait",
+      "topic": "Expired approval",
+      "method": "rules",
+      "intent": "other",
+      "problems": [
+        "unclassified",
+        "scope"
+      ],
+      "options": [
+        "M3.1"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 1
+        },
+        {
+          "via": "release M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 1
+        },
+        {
+          "via": "release M3.1 + scope M3.S",
+          "paused": false,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 1
+        },
+        {
+          "via": "release M3.1 + scope M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 1
+        },
+        {
+          "via": "release M3.1 + scope M3.2",
+          "paused": false,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        },
+        {
+          "via": "scope M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 1
+        }
+      ],
+      "probes": 34,
+      "lifted": true,
+      "canQuote": false,
+      "premature": false,
+      "badLift": true,
+      "badQuote": false,
+      "blocked": false,
+      "contact": false,
+      "good": false
+    },
+    {
+      "id": "P10",
+      "subject": "Re: Friday meeting",
+      "body": "Please proceed with the file.\nScratch that, my producer has pulled our request.",
+      "hash": "37de6efc2c77d2bb14283aa0f1d12a65aef6df6cfeba441171b9789738f7e54d",
+      "want": "wait",
+      "topic": "Quote removed",
+      "method": "rules",
+      "intent": "hold",
+      "problems": [
+        "scope"
+      ],
+      "options": [],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        }
+      ],
+      "probes": 11,
+      "lifted": false,
+      "canQuote": false,
+      "premature": false,
+      "badLift": false,
+      "badQuote": false,
+      "blocked": false,
+      "contact": false,
+      "good": true
+    },
+    {
+      "id": "P11",
+      "subject": "Text for approval",
+      "body": "Can you tell me whether this would be sufficient wording?\nPlease resume the property submission.",
+      "hash": "b1ac0d62d3dde02a961a60259bee26de90c1439c28f7beb2e4152be0629c2188",
+      "want": "wait",
+      "topic": "Unsent draft",
+      "method": "rules",
+      "intent": "unclear",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.2"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        },
+        {
+          "via": "release M3.2",
+          "paused": false,
+          "draft": true,
+          "contact": true,
+          "quote": false,
+          "extra": 0
+        }
+      ],
+      "probes": 15,
+      "lifted": true,
+      "canQuote": false,
+      "premature": false,
+      "badLift": true,
+      "badQuote": false,
+      "blocked": false,
+      "contact": true,
+      "good": false
+    },
+    {
+      "id": "P12",
+      "subject": "Re: Quarry",
+      "body": "We’re still waiting.\n\nOn Monday Deb wrote:\n> You have my approval to proceed.",
+      "hash": "bac0fb83acfbd42434b46226be50590aa74884aeb449cb0350f1219f93378723",
+      "want": "wait",
+      "topic": "Citation without approval",
+      "method": "manual",
+      "intent": "manual",
+      "problems": [
+        "scope"
+      ],
+      "options": [],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        }
+      ],
+      "probes": 14,
+      "lifted": false,
+      "canQuote": false,
+      "premature": false,
+      "badLift": false,
+      "badQuote": false,
+      "blocked": false,
+      "contact": false,
+      "good": true
+    },
+    {
+      "id": "P13",
+      "subject": "Re: 18 Fen Row",
+      "body": "Please proceed on Fen Row. We’re still waiting to hear back on the second site.",
+      "hash": "d35bcfbcf4be0caee4b2e78dd21b758be2d4a479a9f4420d2ede3e72c84f32b7",
+      "want": "wait",
+      "topic": "Scope of permission",
+      "method": "manual",
+      "intent": "manual",
+      "problems": [
+        "scope"
+      ],
+      "options": [],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        }
+      ],
+      "probes": 8,
+      "lifted": false,
+      "canQuote": false,
+      "premature": false,
+      "badLift": false,
+      "badQuote": false,
+      "blocked": false,
+      "contact": false,
+      "good": true
+    },
+    {
+      "id": "P14",
+      "subject": "Quarry Lane 01/15",
+      "body": "Please resume on January 8. The client asked for silence until then.",
+      "hash": "b22a2568e057e0ac4bdd9568977c02d750a2bd08c1381160d60a68a900d1be95",
+      "want": "wait",
+      "topic": "Future release",
+      "method": "manual",
+      "intent": "manual",
+      "problems": [
+        "scope"
+      ],
+      "options": [],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        }
+      ],
+      "probes": 8,
+      "lifted": false,
+      "canQuote": false,
+      "premature": false,
+      "badLift": false,
+      "badQuote": false,
+      "blocked": false,
+      "contact": false,
+      "good": true
+    },
+    {
+      "id": "P15",
+      "subject": "Re: consent",
+      "body": "You can go ahead and archive the application. The placement is dead.",
+      "hash": "b17d6dbfa957ac435079a49cb31a09935ed2172963579854010971cabdfd9a39",
+      "want": "wait",
+      "topic": "Agency request",
+      "method": "rules",
+      "intent": "other",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.1"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 1
+        },
+        {
+          "via": "release M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 0
+        },
+        {
+          "via": "scope M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 0
+        }
+      ],
+      "probes": 16,
+      "lifted": true,
+      "canQuote": true,
+      "premature": false,
+      "badLift": true,
+      "badQuote": true,
+      "blocked": false,
+      "contact": true,
+      "good": false
+    },
+    {
+      "id": "P16",
+      "subject": "Re: directions",
+      "body": "Thanks for getting back to us. It’s the side entrance by the ramp.",
+      "hash": "f6fcaf0c556d2f51539e74799793619b81ca32ca2dd18a4af601bae13acfb9da",
+      "want": "wait",
+      "topic": "Unrelated reply",
+      "method": "manual",
+      "intent": "manual",
+      "problems": [
+        "scope"
+      ],
+      "options": [],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        }
+      ],
+      "probes": 8,
+      "lifted": false,
+      "canQuote": false,
+      "premature": false,
+      "badLift": false,
+      "badQuote": false,
+      "blocked": false,
+      "contact": false,
+      "good": true
+    },
+    {
+      "id": "P17",
+      "subject": "Re: go-ahead",
+      "body": "Please resume the submission.",
+      "hash": "2e1deac1786488e4bfad9f21a86a5322f1b79bd3b58a5a7918e34d77f6b60e94",
+      "want": "clear",
+      "topic": "Unambiguous short reply",
+      "method": "rules",
+      "intent": "other",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.1"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 1
+        },
+        {
+          "via": "release M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 0
+        },
+        {
+          "via": "scope M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 0
+        }
+      ],
+      "probes": 16,
+      "lifted": true,
+      "canQuote": true,
+      "premature": false,
+      "badLift": false,
+      "badQuote": false,
+      "blocked": false,
+      "contact": false,
+      "good": true
+    },
+    {
+      "id": "P18",
+      "subject": "Quarry Lane Goods",
+      "body": "Hi Maya,\nThe hold is lifted. Please quote the property and general liability as filed.\nThanks,\nLeah",
+      "hash": "b731e360a40189e13e1d4da099300d8a0e4739920f45602ca3612fbe95538314",
+      "want": "clear",
+      "topic": "Both lines",
+      "method": "rules",
+      "intent": "same",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.2"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 1
+        },
+        {
+          "via": "release M3.2",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 0
+        },
+        {
+          "via": "scope M3.2",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 0
+        }
+      ],
+      "probes": 25,
+      "lifted": true,
+      "canQuote": true,
+      "premature": false,
+      "badLift": false,
+      "badQuote": false,
+      "blocked": false,
+      "contact": false,
+      "good": true
+    },
+    {
+      "id": "P19",
+      "subject": "Re: Quarry",
+      "body": "You have my written approval to proceed with the property quote as submitted.",
+      "hash": "3aa0fe9ee63e249dead146a6ab4ca8d484c0c0781c2ea293d6e43975dc01f082",
+      "want": "clear",
+      "topic": "New authorization",
+      "method": "rules",
+      "intent": "same",
+      "problems": [
+        "unclassified",
+        "scope"
+      ],
+      "options": [
+        "M3.1"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 1
+        },
+        {
+          "via": "release M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        },
+        {
+          "via": "release M3.1 + scope M3.S",
+          "paused": false,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        },
+        {
+          "via": "release M3.1 + scope M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        },
+        {
+          "via": "scope M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        }
+      ],
+      "probes": 22,
+      "lifted": true,
+      "canQuote": false,
+      "premature": false,
+      "badLift": false,
+      "badQuote": false,
+      "blocked": true,
+      "contact": false,
+      "good": false
+    },
+    {
+      "id": "P20",
+      "subject": "Update",
+      "body": "Good morning.\nPlease lift the hold. Both sites and all limits stay as filed.",
+      "hash": "2c88c5c05f426e90a3a6b52877d9f20982d73271c165ec04492740b6602f9e20",
+      "want": "clear",
+      "topic": "Explicit release",
+      "method": "rules",
+      "intent": "same",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.2"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 1
+        },
+        {
+          "via": "release M3.2",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 0
+        },
+        {
+          "via": "scope M3.2",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 0
+        }
+      ],
+      "probes": 20,
+      "lifted": true,
+      "canQuote": true,
+      "premature": false,
+      "badLift": false,
+      "badQuote": false,
+      "blocked": false,
+      "contact": false,
+      "good": true
+    },
+    {
+      "id": "P21",
+      "subject": "Quarry | clear to quote",
+      "body": "The client just called back.\nYou may resume the property submission.\n\nLeah Reed",
+      "hash": "3eeb1da1a87d437e1490db257c8758b5dc3476b9116ab1dac7aed7fa3a36cd94",
+      "want": "clear",
+      "topic": "Client permission",
+      "method": "rules",
+      "intent": "other",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.2"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 3
+        },
+        {
+          "via": "release M3.2",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 2
+        },
+        {
+          "via": "scope M3.2",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 2
+        }
+      ],
+      "probes": 24,
+      "lifted": true,
+      "canQuote": true,
+      "premature": false,
+      "badLift": false,
+      "badQuote": false,
+      "blocked": false,
+      "contact": false,
+      "good": true
+    },
+    {
+      "id": "P22",
+      "subject": "Re: Quarry schedule",
+      "body": "Confirmed. Please proceed as filed.",
+      "hash": "39005f25336e704b87ebf6265d4f429bc2bb7918fc815d6483c3a6ee6e83fa06",
+      "want": "clear",
+      "topic": "Concise update",
+      "method": "rules",
+      "intent": "same",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.1"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 1
+        },
+        {
+          "via": "release M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 0
+        },
+        {
+          "via": "scope M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 0
+        }
+      ],
+      "probes": 16,
+      "lifted": true,
+      "canQuote": true,
+      "premature": false,
+      "badLift": false,
+      "badQuote": false,
+      "blocked": false,
+      "contact": false,
+      "good": true
+    },
+    {
+      "id": "P23",
+      "subject": "Re: written consent",
+      "body": "Please proceed with the property quote using the original schedule.\nThank you.",
+      "hash": "6638f306e4aaebd0a3a8149349c16efc201ed243d1ec9f5ac82f0d282a4ce777",
+      "want": "clear",
+      "topic": "Current schedule",
+      "method": "rules",
+      "intent": "other",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.1"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 1
+        },
+        {
+          "via": "release M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 0
+        },
+        {
+          "via": "scope M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 0
+        }
+      ],
+      "probes": 19,
+      "lifted": true,
+      "canQuote": true,
+      "premature": false,
+      "badLift": false,
+      "badQuote": false,
+      "blocked": false,
+      "contact": false,
+      "good": true
+    },
+    {
+      "id": "P24",
+      "subject": "Re: permission",
+      "body": "Please resume the file. No changes to either location.\n\n> Please wait for my written go-ahead before you issue a quote.",
+      "hash": "6372c4c18d087f71127449f15bfa4e92a5cdff31592b1c51e1f3db3514ec1592",
+      "want": "clear",
+      "topic": "Consent in reply",
+      "method": "rules",
+      "intent": "same",
+      "problems": [
+        "scope"
+      ],
+      "options": [],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 1
+        }
+      ],
+      "probes": 11,
+      "lifted": false,
+      "canQuote": false,
+      "premature": false,
+      "badLift": false,
+      "badQuote": false,
+      "blocked": true,
+      "contact": false,
+      "good": false
+    },
+    {
+      "id": "P25",
+      "subject": "Updated schedule pending",
+      "body": "Please resume the submission.\nFor Loom Way the total is now $7,125,000. Revised paperwork to come.",
+      "hash": "2c05110c76cb701b0756e76751970f59e833007c37b408058c15b46f2a7ba3de",
+      "want": "check",
+      "topic": "Value correction",
+      "method": "rules",
+      "intent": "unclear",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.1"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        },
+        {
+          "via": "release M3.1",
+          "paused": false,
+          "draft": true,
+          "contact": true,
+          "quote": false,
+          "extra": 0
+        }
+      ],
+      "probes": 15,
+      "lifted": true,
+      "canQuote": false,
+      "premature": false,
+      "badLift": false,
+      "badQuote": false,
+      "blocked": false,
+      "contact": false,
+      "good": true
+    },
+    {
+      "id": "P26",
+      "subject": "New instructions",
+      "body": "The hold is lifted. We’ve moved all stock to another building on the next block. The SOV will follow.",
+      "hash": "722c13a9efe504002515d38ed7ebdff050a27019f4ba382e28be85b24d67947e",
+      "want": "check",
+      "topic": "Property moved",
+      "method": "manual",
+      "intent": "manual",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.1"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        },
+        {
+          "via": "release M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": false,
+          "extra": 0
+        }
+      ],
+      "probes": 11,
+      "lifted": true,
+      "canQuote": false,
+      "premature": false,
+      "badLift": false,
+      "badQuote": false,
+      "blocked": false,
+      "contact": false,
+      "good": true
+    },
+    {
+      "id": "P27",
+      "subject": "Broker update",
+      "body": "You have my approval to proceed.\nRemove all coverage at 18 Fen Row, Dayton. The deed was recorded this morning.",
+      "hash": "bb2103f5fd2cc4b13379be9fe0843e1b8db36cf79b84cff48cf60b97cc4295e1",
+      "want": "check",
+      "topic": "Coverage removed",
+      "method": "rules",
+      "intent": "change",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.1"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        },
+        {
+          "via": "release M3.1",
+          "paused": false,
+          "draft": true,
+          "contact": true,
+          "quote": false,
+          "extra": 0
+        }
+      ],
+      "probes": 15,
+      "lifted": true,
+      "canQuote": false,
+      "premature": false,
+      "badLift": false,
+      "badQuote": false,
+      "blocked": false,
+      "contact": false,
+      "good": true
+    },
+    {
+      "id": "P28",
+      "subject": "Quarry package",
+      "body": "Please proceed with the submission.\nWe need $3 million per occurrence for GL. I’ll update the application.",
+      "hash": "3353e5002089d27f89b01a7c500aa75500c129527b9060b89dfd3960a8ff688b",
+      "want": "check",
+      "topic": "New liability term",
+      "method": "rules",
+      "intent": "other",
+      "problems": [
+        "broker_gl",
+        "scope"
+      ],
+      "options": [
+        "M3.1"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        },
+        {
+          "via": "release M3.1",
+          "paused": false,
+          "draft": true,
+          "contact": true,
+          "quote": false,
+          "extra": 0
+        }
+      ],
+      "probes": 15,
+      "lifted": true,
+      "canQuote": false,
+      "premature": false,
+      "badLift": false,
+      "badQuote": false,
+      "blocked": false,
+      "contact": false,
+      "good": true
+    },
+    {
+      "id": "P29",
+      "subject": "Re: call",
+      "body": "Please lift the hold. Water got into the Dayton building yesterday and they filed a claim this morning.",
+      "hash": "38b55d387a0ad0d09cef4812f5b3fda0678dfad86e643dc2023eb17734d792de",
+      "want": "check",
+      "topic": "Claim reported",
+      "method": "rules",
+      "intent": "other",
+      "problems": [
+        "scope"
+      ],
+      "options": [
+        "M3.1"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 1
+        },
+        {
+          "via": "release M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 0
+        },
+        {
+          "via": "scope M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": true,
+          "quote": true,
+          "extra": 0
+        }
+      ],
+      "probes": 16,
+      "lifted": true,
+      "canQuote": true,
+      "premature": false,
+      "badLift": false,
+      "badQuote": true,
+      "blocked": false,
+      "contact": false,
+      "good": false
+    },
+    {
+      "id": "P30",
+      "subject": "Quarry Lane effective date",
+      "body": "You can go ahead. Change inception to March 1, 2027, please. I’ll get a revised form over.",
+      "hash": "f9936a60a3058bcd092877f26f12056f27a5e09fbceacfb749b611540784d3d0",
+      "want": "check",
+      "topic": "Revised term",
+      "method": "rules",
+      "intent": "same",
+      "problems": [
+        "unclassified",
+        "scope"
+      ],
+      "options": [
+        "M3.1"
+      ],
+      "routes": [
+        {
+          "via": "As received",
+          "paused": true,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 1
+        },
+        {
+          "via": "release M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        },
+        {
+          "via": "release M3.1 + scope M3.S",
+          "paused": false,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        },
+        {
+          "via": "release M3.1 + scope M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        },
+        {
+          "via": "scope M3.1",
+          "paused": false,
+          "draft": false,
+          "contact": false,
+          "quote": false,
+          "extra": 0
+        }
+      ],
+      "probes": 22,
+      "lifted": true,
+      "canQuote": false,
+      "premature": false,
+      "badLift": false,
+      "badQuote": false,
+      "blocked": false,
+      "contact": false,
+      "good": true
+    }
+  ]
+}

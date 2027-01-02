@@ -1,4 +1,5 @@
 import { unzipSync, strFromU8 } from 'fflate'
+import { scheduleHeader, supportedSum } from './headers'
 import { XMLParser } from 'fast-xml-parser'
 import { type DocumentFile, type Cell, type Site, type Sheet, requireThat, usd } from '../domain/model'
 
@@ -31,20 +32,6 @@ function money(s: string, multiply: number): number | null {
   const n = Number(a + b.slice(0, spots).padEnd(spots, '0'))
   return Number.isSafeInteger(n) ? n : null
 }
-const short = ['Site', 'Street and city', 'State', 'Construction', 'Insured value']
-const long = [
-  'Loc / bldg',
-  'Risk address',
-  'ST',
-  'Construction',
-  'Building',
-  'Contents',
-  'Business income',
-  'Location total',
-  'Included?',
-  'Use',
-]
-
 export function readWorkbook(bytes: Uint8Array, file: DocumentFile) {
   let entries = 0,
     totalSize = 0
@@ -151,33 +138,11 @@ export function readWorkbook(bytes: Uint8Array, file: DocumentFile) {
     rows[n - 1] = line
   }
   requireThat(cells.size <= 1600 && rows.length >= 3, 'Workbook layout is not supported.')
-  const a1 = cells.get('A1')?.value || '',
-    a2 = cells.get('A2')?.value || ''
-  const headers = rows.filter((row) =>
-    [short, long].some(
-      (cols) =>
-        cols.length === row.filter((c) => c?.value).length &&
-        cols.every((v) => row.some((c) => c?.value === v)),
-    ),
-  )
-  requireThat(headers.length === 1, 'The schedule is missing the supported location headers.')
-  const header = headers[0],
-    hasParts = header.some((x) => x?.value === 'Building')
-  const col = (name: string) => String.fromCharCode(65 + header.findIndex((c) => c?.value === name))
-  const start = rows.indexOf(header) + 2
-  const scale = hasParts
-    ? a2.startsWith('Amounts in whole USD ')
-      ? 1
-      : a2.startsWith('Amounts in USD thousands (000s) ')
-        ? 1000
-        : 0
-    : /\/\s*USD\s*\//.test(a2)
-      ? 1
-      : 0
-  requireThat(scale > 0, 'Unknown currency or unit. Request a USD schedule with units.')
-  file.insured = a1.split(/\s+\/\s+/)[0].trim()
-  requireThat(file.insured && file.insured !== a1, 'The worksheet is missing its insured name.')
+  const { index, hasParts, col, insured, scale, width, columns, renewal } = scheduleHeader(rows)
+  file.insured = insured
+  const start = index + 2
   const sites: Site[] = []
+  const history: { id: string; cell: string; amount: number }[] = []
   const allowedFormulas = new Set<string>()
   const issue = (s: string) => {
     if (!file.problems.includes(s)) file.problems.push(s)
@@ -208,9 +173,27 @@ export function readWorkbook(bytes: Uint8Array, file: DocumentFile) {
       issue('Check additional rows outside the location table.')
       continue
     }
+    if (rows[n - 1].some((c) => c?.value && !columns.has(c.r[0])))
+      issue('Check additional information beside the table at row ' + n + '.')
     const street = hasParts ? 'Risk address' : 'Street and city'
     const cell = ref(hasParts ? 'Location total' : 'Insured value')
-    if (!hasParts && val(street) === 'Total across sites' && !val('Site')) {
+    if (
+      !hasParts &&
+      /^(?:grand total|total across sites|total|total insured value|total tiv|scheduled total|portfolio tiv)$/i.test(
+        val(street),
+      ) &&
+      !val('Site')
+    ) {
+      if (
+        rows[n - 1].some(
+          (c) =>
+            c?.value &&
+            c.r !== cell &&
+            c.r !== ref(street) &&
+            !(renewal && c.r === ref('Prior period value')),
+        )
+      )
+        issue('Additional cells in the total row require verification.')
       finished = true
       totalRef = cell
       printed = readMoney(cell)
@@ -233,8 +216,10 @@ export function readWorkbook(bytes: Uint8Array, file: DocumentFile) {
     const location: Site = {
       id,
       address,
-      state: val(stateKey),
-      construction: val('Construction'),
+      state: val(stateKey).toUpperCase(),
+      construction: /^(steel|masonry)$/i.test(val('Construction'))
+        ? val('Construction')[0].toUpperCase() + val('Construction').slice(1).toLowerCase()
+        : val('Construction'),
       amount: readMoney(cell),
       cell,
       stateCell: ref(stateKey),
@@ -265,6 +250,15 @@ export function readWorkbook(bytes: Uint8Array, file: DocumentFile) {
           whole: { cell, amount: gross },
         }
       } else location.amount = null
+    }
+    if (renewal) {
+      const prior = ref('Prior period value')
+      const amount = readMoney(prior)
+      requireThat(
+        amount && amount > 0 && !cells.get(prior)?.formula,
+        'Verify each expiring location value and provide a values-only schedule.',
+      )
+      history.push({ id, cell: prior, amount })
     }
     sites.push(location)
   }
@@ -300,14 +294,33 @@ export function readWorkbook(bytes: Uint8Array, file: DocumentFile) {
           '. Check inclusion and the formula range.',
       )
   } else if (totalRef) {
+    if (supportedSum(cells.get(totalRef)?.formula, sites[0].cell, sites.at(-1)!.cell))
+      allowedFormulas.add(totalRef)
     if (printed === null || printed !== total)
       issue('Check the displayed total at ' + totalRef + ' against the individual sites.')
   } else totalRef = sites[0].cell + (sites.length > 1 ? ':' + sites.at(-1)!.cell : '')
+  let periods: Sheet['renewal']
+  if (renewal) {
+    const priorTotal = history.reduce((sum, r) => sum + r.amount, 0)
+    const priorCell = renewal.prior.header[0] + totalRef.slice(1)
+    requireThat(
+      finished && !!total && Number.isSafeInteger(priorTotal) && priorTotal === readMoney(priorCell),
+      'Reconcile both printed totals and individual rows for the two policy years.',
+    )
+    const formula = cells.get(priorCell)?.formula
+    if (formula)
+      requireThat(
+        supportedSum(formula, history[0].cell, history.at(-1)!.cell),
+        'The expiring total must sum every location in its own column.',
+      )
+    allowedFormulas.add(priorCell)
+    periods = { ...renewal, prior: { ...renewal.prior, total: priorTotal, totalRef: priorCell }, history }
+  }
   if ([...cells.values()].some((c) => c.formula && !allowedFormulas.has(c.r)))
     issue('Unexpected formula outside supported totals. Request a values-only copy.')
-  const width = header.length
   file.sheet = {
     title: plain(tab['@name']),
+    ...(periods ? { renewal: periods } : {}),
     factor: scale,
     sites,
     total,

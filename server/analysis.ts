@@ -12,7 +12,13 @@ import {
   type Finding,
   type Coverage,
 } from '../domain/model'
+import { effectiveDay } from '../domain/clock'
 import { dateOK } from './pdf'
+import { brokerPlan } from '../domain/requests'
+import { secondReading, specialistTargets } from '../domain/secondLook'
+import { brokerFacts, factFindings } from '../domain/brokerFacts'
+import { outstandingValues, valueNotices } from '../domain/values'
+import { scopeGate, inclusionChoice } from '../domain/scope'
 
 const day = 86_400_000
 const ago = (iso: string) => Math.round((Date.parse(GUIDE.asOf) - Date.parse(iso)) / day)
@@ -196,7 +202,60 @@ export function analyze(s: Submission): Analysis {
       true,
     )
   for (const f of files) {
-    if (f.insured && doc && !same(f.insured, doc.insured)) {
+    for (const note of f.concerns ?? []) {
+      if (note.kind === 'pause') continue
+      const mark = f.marks[note.field]
+      const label = f.history ? 'claims report' : 'application'
+      const dispute = mark?.disagreement
+      if (dispute && f.application) {
+        const appearance = dispute.kind === 'appearance'
+        const problem = appearance
+          ? 'displays ' + dispute.first + ' but the saved field contains ' + dispute.second
+          : 'has ' + dispute.second + ' typed over ' + dispute.first
+        issue(
+          'pdf_disagreement',
+          'value',
+          'Two totals in one application',
+          note.detail,
+          'Page ' +
+            mark.page +
+            ' of the application ' +
+            problem +
+            '. Which total insured value applies? Please send a corrected application and a matching schedule if the location values changed.',
+          [source(f, note.field)],
+        )
+        continue
+      }
+      issue(
+        'pdf_' + note.kind,
+        'files',
+        note.kind === 'amount'
+          ? 'Another amount needs confirmation'
+          : note.kind === 'field'
+            ? 'Check the filled form'
+            : 'Review a note on the form',
+        note.detail,
+        note.kind === 'amount'
+          ? 'Please confirm the additional amount on page ' +
+              mark.page +
+              ' of the ' +
+              label +
+              ' and send corrected documents showing the final figures.'
+          : note.kind === 'instruction'
+            ? 'Please clarify the note on page ' +
+              mark.page +
+              ' of the ' +
+              label +
+              ' and send revised documents reflecting the intended terms.'
+            : 'Please send a clean ' +
+              label +
+              ' with the final entries visible on page ' +
+              mark.page +
+              ' and no conflicting fields.',
+        [source(f, note.field)],
+      )
+    }
+    if (f.insured && doc?.insured && !same(f.insured, doc.insured)) {
       issue(
         'wrong_entity',
         'files',
@@ -219,7 +278,12 @@ export function analyze(s: Submission): Analysis {
           : f.sheet
             ? 'Please confirm which locations to include and send a corrected schedule with a total covering all included sites.'
             : 'Please confirm the details and provide a corrected copy of ' + f.name + '.',
-        [source(f, f.sheet?.totalRef || 'insured')],
+        [
+          source(
+            f,
+            f.sheet?.totalRef || (f.marks.insured ? 'insured' : (f.concerns?.[0]?.field ?? 'insured')),
+          ),
+        ],
       )
     }
   }
@@ -234,14 +298,19 @@ export function analyze(s: Submission): Analysis {
         [source(doc, 'lines')],
         true,
       )
-    else if (!app.value)
+    else if (!app.value && !doc.concerns?.some((n) => doc.marks[n.field]?.disagreement))
       issue(
         'no_amount',
         'value',
         'Insured value missing',
         'The application needs a positive whole USD amount.',
         'Please confirm the total property value on the application.',
-        [source(doc, 'value')],
+        [
+          source(
+            doc,
+            doc.marks.value ? 'value' : (doc.concerns?.find((c) => c.kind === 'field')?.field ?? 'value'),
+          ),
+        ],
       )
     if (!app.industry)
       issue(
@@ -255,6 +324,27 @@ export function analyze(s: Submission): Analysis {
       flag('industry', app.industry + ' is outside the accepted industries.', source(doc, 'industry'))
   }
   if (sheet && grid) {
+    if (
+      sheet.renewal &&
+      doc &&
+      app &&
+      sheet.renewal.proposed.year !== new Date(effectiveDay(app.term) * day).getUTCFullYear()
+    ) {
+      issue(
+        'term_column',
+        'value',
+        'Check the renewal year',
+        'The application starts on ' +
+          app.term +
+          ' but the later value column is for ' +
+          sheet.renewal.proposed.year +
+          '.',
+        'Please provide a schedule for the term starting ' +
+          app.term +
+          ' with the renewal values clearly identified.',
+        [source(doc, 'term'), source(grid, sheet.renewal.proposed.header)],
+      )
+    }
     if (sheet.optionalLastSite && !s.scopeReview?.excluded) {
       const last = sheet.sites.at(-1)!
       const offer = exclusionOffer(s)
@@ -291,14 +381,19 @@ export function analyze(s: Submission): Analysis {
         site.scope === 'See email' &&
         (!s.scopeReview || s.scopeReview.turn < grid.mail)
       ) {
+        const instruction = inclusionChoice(s, site)
         issue(
           'scope',
           'scope',
           'Check site ' + site.id + ' against the email',
           site.address +
             ' is marked “See email”. Verify inclusion and coverage against the broker’s instructions.',
-          'Please confirm which property interests to include at ' + site.address + '.',
-          [source(grid, site.scopeCell!)],
+          instruction ? '' : 'Please confirm which property interests to include at ' + site.address + '.',
+          [
+            source(grid, site.scopeCell!),
+            ...(instruction ? [{ file: 'mail-' + s.messages.length, field: instruction.id }] : []),
+          ],
+          !!instruction,
         )
       }
       if (!site.amount)
@@ -404,11 +499,99 @@ export function analyze(s: Submission): Analysis {
   const claims = checkHistory(reports, app?.lines || ['Property', 'GL'], insured)
   for (const h of claims.issues) issue(h.code, 'history', h.title, h.reason, h.ask, h.refs)
   const open = unresolved(s)
-  if (open.length) {
-    const signal = open.find((m) => m.reading.intent === 'hold') ?? open.at(-1)!
+  const notices = outstandingValues(s)
+  for (const notice of notices) {
+    const where = notice.address ?? 'the total insured value'
+    const delta = notice.proposed - notice.previous
+    const cost = usd(Math.abs(delta)) + (delta > 0 ? ' higher' : ' lower')
+    const level = PEOPLE[writerFor(notice.proposed)].title.toLowerCase()
+    const detail =
+      where +
+      ' changes from ' +
+      usd(notice.filed) +
+      ' to ' +
+      usd(notice.requested) +
+      ' in the broker’s message. The resulting total would be ' +
+      usd(notice.proposed) +
+      ' (' +
+      cost +
+      '), requiring ' +
+      level +
+      ' authority. This is an estimate pending corrected forms.'
+    const docs = notice.needs.map((kind) => {
+      const schedule = kind === 'schedule'
+      const ask = schedule
+        ? 'Please send a corrected schedule. For ' +
+          where +
+          ', should we use ' +
+          usd(notice.filed) +
+          ' (schedule) or ' +
+          usd(notice.requested) +
+          ' (email)?'
+        : 'Please send the revised application with the total for all locations.'
+      return {
+        id: 'correction-' + notice.line + '-' + kind,
+        group: 'value' as const,
+        title: schedule ? 'Revised location schedule' : 'Revised application',
+        ask,
+        refs: [
+          { file: 'mail-' + notice.turn, field: notice.line },
+          ...(!schedule && doc ? [source(doc, 'value')] : [notice.source]),
+        ],
+      }
+    })
+    issue(
+      'broker_value',
+      'value',
+      'Broker correction needs supporting forms',
+      detail,
+      notice.comparing ? '' : docs.map((q) => q.ask).join(' '),
+      [
+        { file: 'mail-' + notice.turn, field: notice.line },
+        notice.source,
+        ...(doc ? [source(doc, 'value')] : []),
+      ],
+      notice.comparing,
+    )
+    problems[problems.length - 1].questions = docs.reverse()
+  }
+  if (notices.length) for (const item of problems) if (item.code === 'conflict') item.internal = true
+  const statements = brokerFacts(s)
+  const facts = factFindings(statements)
+  problems.push(...facts)
+  const extra = secondReading(
+    s,
+    new Set([
+      ...statements.map((x) => x.line),
+      ...valueNotices(s).map((x) => x.line),
+      ...(s.release ? [s.release.line] : []),
+    ]),
+  )
+  if (extra) problems.push(extra)
+  for (const x of statements.filter((t) => t.code === 'broker_operations' && t.resolvedBy)) {
+    if (!exceptions.some((e) => e.code === 'occupancy_review'))
+      flag(
+        'occupancy_review',
+        'An occupancy or operations disclosure needs a senior referral. Review the broker confirmation and specialist findings.',
+        x.refs[0],
+      )
+  }
+  const otherFlags = open.filter(
+    (m) =>
+      m.reading.intent === 'hold' ||
+      (!notices.some((n) => n.turn === m.number) &&
+        (m.reading.intent === 'change' ||
+          !facts.some((f) => f.refs.some((r) => r.file === 'mail-' + m.number)))),
+  )
+  if (otherFlags.length) {
+    const signal = otherFlags.find((m) => m.reading.intent === 'hold') ?? otherFlags.at(-1)!
     const isHold = signal.reading.intent === 'hold',
       manual = signal.reading.intent === 'manual'
     const impact = scopeImpact(s)
+    const readyToCheck = scopeGate(s).allowed
+    const coveredByValueRequest =
+      problems.some((p) => p.code === 'conflict') &&
+      /\b(?:no final (?:answer|number)|checking (?:the )?(?:property|total|numbers?))\b/i.test(signal.body)
     issue(
       'scope',
       'scope',
@@ -418,7 +601,7 @@ export function analyze(s: Submission): Analysis {
           ? 'Review the broker message'
           : 'Confirm the requested coverage',
       signal.reading.explanation,
-      isHold || manual
+      isHold || manual || readyToCheck || coveredByValueRequest
         ? ''
         : impact
           ? 'Please confirm whether to remove the ' +
@@ -427,51 +610,56 @@ export function analyze(s: Submission): Analysis {
             impact.site +
             '. The submitted forms still include it. Please send a revised application and location schedule reflecting the coverage you want.'
           : 'Please confirm the property coverage changes in your message and provide an updated application and schedule where needed.',
-      [{ file: 'mail-' + signal.number, field: signal.reading.lines[0] || '' }],
-      isHold || manual,
+      [signal.reading.attachment ?? { file: 'mail-' + signal.number, field: signal.reading.lines[0] || '' }],
+      isHold || manual || readyToCheck || coveredByValueRequest,
     )
   }
+  const specialist = specialistTargets(s, { problems, statements })
+  if (specialist?.kind === 'operations')
+    for (const p of problems.filter((x) => x.code === 'broker_operations')) {
+      p.internal = true
+      p.ask = ''
+      p.detail =
+        'The broker confirmed the vacancy in writing. Have a second reader verify the reply and retain the exception for senior review.'
+    }
   const amount = problems.length || !app?.value || app.value !== sheet?.total ? null : app.value
   const minimum = amount ? writerFor(amount) : null
-  const external = problems.filter((x) => x.ask && !x.internal)
-  const asks = Array.from(new Set(external.map((p) => p.ask)))
+  // The saved recommendation describes this evidence revision. The live
+  // queue recomputes follow-up eligibility from the server clock.
+  const plan = brokerPlan(
+    s,
+    Math.max(s.updated, s.messages.at(-1)?.receivedAt ?? 0, s.sent.at(-1)?.time ?? 0),
+    { problems, insured },
+  )
   const isHeld = open.some((m) => m.reading.intent === 'hold')
   const recommendation = glOnly
     ? 'Request a manual liability review. No property quote authority applies.'
     : isHeld
       ? 'Keep this file paused until the broker releases it.'
-      : problems.length
-        ? (problems.some((p) => p.code === 'versions')
-            ? 'Compare the document versions and record which apply.'
-            : asks.length
-              ? 'Ask the broker to resolve the open items before handoff.'
-              : 'Complete the manual checks before handoff.') +
-          (exceptions.length ? ' Keep the guide exception visible.' : '')
-        : exceptions.length
-          ? 'A human referral is required for the guide exception' +
-            (minimum === 'chief' ? '. Only the chief has enough value authority.' : '.')
-          : minimum === 'underwriter'
-            ? 'Within the demo guide. An underwriter can consider a quote after verification.'
-            : 'The value exceeds ' +
-              (minimum === 'chief' ? '$50M' : '$10M') +
-              '. An underwriter should refer to the ' +
-              (minimum === 'chief' ? 'chief' : 'senior underwriter') +
-              '.'
-  const first = s.messages[0].from.split(' ')[0]
-  const intro = first && !first.endsWith('.') ? 'Hi ' + first + ',' : 'Hello,'
-  const draft =
-    asks.length && !isHeld
-      ? [
-          intro,
-          'Thanks for sending the submission for ' +
-            insured +
-            '. Could you help us with ' +
-            (asks.length === 1 ? 'one item?' : 'these items?'),
-          asks.map((a, i) => (asks.length === 1 ? a : i + 1 + '. ' + a)).join('\n'),
-          'Once we have this, we can continue the review.',
-          'Thank you,\n' + PEOPLE.assistant.name + '\nTarnfield Commercial Insurance',
-        ].join('\n\n')
-      : ''
+      : specialist
+        ? specialist.kind === 'operations'
+          ? 'Ask an underwriter to review the written vacancy confirmation. A senior must assess the exception.'
+          : 'Ask a second reader to check the unfamiliar wording before contact or handoff.'
+        : problems.length
+          ? (problems.some((p) => p.code === 'versions')
+              ? 'Compare the document versions and record which apply.'
+              : plan.toAsk.length
+                ? 'Ask the broker to resolve the open items before handoff.'
+                : plan.deferred
+                  ? 'Wait for the outstanding broker reply. Check the follow-up date before sending another request.'
+                  : 'Complete the manual checks before handoff.') +
+            (exceptions.length ? ' Keep the guide exception visible.' : '')
+          : exceptions.length
+            ? 'A human referral is required for the guide exception' +
+              (minimum === 'chief' ? '. Only the chief has enough value authority.' : '.')
+            : minimum === 'underwriter'
+              ? 'Within the demo guide. An underwriter can consider a quote after verification.'
+              : 'The value exceeds ' +
+                (minimum === 'chief' ? '$50M' : '$10M') +
+                '. An underwriter should refer to the ' +
+                (minimum === 'chief' ? 'chief' : 'senior underwriter') +
+                '.'
+  const draft = plan.draft || plan.scheduledDraft
   const checks = [
     {
       name: 'Intake',
@@ -484,13 +672,17 @@ export function analyze(s: Submission): Analysis {
     },
     {
       name: 'Broker instructions',
-      result: open.length ? 'review' : 'complete',
+      result: extra || open.length || facts.length || notices.length ? 'review' : 'complete',
       detail:
         s.messages.at(-1)!.reading.version +
         ' · ' +
-        (open.length
-          ? open.length + ' instruction(s) need review.'
-          : 'Read the source message before handoff.'),
+        (extra
+          ? extra.detail
+          : facts.length
+            ? facts.length + ' broker statements need confirmation.'
+            : open.length
+              ? open.length + ' instruction(s) need review.'
+              : 'Read the source message before handoff.'),
     },
     {
       name: 'Value reconciliation',
@@ -522,6 +714,7 @@ export function analyze(s: Submission): Analysis {
   ]
   return {
     insured,
+    ...(statements.length ? { statements } : {}),
     problems,
     exceptions,
     amount,
@@ -530,6 +723,7 @@ export function analyze(s: Submission): Analysis {
     guide: GUIDE.version,
     asOf: GUIDE.asOf,
     draft,
+    ...(plan.scheduledDraft ? { draftReviewOn: plan.reviewDay } : {}),
     historyYears: claims.years,
     age: claims.age,
     checks,

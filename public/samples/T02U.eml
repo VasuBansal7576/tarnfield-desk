@@ -1,0 +1,17 @@
+From: Leah Reed <leah@northquay.example>
+To: intake@tarnfield.example
+Subject: =?UTF-8?B?UmU6IFtOUS1UMDJdIFByb3BlcnR5IGFuZCBHTCB8IFF1YXJyeSBMYW5lIEdvb2Rz?=
+Date: Wed, 30 Dec 2026 16:10:00 GMT
+Message-ID: <nq-t02u@tarnfield.example>
+In-Reply-To: <t02@northquay.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="tf_nq-t02u"
+
+--tf_nq-t02u
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
+
+UGxlYXNlIHJldmlldyB0aGUgYXBwbGljYXRpb24uIE91ciBzZXJ2aWNlIGRlc2sgdXNlcyB2aW9s
+ZXQgZm9sZGVycyBmb3IgSmFudWFyeSByZW5ld2Fscy4gVGhlIGNvbG9yIGlzIGZvciBvdXIgaW50
+ZXJuYWwgdHJhY2tpbmcuCgpMZWFoIFJlZWQ=
+--tf_nq-t02u--

@@ -1,8 +1,11 @@
 'use client'
+import { runtime } from './runtime'
+import { Cited } from './Cited'
+import { actions } from '../domain/transfers'
+import { EffortReport } from './Effort'
 import { useState } from 'react'
 import {
   ScanSearch,
-  ChevronRight,
   Download,
   FileArchive,
   FileJson,
@@ -21,8 +24,6 @@ import {
   SourceLink,
   Badge,
   fileURL,
-  fmtDate,
-  isClosed,
   mainField,
   timestamp,
   useWorkspace,
@@ -33,6 +34,9 @@ function LogEvent({ event: e, global = false }: { event: EventRecord; global?: b
   const item = global ? data.items.find((i) => i.id === e.caseId)! : s
   const files = item.files.filter((f) => e.sources.includes(f.id))
   const messages = item.messages.filter((m) => e.sources.includes(m.hash))
+  const byReviewer =
+    (e.transfer?.kind === 'refer' || e.transfer?.kind === 'decision') &&
+    item.decisions.find((d) => d.time === e.time && d.by === e.by)
   const seeded = e.staged === true
   return (
     <div className="event">
@@ -53,7 +57,15 @@ function LogEvent({ event: e, global = false }: { event: EventRecord; global?: b
             <ScanSearch />
           </button>
         )}
+        {e.transfer && (
+          <div className={'delivery-line ' + e.transfer.kind}>
+            <ShieldCheck />
+            {actions[e.transfer.kind]} · {e.transfer.reference}
+            {e.transfer.replaces ? ' · replaces ' + e.transfer.replaces : ''}
+          </div>
+        )}
         <p className="pre-line">{e.memo}</p>
+        {!global && byReviewer && <Cited rows={byReviewer.cited} />}
         {!!e.changes.length && (
           <ul>
             {e.changes.map((c, i) => (
@@ -65,6 +77,18 @@ function LogEvent({ event: e, global = false }: { event: EventRecord; global?: b
           <summary>Evidence and recommendation</summary>
           <div className="event-detail">
             <b>{e.guide}</b>
+            {e.work && (
+              <p>
+                Assigned to {PEOPLE[e.work.owner].name} ·{' '}
+                {{ guide: 'Within guide', exception: 'Guide exception', manual: 'Manual check' }[e.work.kind]}
+              </p>
+            )}
+            {item.firstComplete?.revision === e.revision && (
+              <p>
+                First complete evidence · Mail {item.firstComplete.turn} received{' '}
+                {timestamp(item.firstComplete.time)}
+              </p>
+            )}
             <p>{e.recommendation}</p>
             {global ? (
               <button className="link" onClick={() => choose(e.caseId, 'history')}>
@@ -92,6 +116,12 @@ function LogEvent({ event: e, global = false }: { event: EventRecord; global?: b
               </div>
             )}
             <div className="hash">
+              {e.transfer && (
+                <>
+                  <span>Transfer</span>
+                  <code>{e.transfer.sha256}</code>
+                </>
+              )}
               <span>Previous</span>
               <code>{e.previous}</code>
               <span>Event</span>
@@ -110,8 +140,8 @@ function Verify() {
   async function check() {
     setResult('waiting')
     try {
-      const r = await fetch(fileURL(s, { audit: 'status' }))
-      const status = (await r.json()) as { verified: number; emails: number }
+      const r = await runtime.request(fileURL(s, { audit: 'status' }))
+      const status = (await r.json()) as { verified: number; emails: number; transfers: number }
       if (!r.ok || status.verified !== s.rev) throw Error()
       setResult('verified')
       setText(
@@ -119,7 +149,11 @@ function Verify() {
           ' revisions · ' +
           status.emails +
           ' original email' +
-          (status.emails === 1 ? '' : 's'),
+          (status.emails === 1 ? '' : 's') +
+          ' · ' +
+          status.transfers +
+          ' transfer' +
+          (status.transfers === 1 ? '' : 's'),
       )
     } catch {
       setResult('failed')
@@ -204,6 +238,7 @@ export function Activity() {
         <h1>Activity</h1>
         <p>Review actions across your demo workspace. All times are Eastern.</p>
       </div>
+      <EffortReport />
       <div className="log-filter">
         <label className="search">
           <Search />
@@ -240,101 +275,8 @@ export function Activity() {
   )
 }
 
-export function PolicySystem() {
-  const { data, choose } = useWorkspace()
-  const results = data.items.filter(isClosed)
-  const pending = data.items.filter((s) => !!s.verification && !isClosed(s))
-  return (
-    <div className="stack">
-      <div className="section-title">
-        <div className="row wrap">
-          <h1>Policy records</h1>
-          <Chip tone="purple" dot={false}>
-            Simulated system
-          </Chip>
-        </div>
-        <p>Only a human quote approval or decline creates a final record. No policy is issued here.</p>
-      </div>
-      <section className="card details records">
-        <div className="card-title">
-          <h2>
-            Underwriting decisions <span className="counter">{results.length}</span>
-          </h2>
-        </div>
-        <div className="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Record</th>
-                <th>Insured</th>
-                <th>Total insured value</th>
-                <th>Decision maker</th>
-                <th>Outcome</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              {results.map((s) => {
-                const entry = s.decisions.at(-1)!
-                return (
-                  <tr key={s.id}>
-                    <td>
-                      <button className="link" onClick={() => choose(s.id)}>
-                        {entry.receipt}
-                      </button>
-                    </td>
-                    <td>
-                      <b>{s.analysis.insured}</b>
-                      <small>{s.id}</small>
-                    </td>
-                    <td>{usd(entry.amount)}</td>
-                    <td>
-                      {PEOPLE[entry.by].name}
-                      <small>{fmtDate(entry.time)}</small>
-                    </td>
-                    <td>
-                      <Badge s={s} />
-                    </td>
-                    <td>
-                      <button
-                        className="icon-btn"
-                        aria-label="View audit trail"
-                        onClick={() => choose(s.id, 'history')}
-                      >
-                        <History />
-                      </button>
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-        {!results.length && <div className="empty">No final decisions yet.</div>}
-      </section>
-      <section className="card details records">
-        <div className="card-title">
-          <h2>
-            Verified handoffs <span className="counter">{pending.length}</span>
-          </h2>
-        </div>
-        <p className="muted">Ready for human action. A referral keeps the case open.</p>
-        {pending.map((s) => (
-          <button key={s.id} className="record-row" onClick={() => choose(s.id)}>
-            <b>{s.analysis.insured}</b>
-            <span>{usd(s.verification?.value)}</span>
-            <span>{PEOPLE[s.owner].name}</span>
-            <Badge s={s} />
-            <ChevronRight />
-          </button>
-        ))}
-        {!pending.length && <p>No open handoffs.</p>}
-      </section>
-    </div>
-  )
-}
 export function Receipt() {
-  const { s, open, page } = useWorkspace()
+  const { s, open, page, go } = useWorkspace()
   const d = s.decisions.at(-1)!
   return (
     <Modal title="Policy system record" subtitle={d.receipt + ' · Simulated handoff'} wide="large">
@@ -383,6 +325,7 @@ export function Receipt() {
             </div>
           )}
         </dl>
+        <Cited rows={d.cited} />
         <h3>Sources used</h3>
         <div className="source-row">
           {activeFiles(s).map((f) => (
@@ -393,11 +336,18 @@ export function Receipt() {
           <Download />
           Download policy system payload
         </a>
-        <Hint>
-          This record is stored in the demo policy ledger. No price, binding or external message is generated.
-        </Hint>
+        <Hint>This is a recorded underwriting decision. No price or coverage was issued.</Hint>
       </div>
       <div className="modal-foot">
+        <button
+          className="btn"
+          onClick={() => {
+            open(null)
+            go('records')
+          }}
+        >
+          Open policy system
+        </button>
         <a className="btn" download href={fileURL(s, { audit: 'zip' })}>
           <Download />
           Audit pack

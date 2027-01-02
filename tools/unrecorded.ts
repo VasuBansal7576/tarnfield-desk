@@ -3,7 +3,7 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { unzipSync } from 'fflate'
 import { strict as assert } from 'node:assert'
 import { openSubmission, receive } from '../server/workflow'
-import { type Snapshot } from '../domain/model'
+import { type Snapshot, lines } from '../domain/model'
 import rows from '../tests/fixtures/unrecorded.json'
 
 const inbox = unzipSync(readFileSync('tests/fixtures/unrecorded.zip'))
@@ -35,6 +35,9 @@ for (const { id, thread, truth, topic } of rows) {
   results.push({
     id,
     topic,
+    text: lines(s.messages.at(-1)!),
+    reading: r,
+    reference: truth,
     expected: truth.status,
     actual: r.intent,
     correctMeaning,
@@ -67,3 +70,6 @@ console.log(
   'Messages missed by all checks',
   must.filter((t) => !t.valueWithheld).map((t) => t.id),
 )
+
+assert.equal(total.flagged, total.requiresCheck)
+assert.equal(total.withheld, total.requiresCheck)

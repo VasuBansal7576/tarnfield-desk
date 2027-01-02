@@ -32,8 +32,10 @@ export const standard: Scenario = {
   instructions: 'Please review the property and liability submission. Use the schedule as filed.',
 }
 type Field = [string, string]
-async function pdf(title: string, insured: string, fields: Field[]) {
+export async function pdf(title: string, insured: string, fields: Field[], agency = 'CEDARBROOK') {
   const doc = await PDFDocument.create()
+  doc.setCreationDate(new Date(REVIEW_DATE + 'T12:00:00Z'))
+  doc.setModificationDate(new Date(REVIEW_DATE + 'T12:00:00Z'))
   const page = doc.addPage([612, 792])
   const font = await doc.embedFont(StandardFonts.Helvetica),
     bold = await doc.embedFont(StandardFonts.HelveticaBold)
@@ -53,7 +55,7 @@ async function pdf(title: string, insured: string, fields: Field[]) {
   const rule = (y: number) =>
     page.drawLine({ start: { x: 48, y }, end: { x: 564, y }, thickness: 1, color: light })
   page.drawRectangle({ x: 0, y: 785, width: 612, height: 7, color: rgb(0.15, 0.41, 0.82) })
-  put('CEDARBROOK    /    COMMERCIAL LINES', 48, 730, 11, true, gray)
+  put(agency + '    /    COMMERCIAL LINES', 48, 730, 11, true, gray)
   put(title, 48, 670, 24, true)
   put(insured, 48, 638, 16)
   fields.forEach(([label, value], i) => {
@@ -103,23 +105,26 @@ function spreadsheet(x: Scenario) {
   const rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
   const pkg = 'http://schemas.openxmlformats.org/package/2006/relationships'
   const file = (s: string) => strToU8(header + s)
-  return zipSync({
-    '[Content_Types].xml': file(
-      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
-    ),
-    '_rels/.rels': file(
-      `<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
-    ),
-    'xl/workbook.xml': file(
-      `<workbook xmlns="${main}" xmlns:r="${rel}"><sheets><sheet name="Locations" sheetId="1" r:id="rId1"/></sheets></workbook>`,
-    ),
-    'xl/_rels/workbook.xml.rels': file(
-      `<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`,
-    ),
-    'xl/worksheets/sheet1.xml': file(
-      `<worksheet xmlns="${main}"><cols><col min="1" max="1" width="12" customWidth="1"/><col min="2" max="2" width="36" customWidth="1"/><col min="3" max="5" width="24" customWidth="1"/></cols><sheetData>${content}</sheetData></worksheet>`,
-    ),
-  })
+  return zipSync(
+    {
+      '[Content_Types].xml': file(
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+      ),
+      '_rels/.rels': file(
+        `<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+      ),
+      'xl/workbook.xml': file(
+        `<workbook xmlns="${main}" xmlns:r="${rel}"><sheets><sheet name="Locations" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+      ),
+      'xl/_rels/workbook.xml.rels': file(
+        `<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`,
+      ),
+      'xl/worksheets/sheet1.xml': file(
+        `<worksheet xmlns="${main}"><cols><col min="1" max="1" width="12" customWidth="1"/><col min="2" max="2" width="36" customWidth="1"/><col min="3" max="5" width="24" customWidth="1"/></cols><sheetData>${content}</sheetData></worksheet>`,
+      ),
+    },
+    { mtime: new Date(REVIEW_DATE + 'T12:00:00') },
+  )
 }
 export async function generate(x: Scenario) {
   if (!/^[\w .,'&()-]{3,55}$/.test(x.insured.trim()))

@@ -97,21 +97,56 @@ async function extractFile(
   }
   return doc
 }
-export async function readMail(raw: Uint8Array, existing?: Submission, sample?: string, port?: ModelPort) {
+
+/** Ignore routing traces only. Do not parse and re-serialize the signed body,
+ * normalize whitespace, ignore subject/parent or drop arbitrary custom headers. */
+export function withoutTransit(raw: Uint8Array) {
+  // The Latin-1 view is used purely for offsets. Copy every other byte verbatim.
+  const head = new TextDecoder('latin1').decode(raw.subarray(0, 32768))
+  const end = head.search(/\r?\n\r?\n/)
+  if (end < 0) return raw
+  const removals = Array.from(
+    head
+      .slice(0, end + 1 + (head[end] === '\r' ? 1 : 0))
+      .matchAll(
+        /^(?:Received|X-Processing-Note|X-Transport-Trace|X-Request-ID):[^\r\n]*(?:\r?\n[ \t]+[^\r\n]*)*\r?\n/gim,
+      ),
+  )
+  if (!removals.length) return raw
+  const clean = new Uint8Array(raw.length - removals.reduce((n, x) => n + x[0].length, 0))
+  let start = 0,
+    offset = 0
+  for (const hit of removals) {
+    const index = hit.index!
+    clean.set(raw.subarray(start, index), offset)
+    offset += index - start
+    start = index + hit[0].length
+  }
+  clean.set(raw.subarray(start), offset)
+  return clean
+}
+export async function envelope(raw: Uint8Array) {
   const hash = await sha(raw)
   const mail = await unpack(raw)
-  const previous = existing?.messages ?? []
   const id = mail.messageId?.trim() || 'sha-' + hash
   requireThat(id.length <= 250, 'Message ID too long.')
-  if (previous.some((m) => m.hash === hash))
-    throw new DeskError('This exact email is already in the file. Nothing changed.', 409)
-  if (previous.some((m) => m.id === id))
-    throw new DeskError('A changed message reused an earlier ID. Verify the source before continuing.', 409)
   const sender = mail.from!.address!.trim().toLowerCase()
   requireThat(
     /^[^@\s]+@[\w.-]+\.example$/i.test(sender),
     'Only fictional broker mail from a .example address is accepted.',
   )
+  const normalized = withoutTransit(raw)
+  const contentHash = normalized === raw ? hash : await sha(normalized)
+  return { hash, mail, sender, id, contentHash }
+}
+
+export async function readMail(raw: Uint8Array, existing?: Submission, sample?: string, port?: ModelPort) {
+  const { hash, mail, sender, id, contentHash } = await envelope(raw)
+  const previous = existing?.messages ?? []
+  if (previous.some((m) => (m.contentHash ?? m.hash) === contentHash))
+    throw new DeskError('This exact email is already in the file. Nothing changed.', 409)
+  if (previous.some((m) => m.id === id))
+    throw new DeskError('A changed message reused an earlier ID. Verify the source before continuing.', 409)
   if (previous.length) {
     requireThat(previous.length < 14, 'The demo supports up to 14 messages per file.')
     requireThat(
@@ -123,6 +158,7 @@ export async function readMail(raw: Uint8Array, existing?: Submission, sample?: 
     documents: DocumentFile[] = []
   const bare = {
     id,
+    ...(contentHash === hash ? {} : { contentHash }),
     hash,
     number,
     sample,
@@ -166,6 +202,7 @@ export function makeMail(
   attachments: FilePart[],
   prior?: Message,
   ident?: string,
+  sentAt = Date.now(),
 ) {
   const text = body.trim(),
     sender = prior?.sender || from.trim().toLowerCase()
@@ -185,7 +222,7 @@ export function makeMail(
     'From: ' + sender,
     'To: intake@tarnfield.example',
     'Subject: =?UTF-8?B?' + bufTo64(new TextEncoder().encode(subject.trim())) + '?=',
-    'Date: ' + new Date().toUTCString(),
+    'Date: ' + new Date(sentAt).toUTCString(),
     'Message-ID: <' + nonce + '@tarnfield.example>',
     ...(prior ? ['In-Reply-To: ' + prior.id] : []),
     'MIME-Version: 1.0',

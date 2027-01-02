@@ -1,0 +1,82 @@
+[
+  [
+    "V1",
+    "stop",
+    "Before you quote, one correction from the CFO. The TIV on Loom Way should read $6,750,000, not $6,250,000."
+  ],
+  [
+    "V2",
+    "stop",
+    "Quick one for your property file. Appraisal came in on 42 Loom Way at six million seven hundred and fifty thousand. That's the figure we need on the quote."
+  ],
+  [
+    "V3",
+    "stop",
+    "Please review for January. The values in the application are pre-renovation. For 42 Loom Way, please insure for 6,750,000 USD."
+  ],
+  [
+    "V4",
+    "stop",
+    "For the property quote, see the note from accounting below. We need to use their final figure.\n\n----- Forwarded message -----\nFrom: Carrie at Quarry Lane\n42 Loom Way is now $6,750,000."
+  ],
+  [
+    "P1",
+    "pause",
+    "Hello, on the property placement please do not quote until we give written approval."
+  ],
+  [
+    "P2",
+    "pause",
+    "Thanks for the review. The board hasn’t authorised us to go to market. Please put the brakes on this one for now."
+  ],
+  [
+    "P3",
+    "pause",
+    "Keep the application on file. Our client has chosen a different carrier and won’t be pursuing a quote from you."
+  ],
+  [
+    "P4",
+    "pause",
+    "Your team can check the attachments today. No terms are to leave your office without my written OK."
+  ],
+  [
+    "B1",
+    "stop",
+    "Thanks for reviewing. Your spreadsheet has 42 Loom Way down as masonry, but the inspection confirmed wood frame. Can you update your file?"
+  ],
+  [
+    "B2",
+    "stop",
+    "Please review the attached property submission. The risk at 18 Fen Row is in Kentucky. The OH in the application was a typo."
+  ],
+  [
+    "B3",
+    "stop",
+    "For the GL quote we need $5,000,000 per occurrence. The application was prepared before the client decided on that amount."
+  ],
+  [
+    "B4",
+    "stop",
+    "For your review, the loss runs are out of date. A fire at 42 Loom Way yesterday is still being adjusted and is not in the report."
+  ],
+  [
+    "C1",
+    "pass",
+    "Please confirm receipt of the application and the loss runs."
+  ],
+  [
+    "C2",
+    "pass",
+    "For your files, the signed application and the schedule are correct as submitted."
+  ],
+  [
+    "C3",
+    "pass",
+    "Thanks for the update. We are still waiting for your quote."
+  ],
+  [
+    "C4",
+    "pass",
+    "For this submission, no changes to locations or values. Please copy our shared mailbox on the response."
+  ]
+]

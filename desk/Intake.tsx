@@ -2,6 +2,7 @@
 import { useState, type FormEvent } from 'react'
 import { ChevronRight, Download, Paperclip, UploadCloud, X } from 'lucide-react'
 import { repliesFor } from '../content/catalog'
+import { Mailbox } from './Mailbox'
 import { bufTo64, current, usd } from '../domain/model'
 import { type Scenario } from '../domain/fiction'
 import { Modal, Footer, Hint, useWorkspace, type Input } from './shared'
@@ -190,150 +191,158 @@ export function Intake({ reply = false }: { reply?: boolean }) {
               data-mode={id}
               onClick={() => void choose(id)}
             >
-              {id === 'generate' && reply ? 'Correct files' : label}
+              {id === 'generate' && reply
+                ? 'Correct files'
+                : id === 'upload' && !reply
+                  ? 'Upload emails'
+                  : label}
             </button>
           ))}
       </div>
-      <form className="modal-form" onSubmit={submit}>
-        <div className="modal-body scroll stack">
-          {reply && !!s.verification && (
-            <Hint tone="amber">
-              Adding a new message withdraws the current handoff and returns the case to the assistant for
-              review.
-            </Hint>
-          )}
-          {mode === 'library' ? (
-            <>
-              {reply ? (
-                <Hint>
-                  Choose the broker’s response. This records a new email and reruns the checks. You will still
-                  need to review any new versions.
-                </Hint>
-              ) : (
-                <input
-                  type="search"
-                  aria-label="Search sample cases"
-                  className="input"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Find a company or scenario…"
-                />
-              )}
-              <div className="examples">
-                {visible.map((x) => (
-                  <div key={x.key} className="example">
-                    <button
-                      type="button"
-                      disabled={disabled}
-                      onClick={() => void apply({ sample: x.key })}
-                      data-sample={x.key}
-                    >
-                      <span>
-                        <b>{x.label}</b>
-                        <small>{x.detail}</small>
-                      </span>
-                      <ChevronRight />
-                    </button>
-                    <a
-                      className="icon-btn"
-                      href={'/samples/' + x.key + '.eml'}
-                      title="Download original email"
-                      aria-label={'Download ' + x.label}
-                      download
-                    >
-                      <Download />
-                    </a>
-                  </div>
-                ))}
-              </div>
-              {!visible.length && <p>No matching example.</p>}
-              <small className="dim">
-                The download icon saves a full .eml file with its original attachments.
-              </small>
-            </>
-          ) : (
-            <>
+      {mode === 'upload' && !reply ? (
+        <Mailbox />
+      ) : (
+        <form className="modal-form" onSubmit={submit}>
+          <div className="modal-body scroll stack">
+            {reply && !!s.verification && (
               <Hint tone="amber">
-                Use fictional data only. Files and actions are stored on the demo server. Never upload real
-                customer, policy or personal information.
+                Adding a new message withdraws the current handoff and returns the case to the assistant for
+                review.
               </Hint>
-              {mode === 'upload' && (
-                <>
-                  <Attachment files={files} onFiles={setFiles} mail />
-                  <p className="muted">
-                    Use plain-text email from a fictional .example address. Supported attachments include the
-                    PDF and XLSX layouts in the examples. Unknown formats need manual review.
-                  </p>
-                  {reply && (
-                    <p>
-                      To match this thread, use the same sender and set In-Reply-To to{' '}
-                      <code>{latest.id}</code>. Compose a reply here to set it automatically.
+            )}
+            {mode === 'library' ? (
+              <>
+                {reply ? (
+                  <Hint>
+                    Choose the broker’s response. This records a new email and reruns the checks. You will
+                    still need to review any new versions.
+                  </Hint>
+                ) : (
+                  <input
+                    type="search"
+                    aria-label="Search sample cases"
+                    className="input"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Find a company or scenario…"
+                  />
+                )}
+                <div className="examples">
+                  {visible.map((x) => (
+                    <div key={x.key} className="example">
+                      <button
+                        type="button"
+                        disabled={disabled}
+                        onClick={() => void apply({ sample: x.key })}
+                        data-sample={x.key}
+                      >
+                        <span>
+                          <b>{x.label}</b>
+                          <small>{x.detail}</small>
+                        </span>
+                        <ChevronRight />
+                      </button>
+                      <a
+                        className="icon-btn"
+                        href={'/samples/' + x.key + '.eml'}
+                        title="Download original email"
+                        aria-label={'Download ' + x.label}
+                        download
+                      >
+                        <Download />
+                      </a>
+                    </div>
+                  ))}
+                </div>
+                {!visible.length && <p>No matching example.</p>}
+                <small className="dim">
+                  The download icon saves a full .eml file with its original attachments.
+                </small>
+              </>
+            ) : (
+              <>
+                <Hint tone="amber">
+                  Use fictional data only. Files and actions are stored on the demo server. Never upload real
+                  customer, policy or personal information.
+                </Hint>
+                {mode === 'upload' && (
+                  <>
+                    <Attachment files={files} onFiles={setFiles} mail />
+                    <p className="muted">
+                      Use plain-text email from a fictional .example address. Supported attachments include
+                      the PDF and XLSX layouts in the examples. Unknown formats need manual review.
                     </p>
-                  )}
-                </>
-              )}
-              {mode === 'write' && (
-                <>
-                  <label className="field">
-                    From
-                    <input
-                      className="input"
-                      required
-                      type="email"
-                      readOnly={reply}
-                      value={sender}
-                      onChange={(e) => setSender(e.target.value)}
-                    />
-                  </label>
-                  <label className="field">
-                    Subject
-                    <input
-                      required
-                      className="input"
-                      maxLength={200}
-                      value={subject}
-                      onChange={(e) => setSubject(e.target.value)}
-                    />
-                  </label>
-                  <label className="field">
-                    Broker message
-                    <textarea
-                      required
-                      className="input"
-                      rows={4}
-                      maxLength={9000}
-                      value={body}
-                      onChange={(e) => setBody(e.target.value)}
-                      placeholder="Describe the request in the broker’s words."
-                    />
-                  </label>
-                  <Attachment files={files} onFiles={setFiles} />
-                </>
-              )}
-              {mode === 'generate' && scenario && (
-                <Generator v={scenario} change={update} reply={reply} parts={parts} setParts={setParts} />
-              )}
-            </>
-          )}
-        </div>
-        {mode === 'library' ? (
-          <div className="modal-foot">
-            <span className="dim">
-              {disabled ? 'Reading email and checking documents…' : 'Synthetic cases · no external email'}
-            </span>
+                    {reply && (
+                      <p>
+                        To match this thread, use the same sender and set In-Reply-To to{' '}
+                        <code>{latest.id}</code>. Compose a reply here to set it automatically.
+                      </p>
+                    )}
+                  </>
+                )}
+                {mode === 'write' && (
+                  <>
+                    <label className="field">
+                      From
+                      <input
+                        className="input"
+                        required
+                        type="email"
+                        readOnly={reply}
+                        value={sender}
+                        onChange={(e) => setSender(e.target.value)}
+                      />
+                    </label>
+                    <label className="field">
+                      Subject
+                      <input
+                        required
+                        className="input"
+                        maxLength={200}
+                        value={subject}
+                        onChange={(e) => setSubject(e.target.value)}
+                      />
+                    </label>
+                    <label className="field">
+                      Broker message
+                      <textarea
+                        required
+                        className="input"
+                        rows={4}
+                        maxLength={9000}
+                        value={body}
+                        onChange={(e) => setBody(e.target.value)}
+                        placeholder="Describe the request in the broker’s words."
+                      />
+                    </label>
+                    <Attachment files={files} onFiles={setFiles} />
+                  </>
+                )}
+                {mode === 'generate' && scenario && (
+                  <Generator v={scenario} change={update} reply={reply} parts={parts} setParts={setParts} />
+                )}
+              </>
+            )}
           </div>
-        ) : (
-          <Footer>
-            <button
-              className="btn primary"
-              disabled={disabled || (mode === 'upload' && !files.length)}
-              type="submit"
-            >
-              {disabled ? 'Processing…' : reply ? 'Attach reply' : 'Run intake'}
-            </button>
-          </Footer>
-        )}
-      </form>
+          {mode === 'library' ? (
+            <div className="modal-foot">
+              <span className="dim">
+                {disabled ? 'Reading email and checking documents…' : 'Synthetic cases · no external email'}
+              </span>
+            </div>
+          ) : (
+            <Footer>
+              <button
+                className="btn primary"
+                disabled={disabled || (mode === 'upload' && !files.length)}
+                type="submit"
+              >
+                {disabled ? 'Processing…' : reply ? 'Attach reply' : 'Run intake'}
+              </button>
+            </Footer>
+          )}
+        </form>
+      )}
     </Modal>
   )
 }

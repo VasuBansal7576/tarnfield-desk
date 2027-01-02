@@ -1,0 +1,746 @@
+{
+  "modelName": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "weights": "c80a8b34256ea453093d612e3ac48d3d965a0c0a48c7906709af8b8e28461bf9",
+  "summary": {
+    "seeded brief": {
+      "pass": 4,
+      "n": 6
+    },
+    "specific question": {
+      "pass": 18,
+      "n": 20
+    },
+    "not in packet": {
+      "pass": 7,
+      "n": 8
+    },
+    "changed raw mail": {
+      "pass": 12,
+      "n": 12
+    }
+  },
+  "metrics": [
+    {
+      "type": "seeded brief",
+      "file": "TF-1040",
+      "query": "",
+      "wanted": [
+        "M2.1",
+        "D3/E7",
+        "D1/value",
+        "D2/claims"
+      ],
+      "found": [
+        "M2.1",
+        "D3/E7",
+        "D1/value",
+        "D2/claims",
+        "D1/passage1"
+      ],
+      "passed": true,
+      "elapsed": 359,
+      "scored": 16
+    },
+    {
+      "type": "seeded brief",
+      "file": "TF-1047",
+      "query": "",
+      "wanted": [
+        "M1.3",
+        "D1/value",
+        "D3/description"
+      ],
+      "found": [
+        "M1.3",
+        "D2/J9",
+        "D1/value",
+        "D3/description",
+        "D1/passage1"
+      ],
+      "passed": true,
+      "elapsed": 372,
+      "scored": 19
+    },
+    {
+      "type": "seeded brief",
+      "file": "TF-1049",
+      "query": "",
+      "wanted": [
+        "M2.3",
+        "M2.4",
+        "D2/D6",
+        "D1/gl"
+      ],
+      "found": [
+        "M2.3",
+        "M2.4",
+        "D2/D6",
+        "D1/gl",
+        "D3/claims",
+        "D1/passage1"
+      ],
+      "passed": true,
+      "elapsed": 470,
+      "scored": 22
+    },
+    {
+      "type": "seeded brief",
+      "file": "TF-1048",
+      "query": "",
+      "wanted": [
+        "D1/value",
+        "D3/E6:E7"
+      ],
+      "found": [
+        "M1.3",
+        "D3/E6",
+        "D1/value",
+        "D2/claims",
+        "D1/passage1"
+      ],
+      "passed": false,
+      "elapsed": 268,
+      "scored": 15
+    },
+    {
+      "type": "seeded brief",
+      "file": "TF-1046",
+      "query": "",
+      "wanted": [
+        "M1.4",
+        "D3/description",
+        "D1/value"
+      ],
+      "found": [
+        "M1.3",
+        "D2/H7",
+        "D1/value",
+        "D3/description",
+        "D1/passage1"
+      ],
+      "passed": false,
+      "elapsed": 401,
+      "scored": 20
+    },
+    {
+      "type": "seeded brief",
+      "file": "TF-1038",
+      "query": "",
+      "wanted": [
+        "D3/issued"
+      ],
+      "found": [
+        "M1.3",
+        "D2/I9",
+        "D1/value",
+        "D3/issued",
+        "D1/passage1"
+      ],
+      "passed": true,
+      "elapsed": 386,
+      "scored": 15
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1040",
+      "query": "What is the amount for 42 Loom Way?",
+      "wanted": [
+        "M2.1"
+      ],
+      "found": [
+        "M2.1",
+        "D3/E7"
+      ],
+      "passed": true,
+      "elapsed": 1314,
+      "scored": 60
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1040",
+      "query": "How much of this risk is at 18 Fen Row?",
+      "wanted": [
+        "D3/E6"
+      ],
+      "found": [
+        "D3/E6"
+      ],
+      "passed": true,
+      "elapsed": 1101,
+      "scored": 57
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1040",
+      "query": "When does coverage start?",
+      "wanted": [
+        "D1/term"
+      ],
+      "found": [
+        "D1/term",
+        "D2/start"
+      ],
+      "passed": true,
+      "elapsed": 808,
+      "scored": 56
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1040",
+      "query": "Which site is built in steel?",
+      "wanted": [
+        "D3/D6"
+      ],
+      "found": [
+        "D3/D6"
+      ],
+      "passed": true,
+      "elapsed": 853,
+      "scored": 57
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1040",
+      "query": "What claims did they have?",
+      "wanted": [
+        "D2/claims",
+        "D2/passage1"
+      ],
+      "found": [
+        "D2/claims"
+      ],
+      "passed": true,
+      "elapsed": 758,
+      "scored": 55
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1040",
+      "query": "What is the general liability limit?",
+      "wanted": [
+        "D1/gl"
+      ],
+      "found": [
+        "D1/gl",
+        "D2/lines"
+      ],
+      "passed": true,
+      "elapsed": 851,
+      "scored": 56
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1040",
+      "query": "Which broker sent this in?",
+      "wanted": [
+        "D1/broker"
+      ],
+      "found": [
+        "M1.6",
+        "M2.4"
+      ],
+      "passed": false,
+      "elapsed": 815,
+      "scored": 60
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1047",
+      "query": "What happened in the prior claim?",
+      "wanted": [
+        "D3/description"
+      ],
+      "found": [
+        "D3/description"
+      ],
+      "passed": true,
+      "elapsed": 925,
+      "scored": 63
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1047",
+      "query": "How much was paid on the loss?",
+      "wanted": [
+        "D3/paid"
+      ],
+      "found": [
+        "D3/paid"
+      ],
+      "passed": true,
+      "elapsed": 928,
+      "scored": 63
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1047",
+      "query": "Were any reserves left?",
+      "wanted": [
+        "D3/reserve"
+      ],
+      "found": [
+        "D3/reserve"
+      ],
+      "passed": true,
+      "elapsed": 824,
+      "scored": 63
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1047",
+      "query": "When did the loss happen?",
+      "wanted": [
+        "D3/date"
+      ],
+      "found": [
+        "D3/date"
+      ],
+      "passed": true,
+      "elapsed": 935,
+      "scored": 63
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1047",
+      "query": "What business is the insured in?",
+      "wanted": [
+        "D1/industry"
+      ],
+      "found": [
+        "D3/insured",
+        "D1/insured"
+      ],
+      "passed": false,
+      "elapsed": 946,
+      "scored": 63
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1047",
+      "query": "What are the annual sales?",
+      "wanted": [
+        "D1/sales"
+      ],
+      "found": [
+        "D1/sales"
+      ],
+      "passed": true,
+      "elapsed": 965,
+      "scored": 67
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1047",
+      "query": "What is the reported value of contents at 18 Park Ave?",
+      "wanted": [
+        "D2/F9"
+      ],
+      "found": [
+        "D2/F9",
+        "D3/incurred"
+      ],
+      "passed": true,
+      "elapsed": 1078,
+      "scored": 63
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1049",
+      "query": "Which site is made of wood according to the survey?",
+      "wanted": [
+        "M2.3"
+      ],
+      "found": [
+        "M2.3"
+      ],
+      "passed": true,
+      "elapsed": 1278,
+      "scored": 73
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1049",
+      "query": "How much GL does the broker want per occurrence?",
+      "wanted": [
+        "M2.4"
+      ],
+      "found": [
+        "M2.4",
+        "D1/gl"
+      ],
+      "passed": true,
+      "elapsed": 1441,
+      "scored": 73
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1049",
+      "query": "What is the aggregate liability limit on the application?",
+      "wanted": [
+        "D1/aggregate"
+      ],
+      "found": [
+        "D1/aggregate"
+      ],
+      "passed": true,
+      "elapsed": 1147,
+      "scored": 67
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1049",
+      "query": "When was the loss report issued?",
+      "wanted": [
+        "D3/issued"
+      ],
+      "found": [
+        "D3/issued"
+      ],
+      "passed": true,
+      "elapsed": 1008,
+      "scored": 69
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1049",
+      "query": "What material is listed for 74 Birch Avenue in the spreadsheet?",
+      "wanted": [
+        "D2/D6"
+      ],
+      "found": [
+        "D2/D6",
+        "M2.3"
+      ],
+      "passed": true,
+      "elapsed": 1221,
+      "scored": 68
+    },
+    {
+      "type": "specific question",
+      "file": "TF-1049",
+      "query": "Which address in Akron is included?",
+      "wanted": [
+        "D2/E8",
+        "D2/D8",
+        "D2/C8"
+      ],
+      "found": [
+        "D2/E8"
+      ],
+      "passed": true,
+      "elapsed": 967,
+      "scored": 68
+    },
+    {
+      "type": "not in packet",
+      "file": "TF-1040",
+      "query": "Is the freighter covered for maritime piracy in Singapore?",
+      "wanted": [],
+      "found": [],
+      "passed": true,
+      "elapsed": 483,
+      "scored": 32
+    },
+    {
+      "type": "not in packet",
+      "file": "TF-1040",
+      "query": "Who installed the sprinkler system?",
+      "wanted": [],
+      "found": [],
+      "passed": true,
+      "elapsed": 449,
+      "scored": 32
+    },
+    {
+      "type": "not in packet",
+      "file": "TF-1040",
+      "query": "What is the amount at 99 Jupiter Drive?",
+      "wanted": [],
+      "found": [],
+      "passed": true,
+      "elapsed": 448,
+      "scored": 32
+    },
+    {
+      "type": "not in packet",
+      "file": "TF-1047",
+      "query": "Who is the owner of the competing brokerage?",
+      "wanted": [],
+      "found": [],
+      "passed": true,
+      "elapsed": 520,
+      "scored": 38
+    },
+    {
+      "type": "not in packet",
+      "file": "TF-1047",
+      "query": "What is the airspeed of an unladen swallow?",
+      "wanted": [],
+      "found": [],
+      "passed": true,
+      "elapsed": 556,
+      "scored": 38
+    },
+    {
+      "type": "not in packet",
+      "file": "TF-1049",
+      "query": "How old is the roof at 74 Birch Avenue?",
+      "wanted": [],
+      "found": [
+        "M2.3",
+        "D2/D6"
+      ],
+      "passed": false,
+      "elapsed": 1249,
+      "scored": 73
+    },
+    {
+      "type": "not in packet",
+      "file": "TF-1049",
+      "query": "Does the policy cover cyber extortion?",
+      "wanted": [],
+      "found": [],
+      "passed": true,
+      "elapsed": 513,
+      "scored": 39
+    },
+    {
+      "type": "not in packet",
+      "file": "TF-1049",
+      "query": "What does the asbestos survey cost?",
+      "wanted": [],
+      "found": [],
+      "passed": true,
+      "elapsed": 496,
+      "scored": 39
+    },
+    {
+      "type": "changed raw mail",
+      "file": "ALT-1",
+      "query": "",
+      "wanted": [
+        "M1.2",
+        "D2/E6",
+        "D1/value"
+      ],
+      "found": [
+        "M1.2",
+        "D2/E6",
+        "D1/value",
+        "D3/claims"
+      ],
+      "passed": true,
+      "elapsed": 273,
+      "scored": 14
+    },
+    {
+      "type": "changed raw mail",
+      "file": "ALT-2",
+      "query": "",
+      "wanted": [
+        "M1.2",
+        "D1/E7",
+        "D3/value"
+      ],
+      "found": [
+        "M1.2",
+        "D1/E7",
+        "D3/value",
+        "D2/claims"
+      ],
+      "passed": true,
+      "elapsed": 266,
+      "scored": 14
+    },
+    {
+      "type": "changed raw mail",
+      "file": "ALT-3",
+      "query": "",
+      "wanted": [
+        "M1.1",
+        "D3/E6",
+        "D2/value"
+      ],
+      "found": [
+        "M1.1",
+        "D3/E6",
+        "D2/value",
+        "D1/claims"
+      ],
+      "passed": true,
+      "elapsed": 272,
+      "scored": 14
+    },
+    {
+      "type": "changed raw mail",
+      "file": "ALT-4",
+      "query": "",
+      "wanted": [
+        "M1.1",
+        "D2/E7",
+        "D1/value"
+      ],
+      "found": [
+        "M1.1",
+        "D2/E7",
+        "D1/value",
+        "D3/claims"
+      ],
+      "passed": true,
+      "elapsed": 286,
+      "scored": 14
+    },
+    {
+      "type": "changed raw mail",
+      "file": "ALT-5",
+      "query": "",
+      "wanted": [
+        "M1.2",
+        "D1/E6",
+        "D3/value"
+      ],
+      "found": [
+        "M1.2",
+        "D1/E6",
+        "D3/value",
+        "D2/claims"
+      ],
+      "passed": true,
+      "elapsed": 267,
+      "scored": 14
+    },
+    {
+      "type": "changed raw mail",
+      "file": "ALT-6",
+      "query": "",
+      "wanted": [
+        "M1.2",
+        "D3/E7",
+        "D2/value"
+      ],
+      "found": [
+        "M1.2",
+        "D3/E7",
+        "D2/value",
+        "D1/claims"
+      ],
+      "passed": true,
+      "elapsed": 275,
+      "scored": 14
+    },
+    {
+      "type": "changed raw mail",
+      "file": "ALT-7",
+      "query": "",
+      "wanted": [
+        "M1.1",
+        "D2/E6",
+        "D1/value"
+      ],
+      "found": [
+        "M1.1",
+        "D2/E6",
+        "D1/value",
+        "D3/claims"
+      ],
+      "passed": true,
+      "elapsed": 265,
+      "scored": 14
+    },
+    {
+      "type": "changed raw mail",
+      "file": "ALT-8",
+      "query": "",
+      "wanted": [
+        "M1.1",
+        "D1/E7",
+        "D3/value"
+      ],
+      "found": [
+        "M1.1",
+        "D1/E7",
+        "D3/value",
+        "D2/claims"
+      ],
+      "passed": true,
+      "elapsed": 264,
+      "scored": 14
+    },
+    {
+      "type": "changed raw mail",
+      "file": "ALT-9",
+      "query": "",
+      "wanted": [
+        "M1.2",
+        "D3/E6",
+        "D2/value"
+      ],
+      "found": [
+        "M1.2",
+        "D3/E6",
+        "D2/value",
+        "D1/claims"
+      ],
+      "passed": true,
+      "elapsed": 271,
+      "scored": 14
+    },
+    {
+      "type": "changed raw mail",
+      "file": "ALT-10",
+      "query": "",
+      "wanted": [
+        "M1.2",
+        "D2/E7",
+        "D1/value"
+      ],
+      "found": [
+        "M1.2",
+        "D2/E7",
+        "D1/value",
+        "D3/claims"
+      ],
+      "passed": true,
+      "elapsed": 267,
+      "scored": 14
+    },
+    {
+      "type": "changed raw mail",
+      "file": "ALT-11",
+      "query": "",
+      "wanted": [
+        "M1.1",
+        "D1/E6",
+        "D3/value"
+      ],
+      "found": [
+        "M1.1",
+        "D1/E6",
+        "D3/value",
+        "D2/claims"
+      ],
+      "passed": true,
+      "elapsed": 259,
+      "scored": 14
+    },
+    {
+      "type": "changed raw mail",
+      "file": "ALT-12",
+      "query": "",
+      "wanted": [
+        "M1.1",
+        "D3/E7",
+        "D2/value"
+      ],
+      "found": [
+        "M1.1",
+        "D3/E7",
+        "D2/value",
+        "D1/claims"
+      ],
+      "passed": true,
+      "elapsed": 301,
+      "scored": 14
+    }
+  ]
+}

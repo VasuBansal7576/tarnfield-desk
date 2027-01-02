@@ -1,56 +1,227 @@
 import {
   current,
-  lines,
+  attachmentHolds,
   writerFor,
-  type Message,
   type Submission,
   type Component,
   type Source,
+  type Site,
   type Writer,
 } from './model'
 
+import { writtenPermission, type WrittenPermission } from './permission'
+import { supportingLines, pauseEvidence } from './instructions'
+import { lines } from './model'
+import { brokerFacts } from './brokerFacts'
+import { confirmsReplacement, outstandingValues, valueNotices } from './values'
+export { supportingLines } from './instructions'
+
 export function unresolved(s: Submission) {
-  return s.messages.filter(
-    (m) =>
-      m.number > (s.scopeReview?.turn ?? 0) &&
-      ['manual', 'change', 'unclear', 'hold'].includes(m.reading.intent),
-  )
-}
-export function releaseLine(text: string) {
-  const no =
-    /\b(no|never|not|don't|don’t|cannot|can't|can't|would|if|once|until|before|unless|may|might|when|could|only|previously|last year)\b|[?]/i
-  return (
-    !no.test(text) &&
-    /^(?:(?:yes|hi|okay|ok|confirmed|thanks)[,!.\s]+)?(?:please (?:resume|proceed)|go ahead and (?:quote|resume)|you can proceed|(?:please )?(?:release|lift) the hold|the hold is lifted)\b/i.test(
-      text.trim(),
+  const readings = s.messages
+    .map((m) => {
+      if (m.reading.intent === 'hold') return m
+      // Historical readings never override a current deterministic pause.
+      const flagged = pauseEvidence(lines(m), s.messages.slice(0, m.number - 1).flatMap(lines))
+      return flagged.length
+        ? {
+            ...m,
+            reading: {
+              ...m.reading,
+              intent: 'hold' as const,
+              lines: flagged,
+              explanation: 'The broker requested a pause. A later written release is required.',
+            },
+          }
+        : m
+    })
+    .filter(
+      (m) =>
+        m.number > (s.scopeReview?.turn ?? 0) &&
+        !(m.reading.intent === 'hold' && m.number <= (s.release?.turn ?? 0)) &&
+        ['manual', 'change', 'unclear', 'hold'].includes(m.reading.intent) &&
+        !(m.reading.guard === 'forms' && m.reading.intent === 'unclear' && confirmsReplacement(s, m)),
     )
-  )
+  for (const flag of s.readingFlags ?? []) {
+    if (flag.at <= (s.scopeReview?.at ?? -1) || (flag.kind === 'hold' && flag.at <= (s.release?.at ?? -1)))
+      continue
+    const m = s.messages[flag.turn - 1]
+    if (m)
+      readings.push({
+        ...m,
+        reading: {
+          intent: flag.kind === 'hold' ? 'hold' : 'unclear',
+          edits: [],
+          lines: [flag.line],
+          method: 'manual',
+          version: 'Reviewer flag',
+          explanation: flag.reason,
+          guard: flag.kind === 'hold' ? 'release' : 'clarify',
+        },
+      })
+  }
+  for (const pause of attachmentHolds(s)) {
+    const m = s.messages[pause.mail - 1]
+    if (m)
+      readings.push({
+        ...m,
+        reading: {
+          intent: 'hold',
+          edits: [],
+          lines: [],
+          method: 'rules',
+          version: 'PDF instruction',
+          attachment: pause.source,
+          explanation: pause.detail,
+          guard: 'release',
+        },
+      })
+  }
+  return readings
 }
 export function hasOpenHold(s: Submission) {
   return unresolved(s).some((m) => m.reading.intent === 'hold')
 }
-export function canClearScope(s: Submission) {
+export function releaseReview(s: Submission): WrittenPermission {
   const pauses = unresolved(s).filter((m) => m.reading.intent === 'hold')
-  if (!pauses.length) return true
-  const latest = s.messages.at(-1)!
-  return (
-    latest.number > pauses.at(-1)!.number &&
-    supportingLines(latest).some((l) => !l.id.endsWith('.S') && releaseLine(l.text))
+  if (!pauses.length || s.messages.length <= Math.max(...pauses.map((m) => m.number)))
+    return { choices: [], reason: 'This file is paused. A later, explicit written release is required.' }
+  return writtenPermission(s)
+}
+export function releaseChoices(s: Submission) {
+  return releaseReview(s).choices
+}
+
+export function inclusionChoice(s: Submission, site: Site) {
+  const address = site.address
+    .split(',')[0]
+    .trim()
+    .replace(/^\d+\s+/, '')
+    .toLowerCase()
+  const grid = current(s, 'schedule')
+  if (
+    !grid?.sheet ||
+    address.length < 4 ||
+    grid.sheet.sites.filter((r) => r.address.toLowerCase().includes(address)).length !== 1
+  )
+    return
+  return supportingLines(s.messages.at(-1)!).find(
+    (l) =>
+      !l.id.endsWith('.S') &&
+      l.text.toLowerCase().includes(address) &&
+      /\b(?:includ(?:e|ed|ing)|add|keep|retain|cover)\b/i.test(l.text) &&
+      !/\b(?:if|unless|except|not|don['’]t|exclude|uncertain|maybe|might|option|pending|possibly|previously)\b|\?/i.test(
+        l.text,
+      ),
   )
 }
-export function supportingLines(m: Message) {
-  const usable = []
-  for (const line of lines(m)) {
-    const text = line.text.trim()
-    if (/^(?:-{2,}\s*(original|forwarded)|on .+ wrote:|from:\s|sent from my|best regards[,! ]*$)/i.test(text))
-      break
-    if (text.startsWith('>') || text.length < 5 || text === m.from || text === m.sender) continue
-    if (/^(hi|hello|dear|hey|thank you|thanks|regards|best|sincerely)(?:\s+[\w.]+){0,2}[,.! ]*$/i.test(text))
-      continue
-    usable.push(line)
+/** A click cannot replace a written release, corrected figures or a new scope
+ * instruction. Return only the lines a reviewer may cite for this action. */
+export function scopeGate(s: Submission) {
+  const latest = s.messages.at(-1)!
+  const open = unresolved(s)
+  const pauses = open.filter((m) => m.reading.intent === 'hold')
+  let choices = supportingLines(latest)
+  const block = (reason: string) => ({ allowed: false, reason, choices: [] as typeof choices })
+  if (pauses.length) {
+    const review = releaseReview(s)
+    choices = review.choices
+    if (!choices.length) return block(review.reason)
   }
-  return usable
+  if (outstandingValues(s).length)
+    return block(
+      'The broker’s correction is still missing from the current forms. Reconcile the application and schedule first.',
+    )
+  const facts = brokerFacts(s)
+  const mismatch = facts.find((f) => !f.resolvedBy)
+  if (mismatch) return block(mismatch.title + '. Confirm the matching evidence first.')
+  const grid = current(s, 'schedule')
+  if (grid?.sheet && !grid.sheet.optionalLastSite && (s.scopeReview?.turn ?? 0) < grid.mail) {
+    const conditional = grid.sheet.sites.filter((t) => t.scope === 'See email')
+    if (conditional.length) {
+      const selected = conditional.map((site) => inclusionChoice(s, site))
+      if (selected.some((x) => !x))
+        return block('The schedule refers to broker instructions. Confirm each listed location in writing.')
+      choices = choices.filter((l) => selected.some((x) => x?.id === l.id))
+      if (!choices.length) return block('Select a written confirmation of the location marked for review.')
+    }
+  }
+  const edits = open.filter((m) => m.reading.intent !== 'hold')
+  if (!edits.length) return { allowed: true, choices, reason: '' }
+  const offer = exclusionOffer(s)
+  if (offer && edits.every((m) => m.number === latest.number && m.reading.version !== 'Reviewer flag'))
+    return { allowed: true, choices: [offer.line], reason: '' }
+  const confirmed = valueNotices(s).filter((n) => !n.needs.length)
+  const app = current(s, 'application')
+  const aligned =
+    !!app?.application?.value &&
+    app.application.value === grid?.sheet?.total &&
+    !app.problems.length &&
+    !grid.problems.length
+  for (const edit of edits) {
+    const sameTurn = latest.number === edit.number
+    const supported =
+      aligned &&
+      (confirmed.some((c) => c.turn === edit.number) ||
+        (edit.reading.version !== 'Reviewer flag' &&
+          edit.reading.intent !== 'change' &&
+          facts.some((f) => f.turn === edit.number && f.resolvedBy)))
+    const updated = aligned && app!.mail > edit.number && grid!.mail > edit.number
+    if (
+      edit.reading.intent === 'manual' &&
+      s.returned &&
+      s.manual === undefined &&
+      edit.reading.guard !== 'forms' &&
+      !pauses.length
+    )
+      continue
+    if (sameTurn && (!supported || edit.reading.version === 'Reviewer flag'))
+      return block(
+        'A second reading of the same email cannot resolve this instruction. Obtain written confirmation or corrected forms.',
+      )
+    if (!sameTurn) {
+      const restored = choices.filter(
+        (l) =>
+          !l.id.endsWith('.S') &&
+          /\b(?:as (?:originally )?(?:filed|submitted|signed)|no (?:change|changes) (?:to|in|at)|keep (?:both|all|the original)|originally signed (?:figures|schedule)|full (?:original|filed) schedule|(?:confirm|use) (?:the )?(?:original|filed) (?:values|schedule))\b/i.test(
+            l.text,
+          ) &&
+          !/\b(?:not|don't|don’t|except|if|unless|but|pending|wait|only|might|perhaps|may|maybe|previously|conditional|once)\b|\?/i.test(
+            l.text,
+          ),
+      )
+      if (!supported && !updated) {
+        if ((pauses.length || s.release?.turn === latest.number) && edit.number < latest.number)
+          return block(
+            'Permission to resume does not settle the earlier coverage change. Confirm that change separately or obtain revised forms.',
+          )
+        if (!restored.length || latest.reading.intent !== 'same')
+          return block(
+            'The latest reply does not resolve the earlier instruction. Ask for written confirmation of the filed scope or revised forms.',
+          )
+        choices = restored
+      } else {
+        const precise = choices.filter(
+          (l) =>
+            !l.id.endsWith('.S') &&
+            /\b(?:replac\w*|revis\w*|schedul\w*|confirm\w*|applicatio\w*|correct\w*|attach\w*|forms?|values?|use|filed|including)\b|\$\d/i.test(
+              l.text,
+            ),
+        )
+        if (!precise.length) return block('Cite a written broker confirmation of the current documents.')
+        choices = precise
+      }
+    }
+  }
+  return {
+    allowed: choices.length > 0,
+    choices,
+    reason: choices.length ? '' : 'Verify the latest written instructions.',
+  }
 }
+export function canClearScope(s: Submission) {
+  return scopeGate(s).allowed
+}
+
 /** An optional site can be excluded only when the original subtotal, formula,
  * application and unquoted broker line all independently support it. */
 export function exclusionOffer(s: Submission) {

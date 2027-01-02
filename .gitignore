@@ -48,3 +48,5 @@ yarn-error.log*
 /server/generated/
 
 /public/pdf.worker.min.mjs
+/public/scan/
+/public/ai/

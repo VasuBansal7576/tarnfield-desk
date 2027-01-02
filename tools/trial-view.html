@@ -1,0 +1,366 @@
+<style>
+.practice{--teal:#087568;--soft:#e4f5ef;color:var(--ink);font-size:14px;line-height:1.5}
+.practice .stack{gap:14px}
+.practice .btn-alt,.practice .btn-warn{border:1px solid #c6d7d5;background:white;padding:8px 13px;border-radius:7px;font-weight:610}
+.practice .btn-warn{color:#a03e1f}
+.practice .button-text{color:#076c64;font-weight:610;text-decoration:underline;text-underline-offset:3px}
+.practice button:disabled{opacity:.52;cursor:default}
+.practice .time{border:1px solid var(--stroke);background:white;color:var(--ink);font:650 14px ui-monospace,monospace;padding:7px 10px;border-radius:7px}
+.practice .topline,.practice .t-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.practice .topline{justify-content:space-between;padding:14px 0}
+.practice .t-spread{justify-content:space-between}
+.practice h1,.practice h2{overflow-wrap:anywhere}
+.practice h1{font-size:clamp(22px,2.5vw,28px)}
+.practice input{max-width:100%}
+.practice .two{grid-template-columns:1.55fr 1fr}
+.practice .monitor{gap:17px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(322px,1fr);align-items:start}
+.practice .pad{padding:18px}
+.practice .side{display:grid;align-items:start;gap:14px;min-width:0}
+.practice .meter{display:flex;gap:3px;width:130px}
+.practice .meter i{height:5px;background:#d6e0df;flex:1;border-radius:8px}
+.practice .meter i.past{background:var(--teal)}
+.practice .meter i.now{background:#62bcb1}
+.practice .tabstrip{display:flex;align-items:center;flex-wrap:wrap;gap:3px;padding:7px;border-bottom:1px solid var(--stroke)}
+.practice .tabstrip button{padding:8px 10px;font-weight:620;color:#466165;border-radius:7px;display:inline-flex;gap:7px;align-items:center}
+.practice .tabstrip [aria-pressed=true]{background:#133c44;color:white}
+.practice .tabstrip [aria-pressed=true] i{border-color:white}
+.practice .tabstrip i{display:inline-grid;font-style:normal;line-height:1;place-items:center;height:15px;width:15px;border-radius:50%;color:#087862;border:1px solid #9cb2b5;font-size:10px}
+.practice .tabstrip i.done{color:#fff;background:#168672;border-color:transparent}
+.practice .sheet-view{min-height:354px;padding:13px;background:#eaf0f0;border-radius:0 0 12px 12px}
+.practice .doc{background:white;width:100%;margin:0 auto;position:relative}
+.practice .doc img{display:block;width:100%;height:auto}
+.practice .doc .marked{position:absolute;border:2px solid #c7800c;background:#f6cb4128;border-radius:4px;pointer-events:none}
+.practice .doc-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;gap:10px;color:#466164;font-size:12px;font-weight:530}
+.practice .table{border:1px solid #d4e0e1;background:white}
+.practice .ledger{font-size:13px;min-width:520px}
+.practice .ledger td,.practice .ledger th{padding:10px 8px;white-space:nowrap;border:1px solid #d9e2e4}
+.practice .ledger td:last-child:not(.title){text-align:right}
+.practice .ledger tr:nth-child(4) td,.practice .ledger td.title{font-weight:600;color:#12373f;background:#f5f8f8}
+.practice .ledger td.marked{background:#fff1bd;box-shadow:inset 0 0 0 2px #ce8b0a}
+.practice .document-note{font-size:12px;color:var(--faint);padding-top:10px}
+.practice .mail-main{white-space:pre-wrap;padding:18px 0 7px;line-height:1.8;font-size:15px}
+.practice .numbers{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.practice .numbers label{display:grid;gap:5px;min-width:0;color:#364d53;font-weight:550;font-size:13px}
+.practice .numbers .whole{grid-column:1/-1}
+.practice .numbers input,.practice .numbers select{width:100%;font-size:15px;color:var(--ink);font-weight:480;padding:8px 10px}
+.practice .prompt{border-top:3px solid #118378}
+.practice .prompt .t-row{gap:6px}
+.practice .source-pills{display:grid;gap:6px;grid-template-columns:1fr 1fr}
+.practice .source-pills button{color:#085d57;background:#ebf6f2;border:1px solid #d5eae2;padding:7px 10px;font-size:12px;font-weight:550;border-radius:8px}
+.practice .source-pills button:hover{background:#daf1e8}
+.practice .source-pills b{display:block;font-size:16px;font-weight:680;color:#102f34}
+.practice details p{padding-bottom:6px}
+.practice .plain-note{background:#edf2f2;color:#406061;border-radius:8px;padding:11px 14px}
+.practice .notice{border-left:3px solid #b77729;color:#7e3f11;padding-left:10px}
+.practice .eyebrow{margin-bottom:4px}
+.practice .answer{font-size:14px;font-weight:540}
+.practice .answer .cta{width:100%;text-align:center}
+.practice .outcome-row{border-bottom:1px solid var(--stroke);padding-bottom:12px}
+.practice .mini-scale{display:grid;grid-template-columns:90px 1fr minmax(40px,auto);gap:10px;align-items:center;font-size:13px;color:#385659}
+.practice .mini-scale .track{margin-top:0;height:12px}
+.practice .mini-scale+.mini-scale{margin-top:7px}
+.practice .empty-display{max-width:640px;margin:6vh auto;padding:26px;display:grid;gap:12px}
+.practice .no-break{white-space:nowrap}
+.practice .trial-error{color:#a53225;font-weight:600}
+.practice .trial-error:empty{display:none}
+body.practicing .intro,body.practicing #nav,body.practicing footer{display:none}
+body.practicing header .wrap{height:49px}
+body.practicing .practice{padding-bottom:23px}
+@media(max-width:980px){.practice .monitor,.practice .two{grid-template-columns:1fr}.practice .doc{max-width:665px}.practice .sheet-view{min-height:0}.practice .tabstrip button{padding:6px}.practice .topline{gap:6px}.practice .meter{display:none}.practice .pad{padding:13px}.practice .numbers input{font-size:16px}.practice .numbers{gap:7px}}
+@media(max-width:480px){.practice .source-pills b{font-size:14px}.practice .tabstrip{font-size:12px}.practice .tabstrip button{gap:3px}.practice .tabstrip i{width:12px;height:12px}.practice .t-row{gap:8px}.practice .numbers label{font-size:12px}.practice .numbers select{font-size:13px}.practice .table{font-size:12px}.practice .sheet-view{padding:8px}}
+</style>
+<script>
+__TRIAL_CORE__
+// The exercise stays in this tab. It cannot apply a decision, send feedback,
+// write to a deployment or identify a reviewer.
+const practice=(()=>{
+ const kit=trialKit(), lab=D.trial, names=kit.sequenceNames
+ const stops={mail:'Email',application:'Application',schedule:'Locations',history:'Loss runs'}
+ const clockText=ms=>{const n=Math.floor(ms/1000);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+ const seconds=ms=>ms===null?'—':(ms/1000).toLocaleString('en-US',{maximumFractionDigits:1,minimumFractionDigits:1})+'s'
+ const explanations=['Within authority','Value conflict','Report age','Guide exception']
+ const labels={application:'Application',total:'Schedule total',site:'Muncie',action:'Next step'}
+ let session=null,control=null,interrupted=false,loaded=[]
+ const newRun=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),n=>n.toString(16).padStart(2,'0')).join('')
+ const put=markup=>{$('content').innerHTML='<div class="practice">'+markup+'</div>'}
+ const intro=()=>`<section class="panel pad stack">
+  <div class="row"><div><div class="eyebrow">Eight fresh files · assistant exercise</div><h2>Do the source links help?</h2></div>${pill('Individual or group','ok')}</div>
+  <div class="two">
+    <div class="stack">
+      <p>Check three property amounts and choose what happens next. You see original evidence on every file. Four also show the actual desk’s first reading. Check its work. No insurance decision is made.</p>
+      <div class="plain-note">Complete all eight in one sitting. The clock runs while a file is open, including reading time. It pauses on a break or when you leave the tab. We show accuracy first and compare time only on pairs you got right.</div>
+      <div class="t-row">
+        <label for="pilot-order">Order</label>
+        <select id="pilot-order"><option value="-1">Choose at random</option>${names.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select>
+        <button class="cta" id="pilot-start">Read instructions →</button>
+      </div>
+    </div>
+    <div class="stack">
+      <div><h3>Compare completed runs</h3><p>For a group, assign A, B, C and D in turn. Each person should do this once. Collect their optional JSON exports and select them together.</p></div>
+      <input type="file" accept="application/json,.json" id="pilot-files" multiple aria-label="Completed review exercises">
+      <p class="subtle">These include answers and timing, with no names. Opening files stays in this tab. A local export can be edited. Use supervised sessions for a comparison.</p>
+      <div class="trial-error" id="pilot-errors" role="alert"></div>
+    </div>
+  </div></section>`
+ const rules=()=>`<div><h3>Use the demo guide</h3><p>Review on <strong>December 30, 2026</strong>. The two lines need five continuous years of claims, issued on or after October 1, 2026. Dollar amounts are whole USD.</p></div>
+ <div><p>Resolve any mismatch in property amounts with the broker. Hold incomplete files for evidence before considering authority.</p>
+ <p>Retail and wholesale trade in OH, PA or IN with steel or masonry buildings are in appetite. Otherwise flag a required human referral.</p>
+ <p>Up to and including $10M is within regular quote authority. Above $10M requires a senior, above $50M the chief. The assistant flags the need. An underwriter decides whether to refer.</p></div>`
+ function bind(){
+  $('pilot-start').onclick=()=>welcome(Number($('pilot-order').value))
+  $('pilot-files').onchange=async e=>{
+   const selected=Array.from(e.target.files), error=$('pilot-errors')
+   if(!selected.length)return
+   try{
+    if(selected.length>100||selected.some(f=>f.size>50000))throw Error('Select at most 100 exercise JSON files, each under 50 KB.')
+    const files=await Promise.all(selected.map(async f=>JSON.parse(await f.text())))
+    const assessed=kit.compare(files,lab)
+    if($('pilot-errors')!==error)return
+    loaded=files;results(assessed,true)
+   }catch{error.textContent='Use complete review exercise JSON files from this build. Check for duplicates, invalid fields or a partial run.'}
+  }
+ }
+ function leave(){
+  if(control)clearInterval(control)
+  control=null;session=null;loaded=[];interrupted=false;$('content').onclick=null
+  document.body.classList.remove('practicing')
+  if(location.hash.startsWith('#trial')) {try{history.replaceState(null,'',location.href.split('#')[0]+'#pilot')}catch{}}
+  page(6)
+ }
+ function welcome(value=-1){
+  const which=Number.isInteger(value)&&value>=0&&value<4?value:crypto.getRandomValues(new Uint8Array(1))[0]%4
+  session={file:{format:kit.format,version:lab.hash,sequence:which,run:newRun(),entries:[]},plan:kit.plan(lab,which),current:null}
+  document.body.classList.add('practicing')
+  put(`<div class="topline"><strong>Assistant exercise · Order ${names[which]}</strong><button class="btn-alt" id="pilot-back">Back to pilot</button></div>
+   <section class="two">
+   <article class="panel pad stack"><div><div class="eyebrow">Before you start</div><h1>Can this file go to an underwriter?</h1></div>
+    <p>Work as an assistant, one file at a time. Check the original email, application, location schedule and loss runs. Half the files include suggestions with links. You may disagree with them.</p>
+    <ol class="checks">
+     <li>Enter the <strong>application’s total insured value</strong>. Exclude sales and liability limits.</li>
+     <li>Enter the value at <strong>Muncie</strong> and the <strong>sum across the three locations</strong>. If the forms disagree, keep the distinct amounts.</li>
+     <li>Choose the next step. Do not make a quote, decline or referral decision.</li>
+    </ol>
+   <div class="plain-note">Check your answers before moving on. No answers are revealed until the eighth file. You can pause between tasks. Closing this page clears an unfinished run.</div>
+   <div class="t-row"><button class="btn-alt" id="pilot-example">Try an untimed example</button><button class="cta" id="pilot-begin">Start first timed file →</button></div>
+   </article>
+   <article class="panel pad stack"><div class="eyebrow">Reference · also available during review</div>${rules()}<p class="subtle">Only the initial document check is being timed. This study excludes writing to the broker, waiting for a reply, and subsequent decisions. All records are fictional.</p></article>
+   </section>`)
+  $('pilot-back').onclick=leave;$('pilot-begin').onclick=begin;$('pilot-example').onclick=()=>begin(true);window.scrollTo(0,0)
+ }
+ function begin(demo=false){
+   const item=demo===true?{task:lab.example,example:true,position:0,assisted:true,mode:'Example · With desk'}:session.plan[session.file.entries.length]
+   session.current={...item,shown:new Set(),opens:0,pauses:0,elapsed:0,active:null,selected:'mail',highlight:''}
+   interrupted=false;screen()
+ }
+ const docPills=p=>`<div class="source-pills">
+   <button data-original="application" data-mark="application">Application · p. 1 ↗<b>${cash(p.application)}</b></button>
+   <button data-original="schedule" data-mark="${esc(p.sum)}">Schedule · ${esc(p.sum)} ↗<b>${cash(p.total)}</b></button>
+   <button data-original="schedule" data-mark="${esc(p.cell)}">Muncie · ${esc(p.cell)} ↗<b>${cash(p.site)}</b></button>
+   <button data-original="history" data-mark="history">Loss runs · p. 1 ↗<b>${esc(p.issued)}</b></button></div>
+   <div>${p.findings.map(f=>`<div class="notice">${esc(f.title)} · ${esc(f.detail)}${f.refs.some(q=>q.field===p.inspection)?` <button class="button-text" data-original="schedule" data-mark="${esc(p.inspection)}">Check ${esc(p.inspection)}</button>`:''}</div>`).join('')}<p>${esc(p.recommendation)}</p></div>`
+ const docTabs=()=>`<div class="tabstrip" role="group" aria-label="Original sources" id="task-tabs">${Object.entries(stops).map(([key,value])=>`<button data-original="${key}" aria-pressed="false"><i aria-hidden="true"></i>${value}</button>`).join('')}</div><div class="sheet-view" id="paper"></div>`
+ const guidance=p=>`<section class="panel pad stack prompt"><div class="t-row t-spread"><h3>First reading</h3>${pill('Verify each source','ok')}</div>${docPills(p)}</section>`
+ function showDocument(t,key,highlight=''){
+   if(!Object.hasOwn(stops,key))return
+   const {task:r}=t,p=r.paper
+   t.selected=key;t.highlight=highlight;t.shown.add(key);t.opens++
+   document.querySelectorAll('#task-tabs button').forEach(b=>{
+    const id=b.dataset.original,seen=t.shown.has(id)
+    b.setAttribute('aria-pressed',String(id===key))
+    b.querySelector('i').textContent=seen?'✓':''
+    b.querySelector('i').className=seen?'done':''
+    b.setAttribute('aria-label',stops[id]+(seen?', opened':''))
+   })
+   const title=(name,sub)=>`<div class="doc-title"><b>${esc(name)}</b><span>${esc(sub)}</span></div>`
+   if(key==='mail'){
+    $('paper').innerHTML=title('Broker message',r.id)+`<div class="doc pad"><h2>${esc(r.subject)}</h2><p>${esc(r.sender)} · Kite Bay Partners</p>
+     <p class="subtle">Dec 30, 2026 · 9:30 AM ET</p><div class="mail-main">${esc(r.body)}</div>
+     <div class="thin t-row">${['application','schedule','history'].map(k=>`<button class="btn-alt" data-original="${k}">${esc(k==='schedule'?p.source:p[k].source)}</button>`).join('')}</div></div>`
+   }else if(key==='schedule'){
+     $('paper').innerHTML=title(p.source,p.sheet)+`<div class="table"><table class="ledger"><thead><tr><th></th>${['A','B','C','D','E'].map(letter=>'<th>'+letter+'</th>').join('')}</tr></thead>
+     <tbody>${p.cells.map((row,i)=>`<tr><th>${i+1}</th>${i<2?`<td class="title" colspan="5">${esc(row[0].value)}</td>`:row.map(q=>`<td class="${highlight===q.r?'marked':''}" title="${esc(q.r+' '+(q.formula||q.value))}">${esc(q.r.startsWith('E')&&/^\d+$/.test(q.value)?cash(+q.value):q.value)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+     <div class="document-note">Original cell values · ${esc(p.sheet)} · E8 contains ${esc(p.cells.at(-1).at(-1).formula)}.</div>`
+   }else{
+     const doc=p[key], mark=t.task.prompt.marks[key]
+     const box=highlight===key&&mark?`<span class="marked" style="left:${100*mark.x-1}%;top:${100*mark.y-.5}%;width:${100*mark.w+2}%;height:${100*mark.h+1.6}%"></span>`:''
+     $('paper').innerHTML=title(doc.source,'Page 1 of 1')+`<div class="doc"><img alt="${esc(doc.source)}. Its text is available below." src="data:image/png;base64,${doc.image}">${box}</div>
+     <details><summary>Read page text</summary><pre>${esc(doc.selectable.join('\n'))}</pre></details>`
+   }
+   if($('review-state'))status(t)
+ }
+
+function status(t){
+   const missing=Object.keys(stops).filter(k=>!t.shown.has(k))
+   $('review-state').textContent=missing.length?'Open '+missing.map(x=>stops[x]).join(', ')+' before saving.':'All four sources opened. Check the entered amounts.'
+   $('lock-answers').disabled=missing.length>0
+ }
+ function attach(t){
+   $('content').onclick=e=>{
+     const btn=e.target.closest('button[data-original]');if(!btn)return
+     showDocument(t,btn.dataset.original,btn.dataset.mark)
+     if(innerWidth<981||$('paper').getBoundingClientRect().top<0)$('task-tabs').scrollIntoView({block:'start'})
+   }
+ }
+ const elapsed=t=>Math.max(1,Math.round(t.elapsed+(t.active==null?0:performance.now()-t.active)))
+ function screen(){
+   const t=session.current,p=t.task.prompt,index=t.position, state=t.state||{}
+   const amount=(key,label,full=false)=>`<label class="${full?'whole':''}">${label}<input id="trial-${key}" aria-label="${label}" value="${esc(state[key]||'')}" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="Whole USD"></label>`
+   put(`<div class="topline"><div class="t-row"><h1>${esc(t.task.name)}</h1>${pill(t.mode,t.assisted?'ok':'plain')}</div>
+      <div class="t-row">${t.example?'<b>Untimed practice</b><button class="btn-alt" id="example-back">Instructions</button>':`<b>File ${index} of 8</b><div class="meter" aria-hidden="true">${Array.from({length:8},(_,n)=>`<i class="${n<index-1?'past':n===index-1?'now':''}"></i>`).join('')}</div>
+      <span class="time" id="trial-clock">${clockText(t.elapsed)}</span><button class="btn-alt" id="pilot-pause">Pause</button>`}</div></div>
+     <div class="monitor">
+       <div class="side"><section class="panel">${docTabs()}</section>
+        <details class="panel pad"><summary>Review rules · Dec 30, 2026</summary><div class="stack">${rules()}</div></details>
+       </div>
+       <div class="side">
+       ${t.assisted?guidance(p):'<div class="plain-note">Originals only · Read the four sources and check the amounts yourself. The same guide applies.</div>'}
+       <section class="panel pad stack answer"><h3>Your review</h3>
+        <div class="numbers">
+          ${amount('application','Application TIV')+amount('site','Muncie value')+amount('total','Total from location rows',true)}
+          <label class="whole">Next step<select id="trial-action"><option value="">Select next step…</option>${Object.entries(kit.choices).map(([k,v])=>`<option value="${k}" ${state.action===k?'selected':''}>${esc(v)}</option>`).join('')}</select></label>
+        </div>
+        <div class="subtle" id="review-state" role="status"></div><div class="trial-error" id="answer-error" role="alert"></div>
+        <button class="cta" type="button" id="lock-answers">${t.example?'Check my practice answers':index===8?'Finish and see results':'Save and continue →'}</button>
+       </section>
+       </div>
+     </div>`)
+   attach(t);const past=t.opens;showDocument(t,t.selected,t.highlight);if(past)t.opens=past
+   $('lock-answers').onclick=record
+   if(t.example){
+     $('example-back').onclick=()=>{$('content').onclick=null;welcome(session.file.sequence)}
+     window.scrollTo(0,0);return
+   }
+   $('pilot-pause').onclick=()=>pause('Break')
+   t.active=performance.now()
+   if(control)clearInterval(control)
+   control=setInterval(()=>{if(session?.current===t&&$('trial-clock'))$('trial-clock').textContent=clockText(elapsed(t))},300)
+   window.scrollTo(0,0)
+ }
+ function stopTimer(){
+  const t=session.current
+  t.elapsed=elapsed(t);t.active=null;clearInterval(control);control=null
+  $('content').onclick=null
+ }
+ function pause(title){
+  const t=session?.current
+  if(!t||t.active==null||interrupted)return
+  stopTimer();interrupted=true;t.pauses++
+  t.state=Object.fromEntries([...Object.keys(labels)].map(key=>[key,$('trial-'+key).value]))
+  put(`<section class="panel empty-display"><div class="eyebrow">${esc(title)} · File ${t.position} of 8</div><h1>Review paused at ${clockText(t.elapsed)}</h1><p>We kept your answers in this tab. The timer is stopped. Leaving the page clears this attempt.</p>
+     <div class="t-row"><button class="cta" id="pilot-resume">Resume review</button>
+     <button class="btn-alt" id="pilot-end">End early</button></div>
+     <div class="trial-error" role="alert" id="end-warning"></div></section>`)
+  $('pilot-resume').onclick=()=>{interrupted=false;screen()}
+  $('pilot-end').onclick=()=>{
+    $('end-warning').textContent='This discards the incomplete run. Resume to keep working.'
+    $('pilot-end').className='btn-warn';$('pilot-end').textContent='Discard and exit';$('pilot-end').onclick=leave
+  }
+  window.scrollTo(0,0)
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause('Tab hidden')})
+ window.addEventListener('blur',()=>pause('Window changed'))
+ function record(){
+   const t=session.current
+   if((t.active==null&&!t.example)||t.shown.size!==4)return
+   const answer={}
+   for(const key of ['application','site','total']){
+     const field=$('trial-'+key), value=kit.number(field.value)
+     if(value===null){$('answer-error').textContent='Check '+labels[key]+'. Enter a positive whole-dollar figure such as 1,350,000.';field.focus();return}
+     answer[key]=value
+   }
+   answer.action=$('trial-action').value
+   if(!Object.hasOwn(kit.choices,answer.action)){$('answer-error').textContent='Choose the next step.';$('trial-action').focus();return}
+   if(t.example){
+     const outcome=kit.score(answer,t.task.expected)
+     const key=t.task.expected
+     $('content').onclick=null
+     session.current=null
+     put(`<section class="panel empty-display">
+       <div class="eyebrow">Practice only · No answers or times saved</div>
+       <h1>${outcome.correct?'You caught the referral.':'Let’s check the evidence.'}</h1>
+       <p>${esc(key.why)}</p>
+       ${table(['Check','Entry','Expected'],Object.keys(labels).map(k=>[labels[k],...[answer,key].map(x=>k==='action'?kit.action(x.action):cash(x[k]))]))}
+       <p class="subtle">Your eight timed files will be different. You can export your results after the last one.</p>
+       <div class="t-row"><button class="cta" id="example-ready">Start first timed file →</button><button class="btn-alt" id="example-exit">Instructions</button>${mailButton(t.task.id,'Example email')}</div>
+     </section>`)
+     $('example-ready').onclick=begin
+     $('example-exit').onclick=()=>welcome(session.file.sequence)
+     window.scrollTo(0,0);return
+   }
+   stopTimer()
+   session.file.entries.push({...answer,mode:t.mode,id:t.task.id,hash:t.task.hash,opens:t.opens,pauses:t.pauses,milliseconds:t.elapsed})
+   session.current=null
+   if(t.position===8){loaded=[session.file];results(kit.compare(loaded,lab),false);return}
+   const n=session.plan[t.position]
+   put(`<section class="panel empty-display"><div class="eyebrow">${t.position} of 8 saved · Timer stopped</div><h1>Next up · ${esc(n.mode)}</h1>
+     <p>${n.assisted?'You can open the desk’s citations and check the amounts against the originals.':'Check the application, location schedule and claims history without the desk’s suggestions.'} The guide stays the same.</p>
+     <div class="t-row"><button class="cta" id="trial-next">Start file ${n.position} →</button></div>
+     <p class="subtle">Only this tab holds the answers. Finish all eight to see where they differed from the key.</p></section>`)
+   $('trial-next').onclick=begin;window.scrollTo(0,0)
+ }
+ function results(report,multiple){
+   document.body.classList.add('practicing');$('content').onclick=null
+   const {groups:g,runs,pairs,delta,order}=report
+   const difference=delta===null?'Too few matched pairs':Math.abs(delta)<50?'Under 0.1s apart':seconds(Math.abs(delta))+(delta>0?' faster':' slower')
+   const timing=delta===null?'We need at least two fully correct pairs for the time comparison.':`${Math.abs(delta)<50?'The median time difference rounds to zero.':'The desk was '+difference+' at the median of fully correct pairs.'} The two files in a pair differ.${runs.length<4?' Learning and file order can explain a difference.':''}`
+   const missed=g.reduce((sum,q)=>sum+q.unsafe,0)
+   const countAll=pairs.length*2
+   const metric=(title,key)=>`<div><h3>${title}</h3>${g.map((s,i)=>`<div class="mini-scale"><span>${i?'With desk':'Originals'}</span><div class="track"><i class="${i?'':'old'}" style="width:${s[key]/s.count*100}%"></i></div><strong>${count(s[key],s.count)}</strong></div>`).join('')}</div>`
+   put(`<div class="topline"><div class="t-row"><h1>Review results</h1>${pill(runs.length+(runs.length===1?' run':' runs')+' · '+countAll+' files')}</div><div class="t-row">${multiple?'':'<button id="trial-export" class="cta">Export my run</button>'}<button class="btn-alt" id="pilot-back">Back to pilot</button></div></div>
+    <div class="stack">
+     <div class="two">
+       <div class="panel pad stack">
+         <div class="t-row t-spread"><h2>Accuracy first</h2>${pill(missed+' risky handoff'+(missed===1?'':'s'),missed?'warn':'ok')}</div>
+         <div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">${metric('All four answers correct','correct')}${metric('Any amount wrong','wrongAmounts')}</div>
+         ${table(['Mode','Risky handoffs','Needless holds','Breaks'],g.map(s=>[s.mode,s.unsafe,s.held,s.pauses]))}
+         <p>Risky means handing off with an incorrect amount, unresolved evidence or an unflagged referral. An unnecessary hold delays a complete file.</p>
+       </div>
+       <div class="panel pad stack">
+        <div><div class="eyebrow">Matched timing · ${report.eligible} of ${pairs.length} eligible pairs</div><h2>${difference}</h2></div>
+        <p>${esc(timing)}</p>
+        <div class="plain-note">All attempts · median per file<br><strong>Originals ${seconds(g[0].median)} · With desk ${seconds(g[1].median)}</strong></div>
+        <p class="subtle">Order counts · ${order.map((n,i)=>names[i]+' '+n).join(' · ')}</p>
+        <p>These are initial checks on fictional records. The exercise omits drafting, agent processing time and broker delays. Do not apply this difference to the client’s 45 minutes or three working days.</p>
+       </div>
+     </div>
+     <details class="panel pad"><summary>Compare every matched pair · time and errors</summary>
+      ${table(['Run','Task','Originals only','With desk','Time saved'],pairs.map(p=>[p.run,explanations[p.pair],...[p.original,p.guided].map(v=>v.id+' · '+seconds(v.entry.milliseconds)+(v.correct?'':' · check answers')),p.valid?seconds(p.difference):'Excluded']))}
+      <p>Each pair contains two similar cases given to one reviewer, one in each mode. A negative saving means that the assisted file took longer. Orders A through D balance assistance and which version is seen first. Compare new reviewers in blocks of four. Scores are recomputed from the individual answers in each local file. No identity or timing can be authenticated.</p>
+     </details>
+     <section class="panel pad stack">
+       <div class="t-row t-spread"><h2>Check the original evidence</h2>
+       <select aria-label="Review a completed file" id="review-file">${runs.flatMap((row,i)=>row.map((r,j)=>`<option value="${i*8+j}">${multiple?'Run '+(i+1)+' · ':''}${r.id} · ${r.mode} · ${r.correct?'OK':r.misses.length+' missed'}</option>`)).join('')}</select></div>
+       <div class="monitor">
+         <div class="panel">${docTabs()}</div>
+         <div class="side" id="score-notes"></div>
+       </div>
+     </section>
+     <p class="subtle">Review the protocol and worksheet before a pilot. An export contains the sequence, file IDs and hashes, amounts, answers, timing, source views, breaks and a random run ID. No names are collected. The answer key is present in this self-contained file.</p>
+    </div>`)
+   const review=$('review-file')
+   const selection=()=>{
+     const item=runs.flat()[Number(review.value)],t=lab.rows.find(r=>r.id===item.id),e=item.entry
+     const fake={task:t,shown:new Set(),opens:0}
+     const value=(a,k)=>k==='action'?kit.action(a.action):cash(a[k])
+     $('score-notes').innerHTML=`<div><div class="row"><h3>${esc(t.name)}</h3>${pill(item.correct?'Matched':item.unsafe?'Risky handoff':'Check',item.correct?'ok':'warn')}</div>
+       <p>${esc(item.mode)} · ${seconds(e.milliseconds)} · ${e.opens} source views</p></div>
+       ${table(['Check','Entered','Key'],Object.keys(labels).map(k=>[(item.misses.includes(k)?'✕ ':'✓ ')+labels[k],value(e,k),value(t.expected,k)]))}
+       <div class="note ${item.correct?'':'amber'}">${esc(t.expected.why)}</div>
+       <div>${mailButton(t.id,'Download '+t.id+'.eml')}</div>`
+     attach(fake);showDocument(fake,'schedule',item.misses.includes('site')?'E6':t.expected.action==='refer'?'D6':'E8')
+   }
+   review.onchange=selection
+   const issue=runs.flat().findIndex(t=>!t.correct);review.value=String(Math.max(0,issue));selection()
+   $('pilot-back').onclick=leave
+   if(!multiple)$('trial-export').onclick=()=>{
+     const a=document.createElement('a')
+     a.href=URL.createObjectURL(new Blob([JSON.stringify(loaded[0],null,2)],{type:'application/json'}))
+     a.download='tarnfield-exercise-'+loaded[0].run.slice(0,8)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)
+   }
+   window.scrollTo(0,0)
+ }
+ return {intro,bind,welcome}
+})()
+if(location.hash==='#trial')practice.welcome()
+else page(({'#pilot':6,'#releases':11,'#timing':9,'#cases':1,'#actions':8,'#files':5,'#documents':7,'#renewals':10})[location.hash]??0)
+</script>

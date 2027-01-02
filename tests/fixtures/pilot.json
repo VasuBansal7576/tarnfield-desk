@@ -1,0 +1,10 @@
+[
+  {"id":"KB-42","pair":0,"application":10000000,"total":10000000,"site":4600000,"action":"review","issued":"2026-11-12","why":"Both sources equal $10M. The regular underwriter’s limit includes exactly $10M."},
+  {"id":"KB-24","pair":0,"application":9975000,"total":9975000,"site":3940000,"action":"review","issued":"2026-10-01","why":"Both sources equal $9,975,000. Five years of history are present. The issue date is exactly 90 days old, which is within the limit."},
+  {"id":"KB-86","pair":1,"application":9880000,"total":10280000,"site":6260000,"action":"reconcile","issued":"2026-11-24","why":"The schedule is $400,000 higher than the application. The figures fall on opposite sides of the $10M limit. Ask the broker which is right."},
+  {"id":"KB-65","pair":1,"application":9775000,"total":10225000,"site":5535000,"action":"reconcile","issued":"2026-12-08","why":"The schedule exceeds the application by $450,000. Crossing $10M affects who may quote. Request matching forms first."},
+  {"id":"KB-19","pair":2,"application":11560000,"total":11560000,"site":6090000,"action":"history","issued":"2026-09-24","why":"The loss run is 97 days old. Request a fresh carrier report before handing off the $11.56M file."},
+  {"id":"KB-76","pair":2,"application":10820000,"total":10820000,"site":4015000,"action":"history","issued":"2026-09-21","why":"The loss run is 100 days old. Ask for a fresh five-year history before handing off the $10.82M file."},
+  {"id":"KB-63","pair":3,"application":9585000,"total":9585000,"site":4035000,"action":"refer","issued":"2026-10-16","why":"D6 shows wood frame in Muncie. Even below $10M, an exception needs a referral by the underwriter."},
+  {"id":"KB-36","pair":3,"application":9620000,"total":9620000,"site":3870000,"action":"refer","issued":"2026-12-17","why":"The second property is wood frame. Flag a required human referral despite the $9.62M total."}
+]

@@ -841,4 +841,16 @@
       animation: none !important;
     }
   }
+  @media (max-width: 388px) {
+    .intake .mode-bar {
+      gap: 7px;
+      padding-inline: 10px;
+      justify-content: space-between;
+    }
+    .intake .mode-bar button {
+      font-size: 0.75rem;
+      white-space: normal;
+      text-align: center;
+    }
+  }
 }

@@ -27,3 +27,15 @@ export const journal = sqliteTable(
     index('events_by_time').on(table.run, table.time),
   ],
 )
+/** Local recipients. One append-only receipt per journal revision. */
+export const transfers = sqliteTable(
+  'transfers',
+  {
+    run: text('run').notNull(),
+    key: text('case_id').notNull(),
+    revision: integer('revision').notNull(),
+    source: text('source_digest').notNull(),
+    payload: text('payload').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.run, table.key, table.revision] })],
+)

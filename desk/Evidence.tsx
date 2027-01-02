@@ -1,4 +1,8 @@
 'use client'
+import { runtime } from './runtime'
+import { externalMessages, settled } from '../domain/delivery'
+import { hasOpenHold } from '../domain/scope'
+import { RequestTracker } from './BrokerReview'
 import { useEffect, useState, useRef } from 'react'
 import {
   ScanSearch,
@@ -6,6 +10,7 @@ import {
   ChevronRight,
   Download,
   FileClock,
+  Flag,
   Inbox,
   LoaderCircle,
   TriangleAlert,
@@ -61,8 +66,8 @@ function PdfViewer({ file, field }: { file: DocumentFile; field: string }) {
     async function load() {
       try {
         const lib = await import('pdfjs-dist')
-        lib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs'
-        const res = await fetch(url)
+        lib.GlobalWorkerOptions.workerSrc = await runtime.pdfWorker()
+        const res = await runtime.request(url)
         if (!res.ok) throw Error('Source unavailable.')
         const data = new Uint8Array(await res.arrayBuffer())
         if (!alive) return
@@ -202,6 +207,27 @@ function PdfViewer({ file, field }: { file: DocumentFile; field: string }) {
         </div>
         <div className="viewer-notes scroll">
           <h3>Source fields</h3>
+          {!!file.typedFields && (
+            <p>
+              {file.typedFields} typed entries matched their visible labels and saved values. Check the
+              original form.
+            </p>
+          )}
+          {file.concerns?.map((c) => (
+            <p className="pdf-warning" key={c.field}>
+              {c.detail}
+            </p>
+          ))}
+          {file.scan && <p>Local OCR · assistant checked. Verify against this page.</p>}
+          {file.scan?.keyedCurrency && (
+            <p>
+              Currency entered by assistant · {file.scan.keyedCurrency}.{' '}
+              {file.scan.rows
+                .filter((r) => r.closer)
+                .map((r) => [r.text, r.closer!.text].join(' → '))
+                .join(', ')}
+            </p>
+          )}
           {Object.entries(file.marks)
             .filter(([, m]) => m?.text)
             .map(([key, m]) => (
@@ -214,7 +240,8 @@ function PdfViewer({ file, field }: { file: DocumentFile; field: string }) {
                 }}
               >
                 <small>
-                  {labels[key] || key} · p. {m.page}
+                  {key.startsWith('check') ? 'Check this entry' : labels[key] || key}
+                  {m.typedLabel ? ' · Typed' : ''} · p. {m.page}
                 </small>
                 <strong>{m.text}</strong>
               </button>
@@ -227,6 +254,11 @@ function PdfViewer({ file, field }: { file: DocumentFile; field: string }) {
 }
 const labels: Record<string, string> = {
   insured: 'Named insured',
+  insured2: 'Named insured',
+  basis: 'Valuation',
+  premium: 'Expiring premium',
+  signed: 'Signature',
+  currency: 'Currency',
   term: 'Effective date',
   value: 'Total insured value',
   gl: 'Liability limit',
@@ -264,9 +296,7 @@ function SheetViewer({ file, field }: { file: DocumentFile; field: string }) {
     area.current?.querySelector('.cell-active')?.scrollIntoView({ block: 'center', inline: 'center' })
   }, [selected])
   const cols = Math.max(...sheet.rows.map((r) => r.length))
-  const header = sheet.rows.findIndex((r) =>
-    r.some((c) => ['Loc / bldg', 'Street and city'].includes(c.value)),
-  )
+  const header = Number(sheet.sites[0].cell.slice(1)) - 2
   const value = (c: Cell) =>
     /^\d{4,}(\.\d+)?$/.test(c.value) ? Number(c.value).toLocaleString('en-US') : c.value
   return (
@@ -400,6 +430,7 @@ export function Evidence({ refTo }: { refTo: Source }) {
         <div className="modal-body scroll">
           <MailLines m={m} focus={refTo.field} />
           <Reading m={m} />
+          <ReviewerFlags m={m} />
           <a className="link" href={fileURL(s, { mail: m.number })} download>
             <Download />
             Original email
@@ -421,7 +452,7 @@ export function Evidence({ refTo }: { refTo: Source }) {
     <Modal
       title={file.name}
       subtitle={info}
-      wide={'viewer ' + (file.sheet ? 'book' : '')}
+      wide={'viewer ' + (file.type === 'xlsx' ? 'book' : '')}
       exit={() => inspect(null)}
     >
       {!!file.problems.length && (
@@ -529,8 +560,34 @@ export function FileTab() {
     </div>
   )
 }
+function ReviewerFlags({ m }: { m: Message }) {
+  const { s } = useWorkspace()
+  return (
+    <>
+      {s.readingFlags
+        ?.filter((f) => f.turn === m.number)
+        .map((f) => (
+          <div key={f.kind} className="review-flag">
+            <Flag />
+            <div>
+              <b>
+                {PEOPLE[f.by].name} flagged {f.line} · {f.kind === 'hold' ? 'Pause' : 'Clarification'}
+              </b>
+              <p>{f.reason}</p>
+            </div>
+          </div>
+        ))}
+    </>
+  )
+}
 function Received({ m }: { m: Message }) {
-  const { s, inspect } = useWorkspace()
+  const { s, inspect, open, data } = useWorkspace()
+  const canFlag =
+    m.number === s.messages.length &&
+    data.role === s.owner &&
+    s.stage !== 'manual' &&
+    !isClosed(s) &&
+    !hasOpenHold(s)
   return (
     <section className="card mail-card">
       <div className="mail-head">
@@ -556,12 +613,19 @@ function Received({ m }: { m: Message }) {
           ))}
       </div>
       <Reading m={m} />
+      <ReviewerFlags m={m} />
+      {canFlag && (
+        <button className="link flag-link" onClick={() => open('flag')} data-testid="mail-flag">
+          <Flag />
+          Flag instruction
+        </button>
+      )}
     </section>
   )
 }
 export function MailTab() {
   const { s, data, open } = useWorkspace()
-  const canAdd = data.role === 'assistant' && !isClosed(s)
+  const canAdd = data.role === 'assistant' && !settled(s)
   return (
     <div className="stack thread">
       <div className="row between wrap">
@@ -573,6 +637,7 @@ export function MailTab() {
           </button>
         )}
       </div>
+      <RequestTracker thread />
       {s.draft && (
         <section className="card mail-card">
           <div className="row between">
@@ -591,8 +656,9 @@ export function MailTab() {
         .reverse()
         .map((m) => (
           <div className="stack" key={m.hash}>
-            {s.sent
+            {externalMessages(s)
               .filter((x) => x.turn === m.number)
+              .reverse()
               .map((o) => (
                 <section className="card mail-card outbound" key={o.time}>
                   <div className="mail-head">
@@ -601,7 +667,11 @@ export function MailTab() {
                       <h3>
                         {PEOPLE[o.by].name}{' '}
                         <Chip tone="blue" dot={false}>
-                          Simulated send
+                          {'receipt' in o
+                            ? 'Decision response · simulated'
+                            : o.reminder
+                              ? 'Simulated follow-up'
+                              : 'Simulated send'}
                         </Chip>
                       </h3>
                       <p>To {o.to}</p>

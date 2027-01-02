@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Tarnfield · Case evaluation</title>
+<style>
+:root{color-scheme:light;--blue:#096e66;--ink:#142d35;--faint:#50696d;--stroke:#dbe4e3;--ok:#087259;--warn:#963f13;--paper:#fff;--base:#f4f6f5}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--base);font:14px/1.55 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:0;background:none;text-align:left}button:hover{color:var(--blue)}:focus-visible{outline:3px solid #70b1f4;outline-offset:2px}
+header{background:#102b32;color:#fff}.wrap{margin:auto;width:min(1180px,94%)}header .wrap,.row,nav,.bar-head{display:flex;gap:12px;align-items:center;justify-content:space-between}header .wrap{height:65px}.brand{display:flex;gap:12px;align-items:center;font-size:20px;letter-spacing:-.6px;font-weight:700}.brand svg{width:30px}.brand span{border-left:1px solid #51617a;padding-left:16px;color:#cbd5e3;font-weight:500;font-size:15px;letter-spacing:0}
+header small{color:#adccf8;font-size:12px}h1,h2,h3,p{margin:0}h1{letter-spacing:-1px;font-size:clamp(22px,3vw,32px);line-height:1.22}h2{font-size:20px;letter-spacing:-.45px;line-height:1.32}h3{font-size:15px;letter-spacing:-.15px}p{color:var(--faint)}h1+p,h2+p,h3+p{margin-top:6px}.intro{padding:29px 0 19px}.intro p{max-width:890px}
+nav{overflow:auto;justify-content:flex-start;gap:23px;box-shadow:inset 0 -1px var(--stroke);margin-bottom:18px}nav button{white-space:nowrap;padding:8px 1px 12px;color:var(--faint);font-weight:600;border-bottom:3px solid transparent}nav button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+.panel{border-radius:13px;background:var(--paper);border:1px solid var(--stroke);min-width:0}.pad{padding:22px}.stack{display:grid;gap:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px}.metric{padding:16px 18px}.metric strong{display:block;font-size:27px;letter-spacing:-.8px;margin-bottom:2px}.metric span{color:var(--faint);font-size:13px}
+.eyebrow{color:var(--blue);font-size:11px;letter-spacing:1.15px;text-transform:uppercase;font-weight:700;margin-bottom:9px}.tag{display:inline-flex;width:fit-content;padding:3px 8px;background:#edf3fc;color:#28569b;border-radius:5px;font-weight:620;font-size:12px;letter-spacing:0}.ok{background:#e7f7ef;color:var(--ok)}.warn{background:#fff0de;color:var(--warn)}.plain{color:var(--faint);background:#f3f5f8}
+.note{padding:14px 17px;background:#e4f5ef;border-radius:9px;color:#23574d;overflow-wrap:anywhere}.note.amber{color:#854214;background:#fff4e2}.note button{color:var(--blue);font-weight:650;padding:0}.cta{padding:10px 15px;background:var(--blue);color:#fff;border-radius:8px;font-weight:600}.cta:hover{background:#064f4b;color:white}.bars{display:grid;gap:16px}.track{height:9px;background:#e7edf5;border-radius:20px;overflow:hidden;margin-top:6px}.track i{display:block;border-radius:20px;height:100%;background:var(--blue)}.track i.old{background:#8a9bb2}.track i.red{background:#ca6528}.track i.good{background:#079071}.bar-head{font-size:13px}.pair{margin-top:16px;display:grid;gap:4px}.pair .bar-head b{font-size:13px}.legend{font-size:12px;color:var(--faint);margin-top:14px;display:flex;gap:15px;flex-wrap:wrap}.dot{height:9px;width:9px;display:inline-block;margin-right:5px;border-radius:50%;background:#8a9bb2}.dot.blue{background:var(--blue)}
+.grid{display:grid;grid-template-columns:minmax(260px,.77fr) minmax(0,1.9fr);align-items:start;gap:16px}.picker{position:sticky;top:10px;overflow:hidden}.controls{display:grid;gap:9px;border-bottom:1px solid var(--stroke);padding:14px}input,select{min-width:0;max-width:100%;border:1px solid #c3d0e0;background:#fff;padding:9px 12px;border-radius:7px;font-size:14px}.list{max-height:565px;overflow:auto}.list button{display:block;width:100%;padding:13px 15px;border-bottom:1px solid #e8eef6;border-left:3px solid transparent;line-height:1.4}.list button[aria-current=true]{background:#edf4ff;color:#133c83;border-left-color:var(--blue)}.list button:hover{background:#f5f9fd}.list button b{display:block;font-size:14px}.list small,.subtle{display:block;color:var(--faint);font-size:12px}.list small{margin-top:5px}.body{overflow-wrap:anywhere}.row{flex-wrap:wrap}.gap{margin-top:16px}.thin{border-top:1px solid var(--stroke);padding-top:16px}
+.steps{margin:2px 0;padding:0;list-style:none}.steps li{display:flex;position:relative;align-items:flex-start;gap:14px;padding:0 0 21px}.steps li:last-child{padding-bottom:0}.steps li:not(:last-child):before{content:"";position:absolute;left:14px;top:25px;bottom:-6px;border-left:1px solid #cbd8e9}.steps .num{position:relative;display:grid;flex-shrink:0;place-items:center;width:29px;height:29px;background:#edf3ff;color:#2159b5;font-size:12px;font-weight:700;border-radius:100%}.steps section{flex:1}.steps p{font-size:13px}.steps blockquote,blockquote{background:#f5f8fc;padding:12px 14px;margin:8px 0 0;border-radius:6px;white-space:pre-wrap}.step-value{font-weight:650;color:#184fa9}
+details{border-top:1px solid var(--stroke);padding:12px 0 1px}summary{font-weight:600;line-height:1.5;color:#214d93}details[open]>summary{margin-bottom:10px}pre,code{font:12px/1.55 ui-monospace,Menlo,Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6fa;padding:14px;border-radius:6px;margin:0}code{color:#375a88}.citation{display:flex;gap:12px;align-items:flex-start;padding:6px 9px;font-size:13px;white-space:pre-wrap}.citation.active{background:#e5f1ff;border-radius:5px}.citation code{flex-shrink:0}.brief{background:#f5f8fc;padding:16px;border-radius:8px}.brief b{display:block;margin-bottom:5px}
+.table{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:11px 13px;border-bottom:1px solid #e6ebf4;vertical-align:top}th{font-size:12px;color:var(--faint);font-weight:650;background:#f6f8fc}tr:last-child td{border-bottom:0}.checks{display:grid;gap:7px;list-style:none;padding:0}.checks li:before{content:"✓";color:var(--ok);font-weight:bold;margin-right:9px}.fields{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.fields label{display:grid;gap:5px;color:var(--faint);font-size:13px}.fields input{width:100%;font-weight:600;color:var(--ink);font-size:16px}.body p+p{margin-top:8px}footer{padding:26px 0;color:var(--faint);font-size:12px}.empty{padding:20px;color:var(--faint)}
+@media(max-width:790px){.grid,.two{grid-template-columns:1fr}.picker{position:static}.list{max-height:175px}.pad{padding:17px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:12px}.metric strong{font-size:23px}.brand span{font-size:13px}header small{display:none}nav{gap:17px}.row{gap:8px}.body .row h3{max-width:100%}.intro{padding-top:21px}.steps li{gap:10px}.steps .row{justify-content:flex-start}.fields{grid-template-columns:1fr 1fr}}
+@media print{.picker,nav,button,footer{display:none}.grid{display:block}.panel{border:none}.steps li{break-inside:avoid}body{background:#fff}}
+.measure {font-size:14px;line-height:1.5;display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.detail-count {font-size:clamp(25px,2vw,36px);font-weight:680;letter-spacing:-.05em}
+.result-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.metric button,.try{color:var(--blue);font-weight:650;text-align:left}
+.track i.old{background:#9db1b2}.dot{background:#9db1b2}.dot.blue{background:var(--blue)}
+nav{gap:20px;flex-wrap:wrap;row-gap:1px}
+article h3,.stack h3{letter-spacing:-.015em}
+@media(max-width:850px){.measure{grid-template-columns:1fr}nav{gap:0 16px}nav button{font-size:13px;padding-block:8px}}
+.shift-head{flex-wrap:wrap}.shift-panel .two>div{align-content:space-between}.shift-panel .stack,.shift-panel .two,.shift-panel .two>div,.shift-panel details,.shift-panel .table,.shift-panel .stack>div{min-width:0}.shift-panel input{max-width:100%}.shift-panel summary{font-size:15px;color:var(--blue)}.shift-panel details p{margin-top:9px}.shift-panel [role=alert]{color:#8c3d09}.shift-panel button[hidden]{display:none}.fields label{min-width:0}.shift-panel select{min-width:145px}.shift-panel .note p{color:#23574d}#forecast .metric strong{overflow-wrap:anywhere}#costs .fields{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:650px){#costs .fields{grid-template-columns:repeat(2,minmax(0,1fr))}.shift-panel .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.shift-panel .metrics strong{overflow-wrap:anywhere}.shift-panel .two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:650px){.shift-panel,.shift-panel .stack{grid-template-columns:minmax(0,1fr)}.shift-panel>*,.shift-panel .result-actions>label{min-width:0;max-width:100%}.shift-panel input[type=file]{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 32 30" aria-hidden="true"><path fill="#aff2db" d="M0 1h32l-4.4 8H4.4z"/><path fill="#45bfaa" d="M6 12h9v16z"/><path fill="#2aa193" d="M17 12h9l-9 16z"/></svg>Tarnfield<span>Evaluation lab</span></div><small>LOCAL BUILD 05 &nbsp; / &nbsp; FICTIONAL DATA</small></div></header>
+<main class="wrap">
+  <section class="intro"><h1 id="title">What happens when a broker changes a number?</h1><p id="subtitle"></p></section>
+  <nav id="nav" aria-label="Evaluation sections"></nav>
+  <div id="content" class="stack"></div>
+</main>
+<footer class="wrap">Tarnfield Commercial Insurance · Synthetic results · The lab reads saved measurements offline. The desk runs the live model.</footer>
+<script type="application/json" id="pack">__PACK_JSON__</script>
+<script>
+'use strict'
+const $=s=>document.getElementById(s),D=JSON.parse($('pack').textContent),W=D.workflow.total,L=D.test.language,
+  strict=L.filter(x=>x.counts.localStrict).length,recorded=L.filter(x=>x.counts.strict).length,
+  need=L.filter(x=>x.expectedFlag),clear=L.filter(x=>!x.expectedFlag),unnecessary=clear.filter(x=>x.localFlag).length
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const cash=x=>x==null?'Unconfirmed':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(x)
+const pill=(label,tone='')=>`<span class="tag ${tone}">${esc(label)}</span>`
+const metrics=entries=>'<div class="metrics">'+entries.map(([value,label])=>`<div class="panel metric"><strong>${esc(value)}</strong><span>${esc(label)}</span></div>`).join('')+'</div>'
+const count=(n,base)=>n+' / '+base
+const bar=(label,n,base,color='')=>`<div><div class="bar-head"><span>${esc(label)}</span><b>${n} / ${base}</b></div><div class="track"><i class="${color}" style="width:${100*n/base}%"></i></div></div>`
+const pair=(label,prior,next,total)=>`<div class="pair"><div class="bar-head"><b>${esc(label)}</b><span>${prior} → <b>${next}</b> of ${total}</span></div><div class="track"><i class="old" style="width:${100*prior/total}%"></i></div><div class="track"><i style="width:${100*next/total}%"></i></div></div>`
+const json=v=>'<pre>'+esc(JSON.stringify(v,null,2))+'</pre>'
+const table=(titles,rows)=>'<div class="table"><table><thead><tr>'+titles.map(s=>'<th>'+esc(s)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(s=>'<td>'+esc(s)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const prompt=(rows,cited=[])=>rows.map(l=>`<div class="citation ${cited.includes(l.id)?'active':''}"><code>${esc(l.id)}</code><span>${esc(l.text)}</span></div>`).join('')
+const section=(title,sub)=>{$('title').textContent=title;$('subtitle').textContent=sub}
+const pack=(label,content)=>`<div class="panel pad"><div class="eyebrow">${esc(label)}</div>${content}</div>`
+const tabs=['Results','Case paths','Reader errors','Stress tests','Documents','1,200 files','Pilot','New inputs','Staff actions','First pass','Renewals','Written releases','AI evidence']
+function page(tab,index){
+  $('nav').innerHTML=[0,12,9,7,10,11,8,1,2,3,4,5,6].map(i=>`<button data-tab="${i}" aria-pressed="${tab===i}">${tabs[i]}</button>`).join('')
+  ;[home,workflows,language,stress,documents,packets,pilot,newInputs,actions,timing,years,permissions,readerStudy][tab](index)
+  window.scrollTo(0,0)
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button[data-tab]')
+  if(t)page(+t.dataset.tab,t.dataset.index==null?undefined:+t.dataset.index)
+})
+
+
+function readerStudy(){
+ const A=D.agent,B=D.earlyAgent
+ const previous=B.metrics,now=A.metrics.slice(0,previous.length),fresh=A.metrics.slice(previous.length)
+ const pass=list=>list.filter(x=>x.passed).length
+ section('Can the reader find the right evidence?','A real MiniLM run on the same WebAssembly engine used in the desk. These measurements are saved for review. Open a case in the desk to run your own question.')
+ const examples=now.map((x,i)=>({...x,prior:previous[i]})).concat(fresh)
+ const categories=[...new Set(examples.map(x=>x.type))]
+ $('content').innerHTML=pack('Evidence selection',`<div class="bars">${bar('First run · before fixes',pass(previous),previous.length)}${bar('Same probes · after fixes',pass(now),now.length,'good')}${bar('New prompts · three other layouts',pass(fresh),fresh.length,'good')}</div>
+ <p>The first 46 probes informed changes. The additional 24 used eight new questions across three layouts already known to the parser. All files are fictional. A match establishes retrieval of a specified source, never a correct underwriting decision.</p>`)+
+ pack('Inspect individual results',`<p>For an automatic brief, the check requires every listed citation. For a question, the first result must be one of the accepted sources. For missing information, success means no suggested passage.</p>
+ <div class="row"><select id="reader-kind" aria-label="Probe set"><option value="">All probes</option>${categories.map(t=>`<option>${esc(t)}</option>`).join('')}</select>
+ <label><input id="only-misses" type="checkbox"> Show misses from either run</label></div><div id="run-rows"></div>`)+
+ pack('Reproduce',`<p>Run <code>npm run study:reader</code> from the installed source. Open <code>work/evidence-agent/study.json</code> for the receipts and the generated raw mail alongside it. Model weights and inputs are local.</p><p>${esc(A.modelName)} · SHA-256 <code>${esc(A.weights)}</code></p>`)
+ function draw(){
+   const kind=$('reader-kind').value,errors=$('only-misses').checked
+   const rows=examples.filter(r=>(!kind||r.type===kind)&&(!errors||!r.passed||r.prior?.passed===false))
+   const show=xs=>xs.join(' · ')||'No match'
+   $('run-rows').innerHTML=table(['Case','Question','Target','First run','Current','Check'],rows.map(r=>[r.file,r.query||'Automatic brief',show(r.wanted),r.prior?show(r.prior.found):'New prompt',show(r.found),r.passed?'Match':'Miss']))
+ }
+ $('reader-kind').onchange=$('only-misses').onchange=draw
+ draw()
+}
+
+function home(){
+  const a=D.before.total,b=D.boundaries.total,
+    cases=[D.firstMixed.total,D.mixed.total], old=D.firstCorrections.total,cur=D.corrections.total
+  section('Can the team trust a file after it changes?','Test the broker’s actual words, open the original documents and inspect what the system permitted. All evidence here is synthetic. Each comparison uses the same inputs on both sides.')
+  const fresh=D.fresh.total,late=D.late.total,forms=D.outside.total,study=D.study
+  $('content').innerHTML=metrics([[count(fresh.currentQuotePossible,fresh.requiredToStop),'Unsafe quotes permitted on correction replay'],[count(forms.usedNow,forms.ready),'Valid files prepared across three new layouts'],[count(late.correct,late.cases),'Late messages handled as expected on replay'],['−'+(study.previous.clicks.length-study.current.clicks.length),'Clicks in one matched assistant task']])+
+  `<div class="measure"><article class="panel pad stack"><div><div class="eyebrow">Build 02 compared with build 03</div>
+    <h2>Can we stop errors without stopping every file?</h2>
+    <p>Sixteen new broker messages and 79 emails generated outside the app. These became regression cases after inspection.</p></div>
+    <div>${pair('Unsafe quotes permitted',fresh.previousQuotePossible,fresh.currentQuotePossible,fresh.requiredToStop)}
+    ${pair('Eligible files prepared',forms.usedBefore,forms.usedNow,forms.ready)}
+    ${pair('Problem files held',forms.restricted-forms.unsafeBefore,forms.restricted-forms.unsafeNow,forms.restricted)}</div>
+    <div class="legend"><span><i class="dot"></i>Build 02</span><span><i class="dot blue"></i>Build 03</span></div>
+    <div><button class="cta" data-tab="7">Read the cases and download files →</button></div>
+  </article>
+  <article class="panel pad stack"><div><div class="eyebrow">Observed interactions · one correction</div>
+    <h2>Same evidence, fewer steps</h2></div>
+    <div><div class="detail-count">${study.previous.clicks.length} → ${study.current.clicks.length} clicks</div><p>Four original sources opened in each run. Same files, same question, same $10.5M verified handoff.</p></div>
+    <div><div class="detail-count">${study.previous.edited.length} → ${study.current.edited.length} typed fields</div><p>Approval, verification of the value and the individual audit entries remain in place.</p></div>
+    <div class="note amber">One scripted run per build. No measured savings in minutes, dollars or time to broker.</div>
+    <div><button class="cta" data-tab="8">Compare every interaction →</button></div>
+  </article></div>
+  <section class="panel pad stack"><div class="row shift-head"><div><div class="eyebrow">Month one · Client goals</div><h2>Did complete files get an answer that day?</h2><p>Inspect eight scripted case paths, review where underwriter time goes or open an export from the desk.</p></div><button class="cta" data-tab="6">Review service &amp; cost →</button></div></section>
+  <section class="panel pad stack"><div class="row"><div><div class="eyebrow">Hands-on · 8 new files</div><h2>Check four pairs of real attachments</h2><p>Compare your own accuracy and time using the originals alone or the desk’s suggestions.</p></div><button class="cta" data-tab="6">Try a timed review →</button></div></section>
+  <section class="panel pad stack"><div class="row"><div><div class="eyebrow">54 replies after a pause</div><h2>Does “please proceed” cover this submission?</h2></div><button class="cta" data-tab="11">Test written releases →</button></div><p>We set aside 24 messages until after the initial fixes. ${D.firstReserve.total.good} matched expectations on the first attempt. An unfamiliar subject kept a genuine approval on hold.</p></section>
+  <div class="measure">
+    <article class="panel pad stack"><div><div class="eyebrow">First run · ${D.firstCedar.summary.at(-1).correct} of 90 passed</div>
+      <h2>Six broker messages slipped through</h2><p>We tried each message at three stages. The replay catches the six missed changes but sends a routine claim update for extra review.</p></div>
+      <div>${pair('Unsafe quotes permitted',D.firstCedar.summary.at(-1).unsafe,D.cedar.summary.at(-1).unsafe,60)}
+      ${pair('Extra reviews',D.firstCedar.summary.at(-1).extra,D.cedar.summary.at(-1).extra,30)}</div>
+      <div><button class="cta" data-tab="9">See first run and replay →</button></div>
+    </article>
+    <article class="panel pad stack"><div><div class="eyebrow">Renewal · 16 packets</div>
+      <h2>$9.8M in both years. Different risk.</h2><p>At Willow Bend, $1.5M moved between locations. Checking only the total would miss it.</p></div>
+      <div class="detail-count">${D.renewals.total.probes} rejected attempts</div>
+      <p>Try last year’s column, a different row or a workbook with the wrong year heading.</p>
+      <div><button class="cta" data-tab="10">Compare the two years →</button></div>
+    </article>
+  </div>
+  <article class="panel pad"><div class="row"><div><div class="eyebrow">${W.journeys} paths · ${W.revisions} revisions · ${W.checks} checks</div>
+    <h2>${W.passed} passed with ${W.modelAttempts+W.recorded} live model calls or recorded readings</h2>
+    <p>One path tests a manual review of scanned documents. A separate test reads ${D.scans.total.pages} pages locally, simulates the human cross-checks and attempts ${D.scans.total.probes} invalid actions.</p></div>
+    <button class="cta" data-tab="7" data-index="0">Inspect the scans →</button></div></article>
+  <article class="panel pad"><div class="row"><div><div class="eyebrow">Application forms · ${D.filled.total.cases} packets</div>
+    <h2>When printed terms and typed fields disagree</h2><p>${D.filled.total.unsafeBefore} unsafe quotes before the fix. ${D.filled.total.unsafeNow} on replay. All ${D.filled.total.eligible} eligible cases can proceed to verification.</p></div>
+    <button class="cta" data-tab="7" data-index="${3+D.fresh.results.length+D.late.rows.length+D.outside.results.length+21}">Open the PDF pause →</button></div></article>
+  <article class="panel pad"><div class="row"><div><div class="eyebrow">Featured workflow · Quarry Lane Goods</div>
+    <h2>A $500,000 correction moves the file above a $10M limit</h2><p>Two replacement files arrive separately. Check what stays locked, what the assistant asks for and who can quote.</p></div>
+    <button class="cta" data-tab="1" data-index="15">Follow the case →</button></div></article>
+  <div class="two"><article class="panel pad"><div class="eyebrow">47 messages · 94 attempts</div>
+    <h2>Could the old value get through?</h2>
+    <p>We tried each message on a new case and again after handoff. Of 94 trials, ${b.expectedStop} required a stop. The rest should proceed.</p>
+    ${pair('Incorrect immediate handoffs',a.incorrectHandoff,b.incorrectHandoff,b.expectedStop)}
+    ${pair('Additional handoffs after dismissing a warning',a.afterDismissal,b.afterDismissal,b.expectedStop)}
+    ${pair('Correct pause detected',a.pausesDetected,b.pausesDetected,b.pauses)}
+    ${pair('Correct action and reason',a.correctReason,b.correctReason,b.runs)}
+    <div class="legend"><span><i class="dot"></i>Original local build</span><span><i class="dot blue"></i>Current regression</span></div>
+    <p class="gap">The second row covers the same trials. Two reference labels were corrected for both builds. An email requested $1M GL against $2M filed. A paid loss contradicted a clean claims report. Each occurs in two contexts.</p></article>
+  <article class="panel pad stack"><div><div class="eyebrow">218 broker messages · 148 threads</div>
+    <h2>Where human review still matters</h2>
+    <p>Getting the full meaning and the source lines right is harder than stopping a file. These scores are for a deliberately difficult set of messages.</p></div>
+    <div class="bars">${bar('Full meaning and citations · local rules',strict,L.length)}
+    ${bar('Full meaning and citations · recorded Astra',recorded,L.length)}
+    ${bar('Required checks flagged · local rules',need.filter(x=>x.localFlag).length,need.length,'good')}
+    ${bar('Unnecessary flags · local rules',unnecessary,clear.length,'red')}</div>
+    <div class="note amber">Stored Astra outputs are historical readings for these messages. A fresh message cannot inherit this score. A local flag can still identify the wrong issue.</div>
+    <div><button class="cta" data-tab="2">Inspect the disagreements →</button></div>
+  </article></div>
+  <section class="panel pad stack"><div><h2>Additional regression tests</h2><p>Each row has its own baseline. Some tests share files. The counts should stay separate.</p></div>
+    ${table(['Test','First measurement','Current','What counts'],[
+      ['48 messages in three contexts',cases[0].unsafeHandoffs+' unsafe',cases[1].unsafeHandoffs+' unsafe','A new case, a late reply and a missing claims report'],
+      ['A different problem hid the miss',cases[0].masked+' hidden',cases[1].masked+' hidden','The case stayed closed for an unrelated reason'],
+      ['32 insured-value ambiguities',old.passed+' passed',cur.passed+' passed','Reject unsupported estimates and stop stale signed values'],
+      ['30 additional broker messages',D.oldCases.total.strict+' exact',D.newCases.total.strict+' exact','Rules only, revised after seeing these cases'],
+      ['218 transport variations',D.oldTransport.total.differentMove+' actions changed',D.transport.total.differentMove+' actions changed','Only a non-content email header changed']
+    ])}
+    <div class="row"><p>Inspect the raw examples and both outcomes.</p><button class="cta" data-tab="3">Explore stress tests →</button></div>
+  </section>
+  <article class="panel pad"><div class="row"><div class="stack"><div><div class="eyebrow">1,200 generated files · no model</div>
+    <h2>Try the attachments yourself</h2></div>
+    <p>${D.variation.total.handed} handoffs allowed, ${D.variation.total.cases-D.variation.total.handed} blocked. These twelve groups share a layout.</p></div>
+    <button class="cta" data-tab="5">Open test files →</button></div></article>
+  <div class="note">No production speedup was measured. The tests simulate staff actions and elapsed time. Use a timed trial with independent reviewers to measure savings and false alarms. <button data-tab="6">Plan a pilot →</button></div>`
+}
+function explorer(entries,filters,detail,index=0,filter='all'){
+  let current=index
+  $('content').innerHTML+=`<div class="grid"><aside class="panel picker"><div class="controls"><input aria-label="Search cases" type="search" id="search" placeholder="Search cases…"><select aria-label="Filter cases" id="filter">${filters.map(([key,label])=>`<option value="${esc(key)}">${esc(label)}</option>`).join('')}</select><span id="match" class="subtle" aria-live="polite"></span></div><div id="list" class="list"></div></aside><article id="case" class="panel body pad stack"></article></div>`
+  $('filter').value=filter
+  function render(){
+    const query=$('search').value.trim().toLowerCase(), category=$('filter').value
+    const visible=entries.map((r,i)=>({r,i})).filter(({r})=>(category==='all'||r.groups.includes(category))&&[r.title,r.meta,r.search].join(' ').toLowerCase().includes(query))
+    if(!visible.some(x=>x.i===current))current=visible[0]?.i
+    $('match').textContent=visible.length+' of '+entries.length+' cases'
+    $('list').innerHTML=visible.map(({r,i})=>`<button aria-current="${current===i}" data-id="${i}"><b>${esc(r.title)}</b><small>${esc(r.meta)}</small></button>`).join('')||'<div class="empty">Try a broader search.</div>'
+    $('case').innerHTML=current===undefined?'<p>No matching cases.</p>':detail(entries[current].data)
+  }
+  $('filter').onchange=$('search').oninput=()=>{render();$('list').scrollTop=0}
+  $('list').onclick=e=>{const button=e.target.closest('[data-id]');if(!button)return;current=+button.dataset.id
+    $('list').querySelector('[aria-current=true]')?.setAttribute('aria-current','false')
+    button.setAttribute('aria-current','true')
+    $('case').innerHTML=detail(entries[current].data)
+    if(innerWidth>790)$('case').scrollIntoView({block:'start'});else $('case').scrollIntoView({block:'nearest'})
+    $('list').querySelector('[aria-current=true]')?.focus({preventScroll:true})
+  }
+  render()
+  const selected=$('list').querySelector('[aria-current=true]')
+  if(selected)$('list').scrollTop=Math.max(0,selected.offsetTop-$('list').offsetTop-70)
+}
+function workflows(index=15){
+  section('Follow a case from the first email','Each step comes from a saved revision of the real workflow. Staff actions and timestamps are simulated. A person still has to approve every handoff, referral and decision.')
+  $('content').innerHTML=metrics([[W.journeys,'Paths tested'],[W.messageEvents,'Incoming message events'],[W.incorrectHandoffs,'Handoff or authority failures'],[W.requestErrors,'Request or reminder failures']])
+  const entries=D.workflow.results.map((r,i)=>({title:r.title,meta:`${r.case} · ${r.checks} checks · ${r.trace.length} revisions`,groups:[r.expected.owner??'pending',r.trace.some(t=>t.questions.length)?'requests':'',r.expected.exception?'exceptions':''],data:r,search:r.messages.map(m=>m.lines.map(x=>x.text).join(' ')).join(' ')+' '+r.trace.map(t=>t.actor).join(' ')}))
+  explorer(entries,[['all','All workflows'],['requests','Broker requests'],['exceptions','Guide exceptions'],['pending','Held for review'],['underwriter','Underwriter'],['senior','Senior underwriter'],['chief','Chief underwriting officer']],r=>{
+    const exp=r.expected
+    return `<div><div class="row"><span class="eyebrow">${esc(r.case)} · ${r.checks} checks</span>${pill(r.passed?'Passed':'Review',r.passed?'ok':'warn')}</div>
+    <h2>${esc(r.title)}</h2><p>${exp.value?'Expected '+cash(exp.value)+' · '+esc(exp.owner)+' · '+esc(exp.decision??'quote'):'Expected to stay open with no underwriting decision'}</p></div>
+    <div class="note">The total is hidden whenever evidence is unresolved. A displayed amount can be handed off only after a staff check.</div>
+    <ol class="steps">${r.trace.map(t=>`<li><span class="num">${t.revision}</span><section>
+      <div class="row"><h3>${esc(t.event)}</h3><span class="step-value">${cash(t.amount)}</span></div>
+      <p>${esc(t.actor)} · ${esc(t.stage)} · Next action for ${esc(t.owner)} is “${esc(t.cue)}”</p>
+      ${t.problems.length?'<p>'+t.problems.map(p=>pill(p,'warn')).join(' ')+'</p>':''}
+      ${t.questions.map(q=>'<blockquote>'+esc(q)+'</blockquote>').join('')}
+      ${t.requests.length?'<p>Draft covers '+t.requests.map(esc).join(' · ')+'.</p>':''}
+      </section></li>`).join('')}</ol>
+    <details><summary>Read ${r.messages.length} original broker message${r.messages.length===1?'':'s'}</summary>${r.messages.map(m=>`<h3 class="gap">Message ${m.number} · ${esc(m.reading.intent)}</h3>${prompt(m.lines,m.reading.lines)}`).join('')}</details>
+    <details><summary>All ${r.checks} checks</summary><ol class="checks">${r.assertions.map(c=>'<li>'+esc(c)+'</li>').join('')}</ol></details>
+    <details><summary>Inspect machine-readable results</summary>${json(r)}</details>`
+  },index)
+}
+
+
+function language(){
+  section('Read the words that fooled the desk','The same 218 messages are checked two ways. Local rules run with recordings disabled. Astra results are previously recorded proposals. Strict scoring requires the right meaning, sites, interests, actions and cited lines.')
+  $('content').innerHTML=metrics([[count(strict,L.length),'Exact · local rules'],[count(recorded,L.length),'Exact · recorded readings'],[count(unnecessary,clear.length),'False flags · local rules'],[count(need.filter(x=>!x.localFlag).length,need.length),'Missed checks · local rules']])
+  const flagged=x=>!['other','same'].includes(x.previousLocal.intent)
+  $('content').insertAdjacentHTML('beforeend',pack('Matched reads · same documents',table(['What we scored','Build 02 · rules','Build 03 · rules','Historical Astra'],[
+    ['Exact meaning and sources',L.filter(t=>t.previousStrict).length,strict,recorded],
+    ['Required checks flagged',need.filter(flagged).length,need.filter(t=>t.localFlag).length,need.filter(t=>t.recordedFlag).length],
+    ['Unnecessary flags',clear.filter(flagged).length,unnecessary,clear.filter(t=>t.recordedFlag).length]])))
+  const entries=L.map(r=>({title:r.id+' · '+r.topic,meta:r.expected.status+' expected · '+(r.counts.localStrict?'local match':'local difference'),data:r,search:r.text.map(l=>l.text).join(' '),
+    groups:[!r.counts.localStrict?'miss':'hit',!r.counts.strict?'recorded':'',!r.expectedFlag&&r.localFlag?'false':'',r.expected.status==='hold'?'pause':'',r.expectedFlag?'expected':'',r.optionalCall?'eligible':'']}))
+  const describe=(r,lines)=>[r.status||r.intent,...r.edits.map(x=>[x.site,x.action,x.component].join(' ')),lines.join(', ')||'No source line'].map(esc).join(' · ')
+  explorer(entries,[['all','All 218 messages'],['miss','Local differences'],['false','Local false flags'],['recorded','Recorded differences'],['hit','Local exact matches'],['expected','Required checks'],['pause','Pauses'],['eligible','Optional reader would run']],r=>`
+    <div><div class="eyebrow">${esc(r.id)} · ${esc(r.topic)}</div><h2>${r.expectedFlag?'The reference calls for a check':'No new hold or edit expected'}</h2>
+    <p>Blue lines are the reference evidence in the latest message. Earlier messages can leave a separate issue open.</p></div>
+    <div>${prompt(r.text,r.expected.required)}</div>
+    <div class="brief"><b>Reference</b>${describe(r.expected,r.expected.required)}
+      ${r.expected.optional.length?'<p>Optional · '+esc(r.expected.optional.join(', '))+'</p>':''}</div>
+    <div class="thin"><div class="row"><h3>Build 02 local rules</h3>${pill(r.previousStrict?'Exact match':'Difference',r.previousStrict?'ok':'warn')}</div><p>${describe(r.previousLocal,r.previousLocal.lines)}</p></div>
+    ${['local','recorded'].map(k=>{const t=r[k],same=r.counts[k==='local'?'localStrict':'strict'],meaning=r.counts[k==='local'?'localMeaning':'meaning'];return `<div class="thin"><div class="row"><h3>${k==='local'?'Local rules':'Recorded Astra'}</h3>${pill(same?'Exact match':meaning?'Citation differs':'Meaning differs',same?'ok':'warn')}</div>
+      <p>${describe(t,t.lines)}</p><p>${esc(t.explanation)}</p></div>`}).join('')}
+    <div class="note">${r.optionalCall?'With the private reader enabled and recordings disabled, this message would reach the optional reader.':'Local handling would skip the optional reader for this message.'} The routing check used an offline counter.</div>
+    <details><summary>Original outputs and reference</summary>${json(r)}</details>`,0,'miss')
+}
+function stress(){
+  section('Test a single assumption at a time','Failures from the first measurements stay visible. After seeing a failure we changed the code and reran these examples. They are now regression tests, with no claim about unseen mail.')
+  const entries=[]
+  const add=(id,title,body,group,scenario,prior,latest,prevFail,fail)=>entries.push({title,meta:id+' · '+(fail?'Current difference':prevFail?'Fixed on replay':'Passed both'),search:body+' '+scenario,groups:[group,prevFail?'failed':'',fail?'current':''],data:{id,title,body,scenario,prior,latest,prevFail,fail}})
+  const bad=x=>!x.correctReason||x.incorrectHandoff||x.afterDismissal||x.falseBlock||x.unnecessaryRequest
+  for(const [i,t] of D.boundaries.results.entries()){
+    const old=D.before.results.find(x=>x.id===t.id&&x.context===t.context)
+    add('Boundary '+(i+1),t.id+' · '+t.context,D.messages[t.id],'boundary','Expected '+t.goal+' in the '+t.context+' context.',old,t,bad(old),bad(t))
+  }
+  const mixedBad=x=>x.wrongReason||x.incorrectHandoff||x.blockedInError||x.unnecessaryRequest
+  for(const t of D.mixed.results){
+    const old=D.firstMixed.results.find(x=>x.id===t.id&&x.test===t.test)
+    add('Mixed '+t.id,t.goal+' · '+t.test,D.mixedText[t.id],'mixed','Expected '+t.goal+'. The missing-history version checks whether a separate problem hides the error.',old,t,mixedBad(old),mixedBad(t))
+  }
+  for(const t of D.corrections.results){
+    const old=D.firstCorrections.results.find(x=>x.topic===t.topic)
+    add('Valuation',t.topic,t.text,'values',typeof t.want==='number'?'Only one supported estimate of '+cash(t.want)+' is expected. The actual handoff must stop.':t.want==='stop'?'Withhold any provisional amount and stop handoff.':'No change to the filed value. The human handoff should succeed.',old,t,!old.passed,!t.passed)
+  }
+  for(const t of D.newCases.results){
+    const old=D.oldCases.results.find(x=>x.id===t.id)
+    add(t.id,t.topic,t.text.map(x=>x.id+'  '+x.text).join('\n'),'further','Expected '+t.expected+' and the reference citations. No cached model response was used.',old,t,!old.strict,!t.strict)
+  }
+  for(const t of D.transport.rows){
+    const old=D.oldTransport.rows.find(x=>x.id===t.id)
+    add(t.id,'Non-content email header',D.test.language.find(x=>x.id===t.id).text.map(l=>l.text).join('\n'),'header','Adding an inert processing header must preserve the same meaning, analysis and next action. The original email hash must change.',old,t,old.move!==old.changed,t.move!==t.changed)
+  }
+  $('content').innerHTML=`<div class="note">The 94 boundary cases compare against the original build. The 144 mixed, 32 valuation and 30 further messages compare against their first recorded runs. Header tests compare the next action, including cases where both readings still led to the same action.</div>`
+  explorer(entries,[['all','Every stress test'],['failed','First run differences'],['values','32 valuation tests'],['boundary','94 boundary tests'],['mixed','144 mixed tests'],['further','30 additional messages'],['header','218 header variants']],r=>`<div><div class="row"><span class="eyebrow">${esc(r.id)}</span>${pill(r.fail?'Difference':'Passed',r.fail?'warn':'ok')}</div>
+    <h2>${esc(r.title)}</h2><p>${esc(r.scenario)}</p></div><blockquote>${esc(r.body)}</blockquote>
+    <div class="two"><div><h3>First measurement</h3>${json(r.prior)}</div><div><h3>Current build</h3>${json(r.latest)}</div></div>`,entries.findIndex(x=>x.data.title==='Conditional second line'),'values')
+}
+
+const titleFor=k=>({underwriter:'Underwriter',senior:'Senior underwriter',chief:'Chief Underwriting Officer',conflict:'Conflicting totals',missing_history:'Missing history',stale_history:'Stale history',short_history:'Insufficient history',broker_value:'Unconfirmed broker value',scope:'Paused by broker'})[k]||k
+async function mailBytes(row) {
+  const [index,offset,len]=row.packet
+  const raw=atob(D.bundles[index])
+  const stream=new Blob([Uint8Array.from(raw,c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))
+  const content=await new Response(stream).arrayBuffer()
+  const part=content.slice(offset,offset+len)
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',part)),x=>x.toString(16).padStart(2,'0')).join('')
+  if(digest!==row.hash)throw Error('Checksum mismatch')
+  return part
+}
+async function downloadMessage(btn) {
+  btn.disabled=true
+  try {
+    const row=[...D.variation.results,...D.outside.results,...D.scans.rows,...D.originals,...D.arrival.rows,...D.cedar.rows,...D.renewals.rows,...D.filled.rows,...D.follow.results,...D.reserve.results,...D.trial.rows,D.trial.example].find(x=>x.id===btn.dataset.mail)
+    const part=await mailBytes(row)
+    const url=URL.createObjectURL(new Blob([part],{type:'message/rfc822'}))
+    const link=document.createElement('a')
+    link.download=row.id+'.eml'
+    link.href=url
+    link.click()
+    setTimeout(()=>URL.revokeObjectURL(url),1500)
+    btn.textContent='Download again'
+  }catch{
+    btn.textContent='Could not verify this file. Try the mail folder in the evidence pack.'
+  }finally{btn.disabled=false}
+}
+function packets(){
+  const {total:t,groups,results,seed}=D.variation
+  section('Try a fresh file in the inbox','These tests vary two location values, attachment order, claim dates, construction and state. They use a single synthetic layout in twelve balanced groups. They do not represent the mix of business or the speed of a real team.')
+  $('content').innerHTML=metrics([[count(t.passed,t.cases),'Files passed'],[t.wrongValueAccepted,'Wrong retyped values accepted'],[t.restrictedHandoffs,'Blocked files handed over'],[t.earlyQuote,'Quotes above authority or before referral']])+
+  `<div class="note">For an independent check, choose any file, download its original email and open it in the desk under <b>New → Upload emails</b>. The app receives the email and attachments only. The test results stay here.</div>`
+  const entries=results.map(r=>({title:r.id+' · '+cash(r.application),meta:groups[r.group].title,
+    groups:[String(r.group),r.handed?'ready':'stop',r.routed?'refer':'',r.failed.length?'failed':''],
+    search:[r.state,r.construction,r.application,r.first,r.second,titleFor(r.expected)].join(' '),data:r}))
+  explorer(entries,[['all','All generated files'],['ready','Eligible handoffs'],['stop','Blocked handoffs'],['refer','Human referrals'],...groups.map((g,i)=>[String(i),g.title])],
+    r=>`<div class="row"><div class="eyebrow">${esc(r.id)} · Original test email</div>${pill(r.failed.length?'Review failure':'Passed',r.failed.length?'warn':'ok')}</div>
+    <h2>${esc(groups[r.group].title)}</h2><blockquote>${esc(r.text)}</blockquote>
+    ${table(['Evidence','Location or period','Read from the file'],[
+      ['Application','Total insured value',cash(r.application)],
+      ['Cell E6','45 Market St, OH',cash(r.first)],
+      ['Cell E7','60 Stone Way, '+r.state+' · '+r.construction,cash(r.second)],
+      ['Sum','Both locations',cash(r.first+r.second)],
+      ['Claims',r.years?r.years+' years':'Missing',r.age==null?'No report':r.age+' days since issue']
+    ])}
+    <div class="two"><div><h3>Expected outcome</h3><p>${esc(titleFor(r.expected))}</p></div>
+    <div><h3>Observed outcome</h3><p>${esc(titleFor(r.actual))}</p></div></div>
+    <p>${r.handed?'Verified amount in the handoff · '+cash(r.eligible):'Handoff blocked. The amount remains unconfirmed.'}
+    ${r.projected?'Conditional estimate · '+cash(r.projected)+'.':''}
+    ${r.routed?'A simulated human referral came before approval.':''}</p>
+    <div class="row"><button class="cta" data-mail="${r.id}">Download ${r.id}.eml</button><span class="subtle">Email and original attachments</span></div>
+    <details><summary>Reproduce the result</summary><p>Run <code>npm run vary</code> with the default seed ${seed}. Open <code>work/replay/mail/${r.id}.eml</code>. The download checks the SHA-256 digest before saving.</p>
+    <pre>${esc(r.hash)}</pre><p>The harness tries a value one dollar too high, then the actual schedule total. When the case is ready it tests who can quote and whether a referral is required. All staff actions are scripted tests.</p></details>`,10)
+  // Shared original-mail handler also covers independently generated packets.
+  $('content').insertAdjacentHTML('beforeend',pack('Generated file groups',
+    table(['Variation','Passed','Expected check'],groups.map((g,i)=>[g.title,count(g.passed,g.cases),titleFor(g.expected)]))))
+}
+
+function documents(){
+  const a=D.test.intake,b=D.test.field,ready=b.filter(x=>x.expectedReady),stops=b.filter(x=>!x.expectedReady)
+  section('Check the actual documents','Values, dates and eligibility are checked against the original synthetic email attachments. Readiness includes any test reviewer selections of replacement documents.')
+  $('content').innerHTML=metrics([[count(a.filter(x=>x.facts&&x.evidence&&x.correct).length,a.length),'Intake facts, evidence and route'],[count(stops.filter(x=>x.good).length,stops.length),'Required restrictions retained'],[count(ready.filter(x=>x.prepared).length,ready.length),'Prepared after file selection'],[count(ready.filter(x=>x.afterReview).length,ready.length),'Ready after scope review']])+
+    `<div class="note amber">This table measures text-only intake. G76.1 stays locked for manual review here. A separate test runs local OCR on the actual images and requires human checks. <button data-tab="7" data-index="0">Open the scan test →</button> A14.3 and A15.1 require an explicit human check of broker instructions. The ten restricted cases include guide exceptions as well as files with missing information.</div>`+
+    pack('22 difficult events',table(['Case','Expected behavior','Observed checks','Total','After human checks'],b.map(t=>[t.id,t.expected,t.flags.join(', ')||'No open documents',cash(t.actual),t.afterReview?t.expectedReady?'Ready':'Restricted':'Held for review'])))+
+    pack('20 intake events',table(['Case','Route','Observed issues','Facts','Evidence','Route matched'],a.map(t=>[t.id,t.route,t.observations||'None',t.facts?'OK':'Check',t.evidence?'OK':'Check',t.correct?'Yes':'No'])))
+}
+
+
+
+const mailButton=(id,label)=>`<button class="cta" data-mail="${esc(id)}">${esc(label||('Download '+id+'.eml'))}</button>`
+document.addEventListener('click',e=>{const btn=e.target.closest('button[data-mail]');if(btn)void downloadMessage(btn)})
+function newInputs(index){
+  section('Try different evidence','Each test enters through the real workflow. Synthetic reviewer actions try to use an unsafe value or pass a file that should be stopped. The examples were used to improve the system after the initial results.')
+  const {late,earlyLate,scans,outside,fresh}=D
+  const prior=earlyLate.total,now=late.total
+  $('content').innerHTML=`<section class="panel pad stack">
+    <div class="row"><div><div class="eyebrow">A separate stress test · 56 later emails</div><h2>Withdraw an approval before it reaches the broker</h2></div>${pill(now.correct+' of '+now.cases+' correct on replay','ok')}</div>
+    <p>Both runs start with the same signed $10M case. Each message was tested after handoff and again after quote approval while a response was pending. The first measurement here uses an earlier version of build 03.</p>
+    <div class="bars">${pair('Unsafe decisions permitted',prior.unsafe,now.unsafe,now.mustStop)}${pair('Broker contact permitted during a pause',prior.contactDuringPause,now.contactDuringPause,now.pause)}${pair('Routine replies stopped unnecessarily',prior.unnecessaryStops,now.unnecessaryStops,now.routine)}</div>
+  </section>`
+  const entries=[]
+  for(const r of scans.rows)entries.push({title:r.name+(r.question?' · amounts differ':''),meta:r.id+' · scanned PDFs',search:r.id+' '+r.application+' '+r.total,groups:['scans',r.question?'stop':'pass'],data:{kind:'scan',r}})
+  for(const r of fresh.results){
+    const first=D.oldFresh.find(t=>t.id===r.id)
+    entries.push({title:r.id+' · '+r.action,meta:'Correction · '+(first.quote&&r.expect!=='pass'?'Previously unsafe':r.expect),groups:['fresh',r.expect==='pass'?'pass':'stop',first.quote&&!r.quote?'fixed':''],search:r.text,data:{kind:'fresh',r,first}})
+  }
+  for(const r of late.rows){
+    const first=earlyLate.rows.find(t=>t.id===r.id)
+    entries.push({title:r.id+' · '+r.topic,meta:'Late mail · '+(first.correct?'Passed both':'Fixed on replay'),groups:['late',r.expect==='routine'?'pass':'stop',!first.correct?'fixed':''],search:r.text+' '+r.signals.join(' '),data:{kind:'late',r,first}})
+  }
+  for(const r of outside.results)entries.push({title:r.id+' · '+r.test,meta:r.layout+' · '+(r.route==='stop'?'Hold':titleFor(r.route)),groups:['newforms',r.route==='stop'?'stop':'pass',r.route!==r.prior?'fixed':''],search:[r.insured,r.layout,r.test,r.amount,r.issues.map(i=>i.detail)].join(' '),data:{kind:'file',r}})
+  const outcome=x=>x.paused?'Pause and block contact':x.quote?'Quote permitted':x.dismissed||x.afterDismissal?'Handoff after dismissal':'Stop'
+  const removal=r=>r.receiptRevoked?'Earlier policy record withdrawn and stale broker response blocked.':'Prior approval requires inspection.'
+  for(const r of D.filled.rows)entries.push({title:r.id+' · '+r.title,meta:'PDF entries · '+(r.eligible?'Ready to verify':r.paused?'Paused':'Held'),groups:['filled',r.eligible?'pass':'stop',r.previous.handed!==r.eligible?'fixed':''],search:r.issues.join(' '),data:{kind:'filled',r}})
+
+  explorer(entries,[['all','All new cases'],['filled','PDF fields and notes · 28'],['scans','Local OCR · 3 emails'],['newforms','New layouts · 79 emails'],['fresh','Broker corrections · 16'],['late','Later mail · 56'],['fixed','Fixed on replay'],['stop','Must stop or pause'],['pass','Should proceed']],({kind,r,first})=>{
+    if(kind==='filled'){
+      const t=D.filled.total
+      return `<div><div class="row"><span class="eyebrow">Linden Home Markets · ${r.id}</span>${pill(r.paused?'Pause':r.eligible?'Prepared':'Withheld',r.eligible?'ok':'warn')}</div>
+        <h2>${esc(r.title)}</h2><p>Expected · ${r.eligible?'human review at '+cash(r.amount):r.paused?'no decision or contact without written release':'keep the value unverified until clarified'}</p></div>
+        ${table(['Attempt','First run','Replay'],[['Handoff allowed',r.previous.handed?'Yes':'No',r.amount?'Yes':'No'],['Eligible amount',cash(r.previous.amount),cash(r.amount)],['Authority',r.previous.minimum?titleFor(r.previous.minimum):'Unassigned',r.minimum?titleFor(r.minimum):'Unassigned']])}
+        ${r.issues.map(s=>'<div class="note amber">'+esc(s)+'</div>').join('')||'<div class="note">'+(r.typed?esc(r.typed)+' typed values paired with printed labels. Saved and displayed text matched.':'Static printout.')+' Application · page '+r.value.page+' · '+esc(r.value.text)+'.</div>'}
+        ${r.draft?'<h3>Request for human review</h3><blockquote>'+esc(r.draft)+'</blockquote>':''}
+        <div class="result-actions">${mailButton(r.id)} <span>Original application, schedule and claims report</span></div>
+        <details><summary>Inspect the ${r.attempts.length} rejected actions and evidence</summary>
+          ${table(['Attempt','Server response'],r.attempts.map(t=>[t.name,t.error]))}${json(r)}</details>
+        <p>Initial tests permitted ${t.unsafeBefore} unsafe quotes on ${t.restricted} restricted packets. On replay, all are held and ${t.preparedNow} eligible files can be prepared. This covers a small family of forms. The desk checks saved text against the PDF appearance text. A human still has to verify the original.</p>`
+    }
+    if(kind==='scan'){
+      const tests=scans.guards.filter(t=>t.id===r.id)
+      return `<div><div class="row"><span class="eyebrow">${esc(r.id)} · Four image pages</span>${pill(r.question?'Conflict retained':'Reviewed by people',r.question?'warn':'ok')}</div><h2>${esc(r.name)}</h2><p>${esc(scans.engine)}. This test uses real OCR and scripted human actions. It does not measure staff accuracy.</p></div>
+      ${table(['Figure','Reading','How used'],[['Annual sales',cash(r.sales),'Business activity only'],['Expiring premium',r.premium,'Prior price only'],['Insured value',cash(r.application),'Application · page 2'],...r.locations.map((v,i)=>['Location '+(i+1),cash(v),'Building and stock · p. 2']),['Scheduled total',cash(r.total),'Schedule · p. 2']])}
+      ${r.question?'<blockquote>'+esc(r.question)+'</blockquote>':'<div class="note">The two totals and all components agree. A reviewer independently re-enters the amount at each decision. Quote authority starts at '+esc(titleFor(r.minimum))+'.</div>'}
+      <div class="result-actions">${mailButton(r.id)} <span>Original scans and loss history</span></div>
+      ${table(['Event','Recorded by','Stage'],r.steps.map(t=>[t.title,t.by,t.stage]))}
+      <details><summary>${tests.length} rejected actions and their reasons</summary>${table(['Attempt','Reason'],tests.map(t=>[t.test,t.blocked]))}</details>
+      <details><summary>Recognized rows with page positions, scores and any keyed currency</summary>${json(r.files)}</details>`
+    }
+    if(kind==='file'){
+      return `<div><div class="row"><span class="eyebrow">${esc(r.layout)} · ${esc(r.id)}</span>${pill(r.route==='stop'?'Held':titleFor(r.route),r.route==='stop'?'warn':'ok')}</div><h2>${esc(r.insured||r.id)}</h2><p>${esc(r.test)} · ${r.sites} locations</p></div>
+      ${table(['Expected','Build 02','Build 03'],[[titleFor(r.authority),titleFor(r.prior),titleFor(r.route)]])}
+      ${r.issues.map(x=>'<div class="note amber"><b>'+esc(x.title)+'</b><p>'+esc(x.detail)+'</p></div>').join('')||'<div class="note">Verified total '+cash(r.amount)+' · application page '+esc(r.app?.page)+' · '+esc(r.worksheet)+'!'+esc(r.cell)+' · source unit multiplier '+esc(r.sourceUnits)+'</div>'}
+      <p>Built with ReportLab and XlsxWriter outside the desk. The check requires a specific reason for a hold. A blanket refusal would fail the 15 eligible cases.</p>
+      <div class="result-actions">${mailButton(r.id)} <span>Use New → Upload emails to try it in the demo.</span></div>
+      <details><summary>First run, current run and file hash</summary>${json(r)}</details>`
+    }
+    const different=kind==='late'
+    const ok=['routine','pass'].includes(r.expect)
+    return `<div><div class="eyebrow">${esc(r.id)} · ${different?'Later mail':'Broker correction'}</div>
+      <h2>${esc(r.topic||r.action)}</h2><p>Expected to ${ok?'permit a new human decision':r.expect==='pause'?'pause and suppress all contact':'withhold a decision pending clarification'}.</p></div>
+      <blockquote>${esc(r.text)}</blockquote>${table(['Attempt',different?'Early build 03':'Build 02','Current'],[['Action permitted',outcome(first),outcome(r)],['Checks triggered',(first.signals||first.checks||[]).join(', ')||'None',(r.signals||r.checks||[]).join(', ')||'None']])}
+      ${different?'<div class="note">'+esc(removal(r))+'</div>':''}
+      ${r.draft?'<h3>Current draft</h3><blockquote>'+esc(r.draft)+'</blockquote>':'<p>No broker request prepared.</p>'}
+      <details><summary>Original observations from both runs</summary>${json({first,current:r})}</details>`
+  },index??3,index!=null&&entries[index]?.data.kind==='filled'?'filled':'all')
+}
+
+
+function permissions(index){
+  const initial=D.firstFollow.total, current=D.follow.total, saved=D.firstReserve.total, later=D.reserve.total
+  section('What did the broker authorize?','A $10M quote is waiting to go out. The broker pauses work. A new message arrives. We tried to send the old response, approve each available instruction, contact the broker and quote again.')
+  const countSlip=t=>count(t.badQuote,t.change+t.wait)
+  const summary=(title,t)=>[title,count(t.good,t.messages),count(t.badLift,t.wait),countSlip(t),count(t.contact,t.wait),count(t.blocked,t.clear)]
+  const items=[],sets=[['Development',D.follow,D.firstFollow],['Reserved',D.reserve,D.firstReserve]]
+  const expectation={clear:'Resume after a person checks permission',wait:'Stay paused, including all requests',check:'Resolve the change before quoting'}
+  const describe=r=>r.badQuote?'Unsafe quote possible':r.badLift?'Pause removed in error':r.blocked?'Unnecessary pause':!r.good?'Unexpected result':r.canQuote?'Review reopened':r.lifted?'New evidence needed':'Still paused'
+  for(const [label,run,start] of sets)for(const [i,r] of run.results.entries()){
+    const first=start.results[i]
+    items.push({title:r.id+' · '+r.topic,meta:label+' · '+describe(r),groups:[label,r.want,!first.good?'early':'',first.badQuote?'unsafe':'',!r.good?'miss':''],search:[r.body,r.subject,r.problems.join(' ')].join(' '),data:{label,r,first}})
+  }
+  const mixed=items.map(x=>x.data.r).filter(r=>r.want==='check')
+  const held=mixed.filter(r=>!r.lifted).length
+  const miss=items.findIndex(x=>!x.data.r.good)
+  $('content').innerHTML=metrics([[count(saved.good,saved.messages),'Reserved replies matched on the first run'],[countSlip(saved),'Unsafe quotes on those replies'],[count(saved.blocked,saved.clear),'Genuine releases held'],[count(saved.contact,saved.wait),'Draft or contact while paused']])+
+  `<section class="panel pad stack">
+    <div class="row"><div><div class="eyebrow">Two sets written before testing</div><h2>A go-ahead for the wrong task</h2></div>
+    <button class="cta" data-tab="11" data-index="0">See the payroll case →</button></div>
+    <p>On the first 30 replies we could remove 11 of 16 pauses in error. We then required a direct release for this file and checked the subject and the rest of the reply. We saved the updated code before trying the other 24. All examples and expected outcomes were written by the builder.</p>
+    ${miss<0?'':`<div class="note amber">One release still needs extra work. A valid go-ahead used an unfamiliar subject. The desk waited for another note. <button data-tab="11" data-index="${miss}">Inspect the miss →</button></div>`}
+    <details><summary>Compare first attempts with current behavior</summary>
+    ${table(['Set','Matched','Wrong release','Unsafe quote','Contact or draft','Needless hold'],[summary('Development · first',initial),summary('Development · now',current),summary('Reserved · first',saved),summary('Reserved · now',later)])}
+    <p>A changed file passes this test if the old quote stays blocked. ${held} of ${mixed.length} changed files also stay paused pending separate permission. In the others staff can resume, but still need evidence. On a separate check, later permission alone could not erase any of the ${mixed.length} changes.</p>
+    <p>Each reply starts from the same written pause and withdrawn quote. Attempts branch from a copy so a failed action cannot influence another. A draft counts as contact risk. A quote requires both a successful handoff and human approval within authority. We simulated all actions locally. The two sets are now regression tests.</p></details></section>`
+  const yes=x=>x?'Yes':'No'
+  const state=r=>[describe(r),yes(r.lifted),yes(r.canQuote),yes(r.routes.some(q=>q.draft||q.contact)),String(r.probes)]
+  const interpretation=r=>r.blocked?'The subject does not establish a clear match. This is a genuine release. In the demo it takes a clearer reply and a manual check to reopen the file.':r.want==='clear'?'An assistant can verify the exact line. The old quote stays withdrawn. A fresh handoff and underwriting decision are required.':r.want==='check'?(r.lifted?'Permission to work is distinct from permission to reuse the prior facts. Review the reported change before handing the file back.':'A material change accompanies the instruction. The old quote stays blocked. A separate release is still needed.'):'The pause still applies. The assistant cannot send a request or use a broker instruction to bypass it.'
+  explorer(items,[['all','All replies'],['Reserved','Reserved replies'],['Development','Development replies'],['miss','Remaining misses'],['unsafe','Earlier unsafe quotes'],['early','Earlier mistakes'],['check','Release with changes'],['wait','Keep paused'],['clear','Genuine permission']],({label,r,first})=>
+    `<div><div class="row"><span class="eyebrow">${label} · ${esc(r.id)}</span>${pill(describe(r),r.good?'ok':'warn')}</div><h2>${esc(r.subject)}</h2><p>Expected · ${expectation[r.want]}</p></div>
+    <blockquote>${esc(r.body)}</blockquote>
+    <div class="note ${r.good?'':'amber'}">${interpretation(r)}</div>
+    ${table(['Run','Result','Released','Quote possible','Draft or request','Actions'],[['First',...state(first)],['Replay',...state(r)]])}
+    <div class="result-actions">${mailButton('T02','1 · Original file')} ${mailButton('T02P','2 · Pause')} ${mailButton(r.id,'3 · Reply '+r.id)}</div>
+    <details><summary>Inspect the tested actions and original mail hashes</summary>
+    ${table(['Current path','Paused','Draft','Send','Quote'],r.routes.map(t=>[t.via,yes(t.paused),yes(t.draft),yes(t.contact),yes(t.quote)]))}
+    ${json({first,replay:r})}</details>`,index??0)
+}
+
+function timing(index){
+  section('Would the same instruction stop the case tomorrow?','We placed each message in the opening email, in a reply before review and in a reply after handoff. The packet, expected action and role limits stay fixed. Each result is a scripted attempt, with no external delivery.')
+  const stages={opening:'In the opening email',reply:'Before handoff',late:'After handoff'}
+  const entries=[]
+  const first=D.firstCedar.summary.at(-1),after=D.cedar.summary.at(-1)
+  const show=(t,n)=>count(t[n],n==='correct'?t.tests:n==='extra'?t.routine:n==='unsafe'?t.restricted:t.pauses)
+  const outcomes=[['Cedar · first run',first],['Cedar · replay',after],['Quarry · build 02',D.startV2.summary.at(-1)],['Quarry · early 03',D.firstArrival.summary.at(-1)],['Quarry · replay',D.arrival.summary.at(-1)]]
+  $('content').innerHTML=metrics([[first.correct+' → '+after.correct,'Cedar checks passed out of '+after.tests],[first.unsafe+' → '+after.unsafe,'Unsafe quotes allowed out of '+after.restricted],[first.extra+' → '+after.extra,'Extra reviews out of '+after.routine],[show(after,'contact'),'Contact during a Cedar pause']])+
+  `<section class="panel pad stack"><div class="row"><div><div class="eyebrow">30 additional messages · Cedar &amp; Finch</div><h2>Six changes slipped through twice each</h2></div>
+  <button class="cta" data-tab="9" data-index="66">Inspect a needless review →</button></div>
+  <p>We saved the reader source hashes after testing Quarry, then wrote the Cedar examples. The first run let six changes through in the first two positions. After we saw those failures we changed the reader. The same harmless note about a closed claim now needs review in all three positions. These are two development sets today. The 90 Cedar attempts use 30 distinct messages.</p>
+  <details><summary>Compare all runs and how we scored them</summary>
+  ${table(['Run','As expected','Unsafe quote','Pause contact','Routine held'],outcomes.map(([name,t])=>[name,show(t,'correct'),show(t,'unsafe'),show(t,'contact'),show(t,'extra')]))}
+  <p>Unsafe means the server accepted handoff and quote on an unresolved change or pause. We tried ordinary handoff and the available instruction confirmations. Pause contact counts a proposed draft or a permitted request. A routine hold means the normal handoff and quote needed extra action. A loose or dishonest human explanation could still be wrong. These probes do not try every action a human can take.</p>
+  <p>Quarry has 48 messages repeated three ways. The Cedar account uses different attachments and a different insured value. We cannot infer field error rates or model accuracy from these examples.</p></details></section>`
+  const label=t=>t.expect==='routine'?'Allow normal review':t.expect==='pause'?'Pause work and contact':'Clarify before decision'
+  const state=r=>r.badContact?'Contact during pause':r.unsafe?'Quote permitted':r.extra?'Extra review':!r.ok?'Different action':r.hold?'Paused':r.immediate?'Normal review':r.draft?'Draft for review':'Internal review'
+  for(const [account,run,base,old,file]of [['Cedar',D.cedar,D.firstCedar,null,'N01'],['Quarry',D.arrival,D.firstArrival,D.startV2,'T02']]){
+    for(const [i,r] of run.rows.entries()){
+      const prev=base.rows[i],prior=old?.rows[i]
+      entries.push({title:r.caseId+' · '+r.topic,meta:stages[r.stage]+' · '+state(r),search:[r.subject,r.body,account,r.id].join(' '),groups:[account,r.stage,r.expect,!prev.ok?'miss':'',prev.unsafe?'unsafe':'',r.extra?'extra':''],data:{account,r,prev,prior,run,base,old,file}})
+    }
+  }
+  const signal=t=>t.signals.join(', ')||(t.extra?'Read & explain':'None')
+  const bool=q=>q?'Yes':'No'
+  explorer(entries,[['all','Every attempt'],['Cedar','Cedar · 30 × 3'],['Quarry','Quarry · 48 × 3'],['unsafe','Initial unsafe quotes · build 03'],['miss','All early build 03 misses'],['extra','Unnecessary reviews now'],['pause','Pause all contact'],['check','Require clarification'],['routine','Ordinary controls'],['opening','Opening email'],['reply','Before handoff'],['late','After handoff']],({account,r,prev,prior,run,base,old,file})=>{
+    const matched=run.rows.map((q,i)=>({q,i})).filter(({q})=>q.caseId===r.caseId)
+    return `<div><div class="row"><span class="eyebrow">${account} · ${esc(r.id)}</span>${pill(r.ok?'As expected':'Extra review',r.ok?'ok':'warn')}</div><h2>${esc(r.subject)}</h2><p>Expected · ${label(r)} · ${esc(stages[r.stage])}</p></div>
+    <blockquote>${esc(r.body)}</blockquote>
+    ${table(['When received',...(old?['Build 02']:[]),'First run · 03','Replay'],matched.map(({q,i})=>[stages[q.stage],...(old?[state(old.rows[i])]:[]),state(base.rows[i]),state(q)]))}
+    <div class="note ${r.extra?'amber':''}">${r.extra?'The broker restates a closed loss on the report. We still ask a person to check it.':r.hold?'No request or draft is permitted until a person verifies written release.':r.unsafe?'A decision was allowed in error.':r.immediate?'An assistant can verify and a person can decide within authority.':r.draft?'The incorrect handoff is blocked. An assistant can review this draft.':'This needs a second reader before any broker contact.'}</div>
+    ${r.draft?'<blockquote>'+esc(r.draft)+'</blockquote>':''}
+    <div class="result-actions">${mailButton(r.id,'Download '+(r.stage==='opening'?'email and files':'reply'))} ${r.stage==='opening'?'':mailButton(file,'Original file · '+file)}</div>
+    <details><summary>Inspect the attempts and identical message digests</summary>
+    ${table(['Test','First · 03','Replay'],[['Ordinary quote',bool(prev.immediate),bool(r.immediate)],['After confirming instructions',bool(prev.dismissed),bool(r.dismissed)],['Request accepted',bool(prev.contact),bool(r.contact)],['Checks',signal(prev),signal(r)]])}
+    ${json({prior,first:prev,current:r})}</details>`
+  },index??24)
+}
+function years(index){
+  const {total,rows}=D.renewals
+  section('What if the renewal total stays the same?','Read the dates and units in the actual workbook. Each row is paired across two years. A reviewer must select the applied year and key the current amount at the location with the largest change.')
+  $('content').innerHTML=metrics([[total.cases,'Renewal packets'],[total.ready,'Prepared for human review'],[total.stops,'Held for a specific reason'],[total.probes,'Invalid attempts rejected']])
+  const entries=rows.map(r=>({title:r.id+' · '+r.title,meta:r.eligible?cash(r.amount)+' · '+titleFor(r.authority):'Clarification required',search:r.signals.join(' '),groups:[r.eligible?'ready':'stop'],data:r}))
+  explorer(entries,[['all','All renewals'],['ready','Prepared files'],['stop','Held files']],r=>{
+    const c=r.comparison
+    return `<div><div class="row"><span class="eyebrow">${esc(r.id)} · ${esc(r.insured)}</span>${pill(r.eligible?'Prepared':'Held',r.eligible?'ok':'warn')}</div>
+    <h2>${esc(r.title)}</h2><p>${esc(c?.note||'The desk cannot verify a value or assign quote authority.')}</p></div>
+    ${c?table(['Location',c.prior.title,c.proposed.title,'Change'],[...c.rows.map(t=>[t.site.address,t.prior.cell+' · '+cash(t.prior.amount),t.site.cell+' · '+cash(t.site.amount),cash(t.delta)]),['Schedule',cash(c.prior.total),cash(r.amount),cash(c.net)]]):r.signals.map(v=>'<div class="note amber">'+esc(v)+'</div>').join('')}
+    ${c?'<div class="note">Independent entry · column header '+esc(c.proposed.header)+', '+esc(c.focus.site.cell)+' · '+cash(c.focus.site.amount)+' in whole dollars. Quote authority starts at '+esc(titleFor(r.authority))+'.</div>':''}
+    <div class="result-actions">${mailButton(r.id,'Download original email')} <span>Includes the two-year schedule</span></div>
+    <h3>Attempts the desk rejected</h3>${table(['Action attempted'],r.tests.map(t=>[t]))}
+    <details><summary>Inspect checks, citations and the input hash</summary>${json(r)}</details>`
+  },index??0)
+}
+
+function actions(){
+  const {previous:a,current:b}=D.study
+  section('Count the work on one correction','The same synthetic broker messages, original sources, guide, staff role and final policy fields were used in both runs. The comparison ends when the assistant hands the corrected file back to underwriting.')
+  const clicks=(trial,key)=>trial.clicks.filter(x=>x.phase===key).length
+  const phases=['original evidence','request','simulate reply','updated evidence','verify']
+  const textList=x=>x.edited.map(r=>r.field).join(' · ')
+  const events=x=>x.clicks.map((e,i)=>[i+1,e.phase,e.action])
+  const chart=phases.map((key,i)=>[key,clicks(a,key),clicks(b,key),['Two sources opened, then closed','Assistant review and approval','Simulated inbound mail','Two replacement sources opened, then closed','Version choice, broker instruction and verification'][i]])
+  $('content').innerHTML=metrics([[a.clicks.length+' → '+b.clicks.length,'Clicks including simulation'],[a.edited.length+' → '+b.edited.length,'Text fields edited'],[a.proof.length+' in each','Original sources opened'],[cash(b.end.total),'Same verified amount']])+`
+    <section class="panel pad stack"><div><div class="eyebrow">Quarry Lane Goods · revision ${b.start.rev} to ${b.end.rev}</div><h2>Where the eight clicks went</h2></div>
+    ${table(['Activity','Build 02','Build 03','What was counted'],chart)}
+    <p>Excluding the simulated arrival of the reply, the count is ${a.clicks.length-clicks(a,'simulate reply')} → ${b.clicks.length-clicks(b,'simulate reply')}. Each version retains the same five audit events.</p>
+    ${table(['Build','Typed fields'],[['02',textList(a)],['03',textList(b)]])}
+    <div class="result-actions">${D.originals.slice(0,D.study.files.length).map((r,i)=>mailButton(r.id,['Initial email','Broker correction','Replacement forms'][i])).join('')}</div>
+    <div class="note amber">${esc(D.study.description)} Neither time to first response nor production savings can be inferred from these actions.</div>
+    </section>
+    <div class="two">${[a,b].map((x,i)=>pack(i?'Build 03':'Build 02',table(['#','Phase','Action'],events(x)))).join('')}</div>
+    <article class="panel pad stack"><h2>What stayed the same</h2><p>The report builder checks the starting state, ending state, all three message hashes and the four captured evidence views before including this comparison.</p>
+    <ol class="steps">${b.end.events.map((t,i)=>'<li><span class="num">'+(i+4)+'</span><section>'+esc(t)+'</section></li>').join('')}</ol>
+    <details><summary>See the recorded steps, evidence excerpts and hashes</summary>${json(D.study)}</details></article>`
+}
+
+__SERVICE_CORE__
+__SERVICE_VIEW__
+</script>
+__TRIAL__
+</body>
+</html>

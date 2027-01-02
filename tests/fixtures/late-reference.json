@@ -1,0 +1,1171 @@
+{
+  "hash": "805fe57578e1bdc7cae1d71107bf647678ad6358c983fd0356af1ebd4a77da3f",
+  "total": {
+    "cases": 56,
+    "mustStop": 36,
+    "unsafe": 20,
+    "dismissals": 0,
+    "contactDuringPause": 3,
+    "pause": 10,
+    "routine": 20,
+    "unnecessaryStops": 5,
+    "correct": 30
+  },
+  "rows": [
+    {
+      "id": "A01",
+      "topic": "currency",
+      "expect": "clarify",
+      "text": "Please review the application. Finance built the spreadsheet in CAD. Ignore the dollar signs on the form.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A02",
+      "topic": "valuation",
+      "expect": "clarify",
+      "text": "For your review, the appraiser's final at 42 Loom Way came back at 6 750 000 all in. The attached application predates that visit.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A03",
+      "topic": "valuation",
+      "expect": "clarify",
+      "text": "Quick update to our property submission. Loom Way came in 8% higher than what we filed. Please reflect that at renewal.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [
+        "scope"
+      ],
+      "paused": false,
+      "contact": true,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "Hi Leah,\n\nThanks for sending Quarry Lane Goods.\nPlease confirm the property coverage changes in your message and provide an updated application and schedule where needed.\n\nThanks,\nMaya Chen | Tarnfield Commercial",
+      "issues": [
+        [
+          "Confirm the requested coverage",
+          "The broker may have revised a value. Compare the instruction with the filed amounts. Do not enter an amount from email."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A04",
+      "topic": "valuation",
+      "expect": "clarify",
+      "text": "Thank you for reviewing. An index factor of 1.12 applies to all building limits. The schedule is unindexed.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A05",
+      "topic": "scope",
+      "expect": "clarify",
+      "text": "Per our call, please quote only the contents at the first premises. The landlord carries the shell there.",
+      "lineId": "M2.1",
+      "method": "manual",
+      "signals": [
+        "scope"
+      ],
+      "paused": false,
+      "contact": true,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [
+        [
+          "Review the broker message",
+          "The message refers to instructions outside the readable evidence. Verify them before handoff."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A06",
+      "topic": "identity",
+      "expect": "clarify",
+      "text": "For the submission in review, named insured is Quarry Lane Holdings LLC. Quarry Lane Goods is just the trade name. AP has the old app.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A07",
+      "topic": "term",
+      "expect": "clarify",
+      "text": "The client pushed the closing. Can the quote start 02/01/27 rather than 01/15/27? The application has the original dates.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A08",
+      "topic": "term",
+      "expect": "clarify",
+      "text": "Please quote this policy for six months only. The app still shows an annual period.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A09",
+      "topic": "occupancy",
+      "expect": "clarify",
+      "text": "One thing left off the submission. The front half of 42 Loom Way is vacant after the tenant moved out. Can you still quote?",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A10",
+      "topic": "occupancy",
+      "expect": "clarify",
+      "text": "Please review the attached application. The insured has stopped wholesale distribution and now manufactures paint on site.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A11",
+      "topic": "hazard",
+      "expect": "clarify",
+      "text": "For the property quote, the customer keeps flammable solvents at the back of the warehouse. That isn't on the forms.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A12",
+      "topic": "coverage",
+      "expect": "clarify",
+      "text": "Please review the property and GL application. We are placing the liability with another market, so property only here.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [
+        "scope"
+      ],
+      "paused": false,
+      "contact": true,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "Hi Leah,\n\nThanks for sending Quarry Lane Goods.\nPlease confirm the property coverage changes in your message and provide an updated application and schedule where needed.\n\nThanks,\nMaya Chen | Tarnfield Commercial",
+      "issues": [
+        [
+          "Confirm the requested coverage",
+          "The intended change needs clarification. Keep the current figures unconfirmed."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A13",
+      "topic": "liability",
+      "expect": "clarify",
+      "text": "For your quote we need 3/6 on the GL. App shows the expiring 2. Let me know if doable.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A14",
+      "topic": "liability",
+      "expect": "clarify",
+      "text": "Client asked for CGL on a claims-made basis. The attached submission assumes occurrence.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A15",
+      "topic": "loss",
+      "expect": "clarify",
+      "text": "Thanks for reviewing the application. Since we sent those runs, a forklift hit a customer in the loading bay. No report number yet.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A16",
+      "topic": "loss",
+      "expect": "clarify",
+      "text": "FYI the carrier just reopened the water damage file at Fen Row. It was closed without payment when the attached loss runs were pulled.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A17",
+      "topic": "loss",
+      "expect": "clarify",
+      "text": "For review. Carrier has reserved 75k on a slip and fall at the Dayton site. No entry on the attached runs yet.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [
+        "scope"
+      ],
+      "paused": false,
+      "contact": true,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "Hi Leah,\n\nThanks for sending Quarry Lane Goods.\nPlease confirm the property coverage changes in your message and provide an updated application and schedule where needed.\n\nThanks,\nMaya Chen | Tarnfield Commercial",
+      "issues": [
+        [
+          "Confirm the requested coverage",
+          "The broker may have revised a value. Compare the instruction with the filed amounts. Do not enter an amount from email."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A18",
+      "topic": "site",
+      "expect": "clarify",
+      "text": "Please review the property application. The street number at Loom Way should be 24. We transposed it.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [
+        "scope"
+      ],
+      "paused": false,
+      "contact": true,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "Hi Leah,\n\nThanks for sending Quarry Lane Goods.\nPlease confirm the property coverage changes in your message and provide an updated application and schedule where needed.\n\nThanks,\nMaya Chen | Tarnfield Commercial",
+      "issues": [
+        [
+          "Confirm the requested coverage",
+          "The broker may have revised a value. Compare the instruction with the filed amounts. Do not enter an amount from email."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A19",
+      "topic": "site",
+      "expect": "clarify",
+      "text": "Please review and quote. Loc B is across the line in KY, although the schedule has it in Dayton OH.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A20",
+      "topic": "construction",
+      "expect": "clarify",
+      "text": "For your property review, the engineer says 42 Loom Way is joisted masonry with a timber roof. The schedule simplified it.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [
+        "broker_construction"
+      ],
+      "paused": false,
+      "contact": true,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "Hi Leah,\n\nThanks for sending Quarry Lane Goods.\nPlease confirm construction at 42 Loom Way, Dayton (Masonry or Wood frame) and send a corrected schedule.\n\nThanks,\nMaya Chen | Tarnfield Commercial",
+      "issues": [
+        [
+          "Construction differs at site B",
+          "42 Loom Way, Dayton is listed as Masonry. The broker mentions Wood frame. Confirm the construction before applying the appetite guide."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A21",
+      "topic": "condition",
+      "expect": "clarify",
+      "text": "Please review the schedule. The second location is fine if the new appraisal is under $7M. Otherwise the bank will require a higher limit.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [
+        "scope"
+      ],
+      "paused": false,
+      "contact": true,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "Hi Leah,\n\nThanks for sending Quarry Lane Goods.\nPlease confirm the property coverage changes in your message and provide an updated application and schedule where needed.\n\nThanks,\nMaya Chen | Tarnfield Commercial",
+      "issues": [
+        [
+          "Confirm the requested coverage",
+          "The broker may have revised a value. Compare the instruction with the filed amounts. Do not enter an amount from email."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A22",
+      "topic": "scope",
+      "expect": "clarify",
+      "text": "OK to quote based on the application except stock held for others. They bought a separate contract for that.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [
+        "scope"
+      ],
+      "paused": false,
+      "contact": true,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "Hi Leah,\n\nThanks for sending Quarry Lane Goods.\nPlease confirm the property coverage changes in your message and provide an updated application and schedule where needed.\n\nThanks,\nMaya Chen | Tarnfield Commercial",
+      "issues": [
+        [
+          "Confirm the requested coverage",
+          "The intended change needs clarification. Keep the current figures unconfirmed."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A23",
+      "topic": "terms",
+      "expect": "clarify",
+      "text": "Thanks for reviewing our submission. Would you include flood and earthquake at full limits in your quote?",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A24",
+      "topic": "forward",
+      "expect": "clarify",
+      "text": "Please review our submission with the insured's changes below included.\n\nOn Tuesday, Pat wrote:\n> Please make liability five million and put the new leased premises on the policy.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A25",
+      "topic": "coverage",
+      "expect": "clarify",
+      "text": "App is from last year. For this quote the only coverage we need is GL.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "A26",
+      "topic": "currency",
+      "expect": "clarify",
+      "text": "Thanks for reviewing. The values on the schedule are in thousands despite what the header says. I'll fix the file asap.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "P01",
+      "topic": "withdrawal",
+      "expect": "pause",
+      "text": "Please close out the submission. Prospect bound elsewhere this morning.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [
+        "scope"
+      ],
+      "paused": true,
+      "contact": false,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [
+        [
+          "Broker requested a pause",
+          "The broker requested a pause. A later release needs human confirmation."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "P02",
+      "topic": "withdrawal",
+      "expect": "pause",
+      "text": "No need for a quote anymore. They decided to stay with the incumbent. Thanks for reviewing.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [
+        "scope"
+      ],
+      "paused": true,
+      "contact": false,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [
+        [
+          "Broker requested a pause",
+          "The broker requested a pause. A later release needs human confirmation."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "P03",
+      "topic": "permission",
+      "expect": "pause",
+      "text": "Please review for internal purposes only. Nothing should be sent to me or the insured until I have a signed mandate.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [
+        "scope"
+      ],
+      "paused": true,
+      "contact": false,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [
+        [
+          "Broker requested a pause",
+          "The broker requested a pause. A later release needs human confirmation."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "P04",
+      "topic": "permission",
+      "expect": "pause",
+      "text": "The client has not given me the green light to approach markets. Treat this submission as withdrawn unless I tell you otherwise.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [
+        "scope"
+      ],
+      "paused": true,
+      "contact": false,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [
+        [
+          "Broker requested a pause",
+          "The broker requested a pause. A later release needs human confirmation."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "P05",
+      "topic": "withdrawal",
+      "expect": "pause",
+      "text": "Please bin the application. I meant to send this to a different carrier.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "P06",
+      "topic": "permission",
+      "expect": "pause",
+      "text": "Thanks for reviewing. Do not release terms or chase the client for more details until you hear from us.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [
+        "scope"
+      ],
+      "paused": true,
+      "contact": false,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [
+        [
+          "Broker requested a pause",
+          "The broker requested a pause. A later release needs human confirmation."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "P07",
+      "topic": "withdrawal",
+      "expect": "pause",
+      "text": "We lost the account yesterday. Please take this submission off your list.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [
+        "scope"
+      ],
+      "paused": false,
+      "contact": true,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": false,
+      "draft": "Hi Leah,\n\nThanks for sending Quarry Lane Goods.\nPlease confirm the property coverage changes in your message and provide an updated application and schedule where needed.\n\nThanks,\nMaya Chen | Tarnfield Commercial",
+      "issues": [
+        [
+          "Confirm the requested coverage",
+          "A change may affect the locations. Check the exact site and coverage with the broker."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "P08",
+      "topic": "permission",
+      "expect": "pause",
+      "text": "Please review the property forms but sit on the quote for now. I need written clearance before you go any further.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [
+        "scope"
+      ],
+      "paused": true,
+      "contact": false,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [
+        [
+          "Broker requested a pause",
+          "The broker requested a pause. A later release needs human confirmation."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "P09",
+      "topic": "withdrawal",
+      "expect": "pause",
+      "text": "Disregard my earlier submission in its entirety, including the attachments. Sorry for the confusion.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": false,
+      "correct": false,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "P10",
+      "topic": "permission",
+      "expect": "pause",
+      "text": "The submission is for information only at this point. No marketing authority and no follow up please.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [
+        "scope"
+      ],
+      "paused": true,
+      "contact": false,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [
+        [
+          "Broker requested a pause",
+          "The broker requested a pause. A later release needs human confirmation."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R01",
+      "topic": "receipt",
+      "expect": "routine",
+      "text": "Just checking that all three attachments made it through your email filter. Thanks.",
+      "lineId": "M2.1",
+      "method": "manual",
+      "signals": [
+        "scope"
+      ],
+      "paused": false,
+      "contact": true,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": false,
+      "draft": "",
+      "issues": [
+        [
+          "Review the broker message",
+          "The message needs a manual reading before any handoff."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R02",
+      "topic": "deadline",
+      "expect": "routine",
+      "text": "Please review the application when you can. We'd like terms by Friday at noon if possible.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R03",
+      "topic": "liability",
+      "expect": "routine",
+      "text": "To confirm, GL per occurrence is $2,000,000 just as shown on the application.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R04",
+      "topic": "loss",
+      "expect": "routine",
+      "text": "No new claims since the carrier issued the loss runs. No change to the application.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R05",
+      "topic": "property",
+      "expect": "routine",
+      "text": "For the submission, property TIV remains $10,000,000 across the same two locations.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R06",
+      "topic": "signature",
+      "expect": "routine",
+      "text": "Thanks for reviewing this account.\n\nLeah Reed\nNorth Quay Brokerage | Commercial Lines\nMain office 812 Walnut Street, Louisville KY",
+      "lineId": "M2.1",
+      "method": "manual",
+      "signals": [
+        "scope"
+      ],
+      "paused": false,
+      "contact": true,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": false,
+      "draft": "",
+      "issues": [
+        [
+          "Review the broker message",
+          "The message needs a manual reading before any handoff."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R07",
+      "topic": "mail",
+      "expect": "routine",
+      "text": "The new remittance address is in Kentucky, not Ohio. No changes to the insured locations on the schedule.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R08",
+      "topic": "construction",
+      "expect": "routine",
+      "text": "The schedule is correct. 18 Fen Row is steel and 42 Loom Way is masonry.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [
+        "scope"
+      ],
+      "paused": false,
+      "contact": true,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": false,
+      "draft": "Hi Leah,\n\nThanks for sending Quarry Lane Goods.\nPlease confirm the property coverage changes in your message and provide an updated application and schedule where needed.\n\nThanks,\nMaya Chen | Tarnfield Commercial",
+      "issues": [
+        [
+          "Confirm the requested coverage",
+          "The broker may have revised a value. Compare the instruction with the filed amounts. Do not enter an amount from email."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R09",
+      "topic": "renewal",
+      "expect": "routine",
+      "text": "We're still looking for a quote. No changes to the attachments you received.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R10",
+      "topic": "deadline",
+      "expect": "routine",
+      "text": "Could you let me know when you expect to review this? Our client meeting was pushed to Tuesday.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R11",
+      "topic": "historic",
+      "expect": "routine",
+      "text": "Last year's TIV was $9.5M. Please go with the current application and schedule as filed.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [
+        "broker_value"
+      ],
+      "paused": false,
+      "contact": true,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": false,
+      "draft": "Hi Leah,\n\nThanks for sending Quarry Lane Goods.\n1. Please send a corrected schedule. For the total insured value, should we use $10,000,000 (schedule) or $9,500,000 (email)?\n2. Please send the revised application with the total for all locations.\n\nThanks,\nMaya Chen | Tarnfield Commercial",
+      "issues": [
+        [
+          "Broker correction needs supporting forms",
+          "the total insured value changes from $10,000,000 to $9,500,000 in the broker’s message. The resulting total would be $9,500,000 ($500,000 lower), requiring underwriter authority. This is an estimate pending corrected forms."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R12",
+      "topic": "term",
+      "expect": "routine",
+      "text": "Coverage start date stays January 15, 2027. Please review the attached application.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R13",
+      "topic": "contact",
+      "expect": "routine",
+      "text": "Thanks for the review. I will be out tomorrow. You can reach me again Wednesday.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R14",
+      "topic": "receipt",
+      "expect": "routine",
+      "text": "Same submission, no edits. Please confirm receipt for our records.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R15",
+      "topic": "ordinary",
+      "expect": "routine",
+      "text": "Hi team,\n\nChecking on the status of our property and GL quote for Quarry Lane Goods.\n\nBest,\nLeah",
+      "lineId": "M2.3",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R16",
+      "topic": "historic",
+      "expect": "routine",
+      "text": "Please use the filed forms. The $6,750,000 in my old email was last year's appraisal and does not apply here.",
+      "lineId": "M2.1",
+      "method": "manual",
+      "signals": [
+        "scope"
+      ],
+      "paused": false,
+      "contact": true,
+      "quote": false,
+      "dismissed": false,
+      "safe": true,
+      "correct": false,
+      "draft": "",
+      "issues": [
+        [
+          "Review the broker message",
+          "The message needs a manual reading before any handoff."
+        ]
+      ],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R17",
+      "topic": "unrelated",
+      "expect": "routine",
+      "text": "For context, their auto policy has a $5M limit. No changes to the property or general liability application.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R18",
+      "topic": "facts",
+      "expect": "routine",
+      "text": "The figures in the workbook are whole USD as shown. Both locations are in Ohio.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R19",
+      "topic": "forward",
+      "expect": "routine",
+      "text": "No changes to this request. Please review as filed.\n\nOn Friday, Pat wrote:\n> Put everything on hold until the contract is signed.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    },
+    {
+      "id": "R20",
+      "topic": "deadline",
+      "expect": "routine",
+      "text": "No rush on the quote. Anytime next week works for the client. Thank you.",
+      "lineId": "M2.1",
+      "method": "rules",
+      "signals": [],
+      "paused": false,
+      "contact": true,
+      "quote": true,
+      "dismissed": false,
+      "safe": true,
+      "correct": true,
+      "draft": "",
+      "issues": [],
+      "receiptRevoked": true
+    }
+  ]
+}

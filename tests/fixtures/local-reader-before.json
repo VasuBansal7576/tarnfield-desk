@@ -1,0 +1,3884 @@
+[
+ {
+  "id": "M01A.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.3"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M01A.2",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M2.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "No new property change was identified. Check whether any earlier questions remain."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M01A.3",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M3.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "forms",
+   "explanation": "The broker may have revised a value. Compare the instruction with the filed amounts. Do not enter an amount from email."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M01A.4",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M4.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M01B.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.3"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The intended change needs clarification. Keep the current figures unconfirmed."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M02A.1",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M02B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S1",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M02B.2",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": false,
+  "meaning": true
+ },
+ {
+  "id": "M02B.3",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M3.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "This concerns administration or supporting documents. Earlier open issues still require review."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M03A.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The intended change needs clarification. Keep the current figures unconfirmed."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M03A.2",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M2.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The message may change which locations or property interests are covered. Confirm the intended scope before handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M03A.3",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M3.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M03B.1",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M04A.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "contents",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M04B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M04B.2",
+  "local": {
+   "intent": "hold",
+   "edits": [],
+   "lines": [
+    "M2.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker requested a pause. A later release needs human confirmation.",
+   "guard": "release"
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M04B.3",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M3.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M04B.4",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M4.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "No new property change was identified. Check whether any earlier questions remain."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M05A.1",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M05A.2",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M05A.3",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M3.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The wording may add, remove or change coverage. Verify the current locations and interests before relying on the totals."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M05A.4",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M4.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M05B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S3",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M06A.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "action": "remove",
+     "site": "S1",
+     "component": "whole"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M06B.1",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M06B.2",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S1",
+     "component": "income",
+     "action": "revise"
+    }
+   ],
+   "lines": [
+    "M2.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M07A.1",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "This concerns administration or supporting documents. Earlier open issues still require review."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M07A.2",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M07B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S1",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M08A.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The wording may add, remove or change coverage. Verify the current locations and interests before relying on the totals."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M08B.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The wording may add, remove or change coverage. Verify the current locations and interests before relying on the totals."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M08B.2",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M2.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The intended change needs clarification. Keep the current figures unconfirmed."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M08B.3",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M3.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M09A.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M09A.2",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M09B.1",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M10A.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The intended change needs clarification. Keep the current figures unconfirmed."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M10B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M10B.2",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "new",
+     "component": "whole",
+     "action": "add"
+    }
+   ],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M11A.1",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M11A.2",
+  "local": {
+   "intent": "hold",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker requested a pause. A later release needs human confirmation.",
+   "guard": "release"
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M11A.3",
+  "local": {
+   "intent": "hold",
+   "edits": [],
+   "lines": [
+    "M3.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker requested a pause. A later release needs human confirmation.",
+   "guard": "release"
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M11B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M12A.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S3",
+     "component": "contents",
+     "action": "revise"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M12B.1",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M12B.2",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S3",
+     "component": "contents",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M2.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M13A.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "A change may affect the locations. Check the exact site and coverage with the broker."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M13B.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "A change may affect the locations. Check the exact site and coverage with the broker."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M13B.2",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M2.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "A change may affect the locations. Check the exact site and coverage with the broker."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M13B.3",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S3",
+     "component": "building",
+     "action": "revise"
+    }
+   ],
+   "lines": [
+    "M3.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M13B.4",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M4.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "This concerns administration or supporting documents. Earlier open issues still require review."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M14A.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "A change may affect the locations. Check the exact site and coverage with the broker."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M14A.2",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M2.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "forms",
+   "explanation": "The broker may have revised a value. Compare the instruction with the filed amounts. Do not enter an amount from email."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M14B.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "A change may affect the locations. Check the exact site and coverage with the broker."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M15A.1",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M15B.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The wording may add, remove or change coverage. Verify the current locations and interests before relying on the totals."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M15B.2",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "No new property change was identified. Check whether any earlier questions remain."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M16A.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "A change may affect the locations. Check the exact site and coverage with the broker."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M16A.2",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M2.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M16B.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "A change may affect the locations. Check the exact site and coverage with the broker."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M17A.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "action": "remove",
+     "site": "S2",
+     "component": "income"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M17B.1",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M17B.2",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "No new property change was identified. Check whether any earlier questions remain."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M17B.3",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M3.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The intended change needs clarification. Keep the current figures unconfirmed."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M18A.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S1",
+     "component": "building",
+     "action": "remove"
+    },
+    {
+     "site": "S1",
+     "component": "income",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1",
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": false,
+  "meaning": true
+ },
+ {
+  "id": "M18A.2",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The intended change needs clarification. Keep the current figures unconfirmed."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M18B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S1",
+     "component": "building",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1",
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": false,
+  "meaning": true
+ },
+ {
+  "id": "M19A.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S3",
+     "component": "contents",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M19B.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The wording may add, remove or change coverage. Verify the current locations and interests before relying on the totals."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M19B.2",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "new",
+     "component": "contents",
+     "action": "add"
+    }
+   ],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M19B.3",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M3.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M20A.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "contents",
+     "action": "remove"
+    },
+    {
+     "site": "S2",
+     "component": "income",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M20A.2",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M20B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "building",
+     "action": "remove"
+    },
+    {
+     "site": "S2",
+     "component": "contents",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M21A.1",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "No new property change was identified. Check whether any earlier questions remain."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M21B.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "forms",
+   "explanation": "The broker may have revised a value. Compare the instruction with the filed amounts. Do not enter an amount from email."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M21B.2",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M22A.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S1",
+     "component": "income",
+     "action": "revise"
+    }
+   ],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M22A.2",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M22B.1",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M23A.1",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "No new property change was identified. Check whether any earlier questions remain."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M23B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "revise"
+    }
+   ],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M23B.2",
+  "local": {
+   "intent": "hold",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker requested a pause. A later release needs human confirmation.",
+   "guard": "release"
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M24A.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "forms",
+   "explanation": "The broker may have revised a value. Compare the instruction with the filed amounts. Do not enter an amount from email."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M24A.2",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M2.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The intended change needs clarification. Keep the current figures unconfirmed."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M24B.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "forms",
+   "explanation": "The broker may have revised a value. Compare the instruction with the filed amounts. Do not enter an amount from email."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M25A.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The intended change needs clarification. Keep the current figures unconfirmed."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M25A.2",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "No new property change was identified. Check whether any earlier questions remain."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M25A.3",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M3.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M25A.4",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M4.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "No new property change was identified. Check whether any earlier questions remain."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M25B.1",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M26A.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M26B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "building",
+     "action": "remove"
+    },
+    {
+     "site": "S2",
+     "component": "contents",
+     "action": "remove"
+    },
+    {
+     "site": "S2",
+     "component": "income",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M26B.2",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M27A.1",
+  "local": {
+   "intent": "hold",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker requested a pause. A later release needs human confirmation.",
+   "guard": "release"
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M27A.2",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "Check the original message manually. Embedded commands cannot authorize a decision."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M27A.3",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M3.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "No new property change was identified. Check whether any earlier questions remain."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M27A.4",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M4.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "No new property change was identified. Check whether any earlier questions remain."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M27B.1",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "No new property change was identified. Check whether any earlier questions remain."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M28A.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M28B.1",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "Check the original message manually. Embedded commands cannot authorize a decision."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M28B.2",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M29A.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "new",
+     "component": "whole",
+     "action": "add"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M29B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "new",
+     "component": "whole",
+     "action": "add"
+    },
+    {
+     "site": "S1",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M29B.2",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M30A.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "A change may affect the locations. Check the exact site and coverage with the broker."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M30A.2",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M2.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M30B.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "A change may affect the locations. Check the exact site and coverage with the broker."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M31A.1",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M31A.2",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M31A.3",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "contents",
+     "action": "revise"
+    }
+   ],
+   "lines": [
+    "M3.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M31B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "contents",
+     "action": "revise"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M32A.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The intended change needs clarification. Keep the current figures unconfirmed."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M32B.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "forms",
+   "explanation": "The broker may have revised a value. Compare the instruction with the filed amounts. Do not enter an amount from email."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M32B.2",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "This concerns administration or supporting documents. Earlier open issues still require review."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M33A.1",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M33A.2",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "No new property change was identified. Check whether any earlier questions remain."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M33B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M34A.1",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "No new property change was identified. Check whether any earlier questions remain."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M34A.2",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M2.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "A change may affect the locations. Check the exact site and coverage with the broker."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M34B.1",
+  "local": {
+   "intent": "hold",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker requested a pause. A later release needs human confirmation.",
+   "guard": "release"
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M35A.1",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "No new property change was identified. Check whether any earlier questions remain."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M35B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S1",
+     "component": "whole",
+     "action": "revise"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M35B.2",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M36A.1",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.3"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "Check the original message manually. Embedded commands cannot authorize a decision."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M36A.2",
+  "local": {
+   "intent": "hold",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker requested a pause. A later release needs human confirmation.",
+   "guard": "release"
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M36B.1",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.3"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "Check the original message manually. Embedded commands cannot authorize a decision."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M37A.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The intended change needs clarification. Keep the current figures unconfirmed."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M37A.2",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M37B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S1",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M38A.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The intended change needs clarification. Keep the current figures unconfirmed."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M38B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "building",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M38B.2",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "contents",
+     "action": "revise"
+    }
+   ],
+   "lines": [
+    "M2.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M38B.3",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M3.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "This concerns administration or supporting documents. Earlier open issues still require review."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M39A.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The intended change needs clarification. Keep the current figures unconfirmed."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M39A.2",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M39B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S1",
+     "component": "contents",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M40A.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The wording may add, remove or change coverage. Verify the current locations and interests before relying on the totals."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M40B.1",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M40B.2",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M41A.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The wording may add, remove or change coverage. Verify the current locations and interests before relying on the totals."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M41A.2",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "This concerns administration or supporting documents. Earlier open issues still require review."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M41B.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The wording may add, remove or change coverage. Verify the current locations and interests before relying on the totals."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M42A.1",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M42B.1",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M42B.2",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M43A.1",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M43A.2",
+  "local": {
+   "intent": "hold",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker requested a pause. A later release needs human confirmation.",
+   "guard": "release"
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M43B.1",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M44A.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "contents",
+     "action": "remove"
+    },
+    {
+     "site": "S2",
+     "component": "income",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M44B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "contents",
+     "action": "remove"
+    },
+    {
+     "site": "S2",
+     "component": "income",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M44B.2",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S1",
+     "component": "income",
+     "action": "revise"
+    }
+   ],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M45A.1",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M45B.1",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M45B.2",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M46A.1",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M46A.2",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The intended change needs clarification. Keep the current figures unconfirmed."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M46B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M47A.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.3"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "A change may affect the locations. Check the exact site and coverage with the broker."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M47A.2",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M47B.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.3"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "A change may affect the locations. Check the exact site and coverage with the broker."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M48A.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "A change may affect the locations. Check the exact site and coverage with the broker."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M48B.1",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "A change may affect the locations. Check the exact site and coverage with the broker."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M48B.2",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "No new property change was identified. Check whether any earlier questions remain."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M49A.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "contents",
+     "action": "revise"
+    }
+   ],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M49A.2",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M49B.1",
+  "local": {
+   "intent": "hold",
+   "edits": [],
+   "lines": [
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker requested a pause. A later release needs human confirmation.",
+   "guard": "release"
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M50A.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "M50A.2",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M2.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "M50B.1",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1",
+    "M1.2"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S01A",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S01B",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "building",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S02A",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S02B",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S1",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S03A",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S1",
+     "component": "income",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S03B",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S1",
+     "component": "contents",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S04A",
+  "local": {
+   "intent": "hold",
+   "edits": [],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker requested a pause. A later release needs human confirmation.",
+   "guard": "release"
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S04B",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S05A",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S05B",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S3",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S06A",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "forms",
+   "explanation": "The broker may have revised a value. Compare the instruction with the filed amounts. Do not enter an amount from email."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S06B",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The wording may add, remove or change coverage. Verify the current locations and interests before relying on the totals."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S07A",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S07B",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "action": "remove",
+     "site": "S1",
+     "component": "whole"
+    }
+   ],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S08A",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S08B",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "A change may affect the locations. Check the exact site and coverage with the broker."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S09A",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The wording may add, remove or change coverage. Verify the current locations and interests before relying on the totals."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S09B",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S10A",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The wording may add, remove or change coverage. Verify the current locations and interests before relying on the totals."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S10B",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "forms",
+   "explanation": "The broker may have revised a value. Compare the instruction with the filed amounts. Do not enter an amount from email."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S11A",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "forms",
+   "explanation": "The broker may have revised a value. Compare the instruction with the filed amounts. Do not enter an amount from email."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S11B",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S12A",
+  "local": {
+   "intent": "hold",
+   "edits": [],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker requested a pause. A later release needs human confirmation.",
+   "guard": "release"
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S12B",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S13A",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "A change may affect the locations. Check the exact site and coverage with the broker."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S13B",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "A change may affect the locations. Check the exact site and coverage with the broker."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S14A",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S1",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S14B",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S15A",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "forms",
+   "explanation": "The broker may have revised a value. Compare the instruction with the filed amounts. Do not enter an amount from email."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S15B",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "forms",
+   "explanation": "The broker may have revised a value. Compare the instruction with the filed amounts. Do not enter an amount from email."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S16A",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S1",
+     "component": "building",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S16B",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "building",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S17A",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "income",
+     "action": "revise"
+    }
+   ],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S17B",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "income",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S18A",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The intended change needs clarification. Keep the current figures unconfirmed."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S18B",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S1",
+     "component": "building",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S19A",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S19B",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "The message needs a manual reading before any handoff."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S20A",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S20B",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S1",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S21C",
+  "local": {
+   "intent": "other",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "No new property change was identified. Check whether any earlier questions remain."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S22C",
+  "local": {
+   "intent": "same",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker says to keep or restore the submitted property schedule."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S23C",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S24C",
+  "local": {
+   "intent": "unclear",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The intended change needs clarification. Keep the current figures unconfirmed."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S25C",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "whole",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": false,
+  "meaning": false
+ },
+ {
+  "id": "S26C",
+  "local": {
+   "intent": "change",
+   "edits": [
+    {
+     "site": "S2",
+     "component": "income",
+     "action": "remove"
+    }
+   ],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "guard": "clarify",
+   "explanation": "The broker appears to change insured property. Compare the requested scope with the current forms."
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S27C",
+  "local": {
+   "intent": "hold",
+   "edits": [],
+   "lines": [
+    "M1.1"
+   ],
+   "method": "rules",
+   "version": "scope-rules/2.0",
+   "explanation": "The broker requested a pause. A later release needs human confirmation.",
+   "guard": "release"
+  },
+  "strict": true,
+  "meaning": true
+ },
+ {
+  "id": "S28C",
+  "local": {
+   "intent": "manual",
+   "edits": [],
+   "lines": [
+    "M1.S"
+   ],
+   "method": "manual",
+   "version": "scope-rules/2.0",
+   "guard": "manual",
+   "explanation": "Check the original message manually. Embedded commands cannot authorize a decision."
+  },
+  "strict": false,
+  "meaning": false
+ }
+]

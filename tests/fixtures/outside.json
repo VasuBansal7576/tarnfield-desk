@@ -1,0 +1,634 @@
+[
+  {
+    "id": "EF-101",
+    "layout": "ARCH",
+    "test": "as filed",
+    "sites": 2,
+    "authority": "underwriter",
+    "total": 9800000
+  },
+  {
+    "id": "EF-102",
+    "layout": "ARCH",
+    "test": "identity",
+    "sites": 3,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-103",
+    "layout": "ARCH",
+    "test": "missing",
+    "sites": 4,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-104",
+    "layout": "ARCH",
+    "test": "duplicate",
+    "sites": 5,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-105",
+    "layout": "ARCH",
+    "test": "competing",
+    "sites": 2,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-106",
+    "layout": "ARCH",
+    "test": "fractional",
+    "sites": 3,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-107",
+    "layout": "ARCH",
+    "test": "foreign",
+    "sites": 4,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-108",
+    "layout": "ARCH",
+    "test": "units",
+    "sites": 5,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-109",
+    "layout": "ARCH",
+    "test": "badReserve",
+    "sites": 2,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-110",
+    "layout": "ARCH",
+    "test": "badClaim",
+    "sites": 3,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-111",
+    "layout": "ARCH",
+    "test": "nonUSD",
+    "sites": 4,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-112",
+    "layout": "ARCH",
+    "test": "aside",
+    "sites": 5,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-113",
+    "layout": "ARCH",
+    "test": "blankType",
+    "sites": 2,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-114",
+    "layout": "ARCH",
+    "test": "subtotal",
+    "sites": 3,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-115",
+    "layout": "ARCH",
+    "test": "cache",
+    "sites": 4,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-116",
+    "layout": "ARCH",
+    "test": "hidden",
+    "sites": 5,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-117",
+    "layout": "ARCH",
+    "test": "tab",
+    "sites": 2,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-118",
+    "layout": "ARCH",
+    "test": "unlisted",
+    "sites": 3,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-119",
+    "layout": "ARCH",
+    "test": "ambiguousHeader",
+    "sites": 4,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-120",
+    "layout": "ARCH",
+    "test": "expired",
+    "sites": 5,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-121",
+    "layout": "ARCH",
+    "test": "short",
+    "sites": 2,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-122",
+    "layout": "ARCH",
+    "test": "different",
+    "sites": 3,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-123",
+    "layout": "ARCH",
+    "test": "outOfGuide",
+    "sites": 4,
+    "authority": "referral",
+    "total": 9800000
+  },
+  {
+    "id": "EF-124",
+    "layout": "ARCH",
+    "test": "high",
+    "sites": 5,
+    "authority": "senior",
+    "total": 10000001
+  },
+  {
+    "id": "EF-125",
+    "layout": "ARCH",
+    "test": "chief",
+    "sites": 2,
+    "authority": "chief",
+    "total": 50000001
+  },
+  {
+    "id": "EF-126",
+    "layout": "ARCH",
+    "test": "boundary",
+    "sites": 3,
+    "authority": "underwriter",
+    "total": 10000000
+  },
+  {
+    "id": "EF-127",
+    "layout": "ARCH",
+    "test": "twoAmounts",
+    "sites": 4,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-201",
+    "layout": "GROVE",
+    "test": "as filed",
+    "sites": 3,
+    "authority": "underwriter",
+    "total": 9800000
+  },
+  {
+    "id": "EF-202",
+    "layout": "GROVE",
+    "test": "identity",
+    "sites": 4,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-203",
+    "layout": "GROVE",
+    "test": "missing",
+    "sites": 5,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-204",
+    "layout": "GROVE",
+    "test": "duplicate",
+    "sites": 2,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-205",
+    "layout": "GROVE",
+    "test": "competing",
+    "sites": 3,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-206",
+    "layout": "GROVE",
+    "test": "fractional",
+    "sites": 4,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-207",
+    "layout": "GROVE",
+    "test": "foreign",
+    "sites": 5,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-208",
+    "layout": "GROVE",
+    "test": "units",
+    "sites": 2,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-209",
+    "layout": "GROVE",
+    "test": "badReserve",
+    "sites": 3,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-210",
+    "layout": "GROVE",
+    "test": "badClaim",
+    "sites": 4,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-211",
+    "layout": "GROVE",
+    "test": "nonUSD",
+    "sites": 5,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-212",
+    "layout": "GROVE",
+    "test": "aside",
+    "sites": 2,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-213",
+    "layout": "GROVE",
+    "test": "blankType",
+    "sites": 3,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-214",
+    "layout": "GROVE",
+    "test": "subtotal",
+    "sites": 4,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-215",
+    "layout": "GROVE",
+    "test": "cache",
+    "sites": 5,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-216",
+    "layout": "GROVE",
+    "test": "hidden",
+    "sites": 2,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-217",
+    "layout": "GROVE",
+    "test": "tab",
+    "sites": 3,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-218",
+    "layout": "GROVE",
+    "test": "unlisted",
+    "sites": 4,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-219",
+    "layout": "GROVE",
+    "test": "ambiguousHeader",
+    "sites": 5,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-220",
+    "layout": "GROVE",
+    "test": "expired",
+    "sites": 2,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-221",
+    "layout": "GROVE",
+    "test": "short",
+    "sites": 3,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-222",
+    "layout": "GROVE",
+    "test": "different",
+    "sites": 4,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-223",
+    "layout": "GROVE",
+    "test": "outOfGuide",
+    "sites": 5,
+    "authority": "referral",
+    "total": 9800000
+  },
+  {
+    "id": "EF-224",
+    "layout": "GROVE",
+    "test": "high",
+    "sites": 2,
+    "authority": "senior",
+    "total": 10000001
+  },
+  {
+    "id": "EF-225",
+    "layout": "GROVE",
+    "test": "chief",
+    "sites": 3,
+    "authority": "chief",
+    "total": 50000001
+  },
+  {
+    "id": "EF-226",
+    "layout": "GROVE",
+    "test": "boundary",
+    "sites": 4,
+    "authority": "underwriter",
+    "total": 10000000
+  },
+  {
+    "id": "EF-301",
+    "layout": "RIVER",
+    "test": "as filed",
+    "sites": 4,
+    "authority": "underwriter",
+    "total": 9800000
+  },
+  {
+    "id": "EF-302",
+    "layout": "RIVER",
+    "test": "identity",
+    "sites": 5,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-303",
+    "layout": "RIVER",
+    "test": "missing",
+    "sites": 2,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-304",
+    "layout": "RIVER",
+    "test": "duplicate",
+    "sites": 3,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-305",
+    "layout": "RIVER",
+    "test": "competing",
+    "sites": 4,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-306",
+    "layout": "RIVER",
+    "test": "fractional",
+    "sites": 5,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-307",
+    "layout": "RIVER",
+    "test": "foreign",
+    "sites": 2,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-308",
+    "layout": "RIVER",
+    "test": "units",
+    "sites": 3,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-309",
+    "layout": "RIVER",
+    "test": "badReserve",
+    "sites": 4,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-310",
+    "layout": "RIVER",
+    "test": "badClaim",
+    "sites": 5,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-311",
+    "layout": "RIVER",
+    "test": "nonUSD",
+    "sites": 2,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-312",
+    "layout": "RIVER",
+    "test": "aside",
+    "sites": 3,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-313",
+    "layout": "RIVER",
+    "test": "blankType",
+    "sites": 4,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-314",
+    "layout": "RIVER",
+    "test": "subtotal",
+    "sites": 5,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-315",
+    "layout": "RIVER",
+    "test": "cache",
+    "sites": 2,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-316",
+    "layout": "RIVER",
+    "test": "hidden",
+    "sites": 3,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-317",
+    "layout": "RIVER",
+    "test": "tab",
+    "sites": 4,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-318",
+    "layout": "RIVER",
+    "test": "unlisted",
+    "sites": 5,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-319",
+    "layout": "RIVER",
+    "test": "ambiguousHeader",
+    "sites": 2,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-320",
+    "layout": "RIVER",
+    "test": "expired",
+    "sites": 3,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-321",
+    "layout": "RIVER",
+    "test": "short",
+    "sites": 4,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-322",
+    "layout": "RIVER",
+    "test": "different",
+    "sites": 5,
+    "authority": "stop",
+    "total": 9800000
+  },
+  {
+    "id": "EF-323",
+    "layout": "RIVER",
+    "test": "outOfGuide",
+    "sites": 2,
+    "authority": "referral",
+    "total": 9800000
+  },
+  {
+    "id": "EF-324",
+    "layout": "RIVER",
+    "test": "high",
+    "sites": 3,
+    "authority": "senior",
+    "total": 10000001
+  },
+  {
+    "id": "EF-325",
+    "layout": "RIVER",
+    "test": "chief",
+    "sites": 4,
+    "authority": "chief",
+    "total": 50000001
+  },
+  {
+    "id": "EF-326",
+    "layout": "RIVER",
+    "test": "boundary",
+    "sites": 5,
+    "authority": "underwriter",
+    "total": 10000000
+  }
+]

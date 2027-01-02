@@ -168,9 +168,9 @@ test('A claim update, a quote and a negation cannot release a hold. Positive rel
   await assert.rejects(take(release, clear('M3.S')))
   assert.equal((await take(release, clear('M3.1'))).state.analysis.amount, 50000000)
 })
-test('Edited synthetic messages never inherit an exact recorded reading', async () => {
+test('Even an exact study message uses the live local reader. An edit cannot inherit a stored proposal', async () => {
   const { state: s } = await load('S01B')
-  assert.equal(s.messages[0].reading.method, 'astra-cache')
+  assert.ok(['manual', 'rules'].includes(s.messages[0].reading.method))
   const edited = new TextEncoder().encode(
     new TextDecoder('latin1').decode(raw('S01B')).replace('Subject:', 'Subject: A different '),
   )
@@ -199,7 +199,11 @@ test('The scope port has no permission to propose values, decisions, unknown sit
     assert.equal(reading.intent, 'manual')
   }
   const result = await readScope(s.messages, sites, async () => q)
-  assert.equal(result.method, 'frontier')
+  // An existing line ID does not prove that the broker asked for this edit.
+  assert.equal(result.method, 'manual')
+  assert.equal(result.intent, 'manual')
+  const grounded = await readScope(s.messages, sites, async () => ({ ...q, status: 'same', edits: [] }))
+  assert.equal(grounded.method, 'frontier')
   assert.equal(
     (
       await readScope(s.messages, sites, async () => {
@@ -272,7 +276,15 @@ test('Private reader is opt-in, sends a narrow projection, and fails safely on i
       return Response.json({ ref: packet.input.ref, status: 'other', edits: [], lines: ['M1.3'] })
     },
   )
-  assert.equal((await readScope(s.messages, sites, testGateway)).method, 'frontier')
+  assert.equal((await readScope(s.messages, sites, testGateway)).method, 'rules')
+  assert.equal(calls, 0)
+  const unfamiliar = [
+    {
+      ...s.messages[0],
+      body: 'Hi team,\n\nThe property renewal packet is on the dock. Kindly review the attachments.',
+    },
+  ]
+  assert.equal((await readScope(unfamiliar, sites, testGateway)).method, 'frontier')
   const changed = [
     {
       ...s.messages[0],
@@ -285,5 +297,5 @@ test('Private reader is opt-in, sends a narrow projection, and fails safely on i
   assert.equal((await readScope(changed, sites, testGateway)).intent, 'unclear')
   assert.equal(calls, 2)
   const missing = privateReader({ TF_SCOPE_GATEWAY: 'https://reader.example' })
-  assert.equal((await readScope(s.messages, sites, missing)).intent, 'manual')
+  assert.equal((await readScope(unfamiliar, sites, missing)).intent, 'manual')
 })

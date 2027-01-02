@@ -162,7 +162,14 @@ test('Reply invalidates an existing handoff, a partial response preserves the co
   await assert.rejects(receive(reviewed, data('A14-1'), 'assistant', 4))
   await assert.rejects(receive(reviewed, data('C41-2'), 'assistant', 4))
   const separate = await open('M11A-1')
-  const uw = await next(separate, hand(50000000, 'M1.1'))
+  await assert.rejects(next(separate, hand(50000000, 'M1.1')), /highlighted line/)
+  const uw = await next(separate, {
+    ...hand(50000000, 'M1.1'),
+    mailReview: {
+      lines: ['M1.1'],
+      reason: 'The April change applied to the prior term. Snow Road is in the new schedule for February 1.',
+    },
+  })
   const stop = await receive(uw, data('M11A-2'), 'assistant', 6)
   assert.equal(stop.state.verification, undefined)
   const neutral = await receive(stop, data('M11A-3'), 'assistant', 7)

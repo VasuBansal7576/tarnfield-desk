@@ -6,10 +6,26 @@ import { route, response, ensureSynthetic, verifyMail } from '../../../server/ht
 import { pickSample } from '../../../server/store'
 import { openSubmission, receive, act } from '../../../server/workflow'
 import { makeMail } from '../../../server/mail'
+import { reviewPlan, confirmReview, reviewSchema } from '../../../server/review'
+import { importInbox } from '../../../server/inbox'
+import { MAIL_COUNT } from '../../../domain/inbox'
 import { catalog, repliesFor } from '../../../content/catalog'
 
 export const dynamic = 'force-dynamic'
 export function GET(req: Request) {
+  const q = new URL(req.url).searchParams
+  const review = q.get('review')
+  if (review)
+    return route(req, async (db) => {
+      requireThat(
+        db.session.actor === 'assistant' && review.length <= 60,
+        'Only assistants can prepare a review.',
+        403,
+      )
+      const last = (await db.history(review)).at(-1)!
+      requireThat(String(last.state.rev) === q.get('rev'), 'The case has changed.', 409)
+      return response({ plan: await reviewPlan(last) }, db)
+    })
   return route(req, async (db) => response(await db.latest(), db), true)
 }
 const actor = z.enum(['assistant', 'underwriter', 'senior', 'chief', 'auditor'])
@@ -34,8 +50,20 @@ const incoming = z.union([
 const schema = z.discriminatedUnion('op', [
   z.object({ ...common, op: z.literal('role'), target: actor }).strict(),
   z.object({ ...common, op: z.literal('reset') }).strict(),
+  z
+    .object({
+      ...common,
+      op: z.literal('batch'),
+      files: z.array(encoded).min(1).max(MAIL_COUNT),
+      confirm: z
+        .string()
+        .regex(/^[a-f0-9]{64}$/)
+        .optional(),
+    })
+    .strict(),
   z.object({ ...common, op: z.literal('new'), input: incoming }).strict(),
   z.object({ ...common, ...existing, op: z.literal('reply'), input: incoming }).strict(),
+  z.object({ ...common, ...existing, op: z.literal('review'), confirmation: reviewSchema }).strict(),
   z.object({ ...common, ...existing, op: z.literal('act'), action: z.unknown() }).strict(),
 ])
 function decode(val: string) {
@@ -101,6 +129,10 @@ export function POST(req: Request) {
     )
     const now = Date.now()
     let selected: string | undefined
+    if (p.op === 'batch') {
+      const mailbox = await importInbox(db, p.files.map(decode), p.confirm, privateReader(env))
+      return response({ ...(await db.latest()), mailbox }, db)
+    }
     if (p.op === 'role' || p.op === 'reset') {
       await db.setRole(p.op === 'reset' ? 'assistant' : p.target, p.op === 'reset')
     } else if (p.op === 'new') {
@@ -119,7 +151,7 @@ export function POST(req: Request) {
       ensureSynthetic(m)
       if (!sample) {
         const priorCase = prior.items.find((item) =>
-          item.messages.some((x) => x.hash === m.hash || x.id === m.id),
+          item.messages.some((x) => (x.contentHash ?? x.hash) === (m.contentHash ?? m.hash) || x.id === m.id),
         )
         requireThat(!priorCase, 'This message is already on file under ' + priorCase?.id + '.', 409)
       }
@@ -131,7 +163,11 @@ export function POST(req: Request) {
       const latest = history.at(-1)!
       requireThat(p.rev === latest.state.rev, 'This case has changed. Refresh before you continue.', 409)
       const timestamp = Math.max(now, latest.event.time + 1)
-      if (p.op === 'reply') {
+      if (p.op === 'review') {
+        const steps = await confirmReview(latest, p.confirmation, p.role, timestamp)
+        await verifyMail(db, latest.state)
+        await db.saveRevisions(steps, p.rev)
+      } else if (p.op === 'reply') {
         const { bytes, sample } = readInput(p.input, latest.state.messages.at(-1))
         const next = await receive(latest, bytes, p.role, timestamp, sample, privateReader(env))
         const m = next.state.messages.at(-1)!
@@ -140,7 +176,8 @@ export function POST(req: Request) {
         await db.save(next, p.rev)
       } else {
         const next = await act(latest, p.action, p.role, timestamp)
-        if (next.state.verification) await verifyMail(db, latest.state)
+        if (next.state.verification || next.state.files.some((f) => f.scan))
+          await verifyMail(db, latest.state)
         await db.save(next, p.rev)
       }
       selected = p.id

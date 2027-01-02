@@ -1,4 +1,12 @@
 'use client'
+import { AgentStrip, type useAgentReview } from './AgentReview'
+import { remainingLines } from '../domain/secondLook'
+import { Workbench, ProposedChanges, StatementReview, useReplacement, CaseProgress } from './Workbench'
+import { ValueProof } from './Proof'
+import { DecisionBrief } from './DecisionBrief'
+import { CorrectionCard, InstructionLock, RequestTracker } from './BrokerReview'
+import { outstandingValues } from '../domain/values'
+import { hasOpenHold, unresolved } from '../domain/scope'
 import {
   AlertTriangle,
   ScanSearch,
@@ -148,6 +156,57 @@ function Impact({ effect }: { effect: ScopeImpact }) {
 }
 function Issue({ item }: { item: Finding }) {
   const { s, open, data } = useWorkspace()
+  const ref = item.refs[0]
+  const original = ref && s.files.find((f) => f.id === ref.file)
+  const marked = original?.marks[ref?.field]
+  if (item.code === 'pdf_disagreement' && marked?.disagreement) {
+    const { kind, first, second } = marked.disagreement
+    const schedule = current(s, 'schedule')
+    const grid = schedule?.sheet
+    return (
+      <section className="card conflict" data-testid="pdf-disagreement">
+        <div className="alert-head">
+          <span className="sign">
+            <AlertTriangle />
+          </span>
+          <div>
+            <h2>{item.title}</h2>
+            <p>
+              {kind === 'appearance'
+                ? 'The amount shown on the page differs from the value saved in the PDF field.'
+                : 'An editable field covers an older printed amount.'}{' '}
+              Confirm the intended value with the broker.
+            </p>
+          </div>
+        </div>
+        <div className="figure-grid">
+          {[first, second].map((v, i) => (
+            <SourceLink key={i} refTo={ref} style="figure-box">
+              <span className="figure-label">
+                {kind === 'appearance'
+                  ? i
+                    ? 'Saved field'
+                    : 'Visible on form'
+                  : i
+                    ? 'Typed amount'
+                    : 'Original print'}
+              </span>
+              <strong>{v}</strong>
+              <span className="figure-foot">
+                Application · page {marked.page} <ScanSearch />
+              </span>
+            </SourceLink>
+          ))}
+        </div>
+        {schedule && grid?.total && (
+          <div className="source-row">
+            <SourceLink refTo={source(schedule, grid.totalRef)} label={'Schedule · ' + usd(grid.total)} />
+            <span>Both PDF amounts remain unverified.</span>
+          </div>
+        )}
+      </section>
+    )
+  }
   return (
     <section className={'card issue ' + (item.exception ? 'exception' : '')}>
       <div className="alert-head">
@@ -155,7 +214,19 @@ function Issue({ item }: { item: Finding }) {
         <div>
           <h2>{item.title}</h2>
           <p>{item.detail}</p>
-          {item.exception && <p>A human referral is required, even below $10M.</p>}
+          {item.exception &&
+            (isClosed(s) ? (
+              <p>
+                {s.decisions.at(-1)?.exceptionApproval
+                  ? 'Exception approved by ' +
+                    PEOPLE[s.owner].name +
+                    '. ' +
+                    s.decisions.at(-1)!.exceptionApproval
+                  : 'Referred and reviewed by ' + PEOPLE[s.owner].name + '.'}
+              </p>
+            ) : (
+              <p>A human referral is required, even below $10M.</p>
+            ))}
           <div className="source-row">
             {item.refs.map((r, i) => (
               <SourceLink key={i} refTo={r} />
@@ -187,6 +258,7 @@ function Confirmed() {
   const { s, open } = useWorkspace()
   const a = current(s, 'application')!,
     b = current(s, 'schedule')!
+  const needsReading = !s.verification && remainingLines(s)
   const done = isClosed(s),
     last = s.decisions.at(-1)
   const state = done
@@ -220,6 +292,27 @@ function Confirmed() {
         <SourceLink refTo={source(a, 'value')} />
         <SourceLink refTo={source(b, b.sheet!.totalRef)} />
       </div>
+      {a.marks.value?.typedLabel && (
+        <p className="typed-evidence">
+          <CheckCircle2 />
+          The saved amount matches the visible entry under “{a.marks.value.typedLabel}”.
+        </p>
+      )}
+      {needsReading && needsReading.length > 0 && (
+        <div className="residual-preview">
+          <strong>Check the broker’s wording</strong>
+          {needsReading.slice(0, 2).map((r) => (
+            <p key={r.ref.field}>
+              {r.text} <SourceLink refTo={r.ref} label={r.ref.field} />
+            </p>
+          ))}
+          <small>
+            {needsReading.length} {needsReading.length === 1 ? 'line needs' : 'lines need'} your explanation
+            before handoff
+          </small>
+        </div>
+      )}
+      <ValueProof fold={done} />
       <div className="guidance">
         {done || s.stage === 'referred' ? (
           <>
@@ -475,11 +568,23 @@ function Checklist() {
     },
     {
       title: 'Appetite guide',
-      detail: a.exceptions.length ? 'Referral required' : form && grid ? 'Review rules' : 'Incomplete',
-      ok: !a.exceptions.length && !!form && !!grid && !these(['locations']).length && !fileProblems.length,
+      detail:
+        a.exceptions.length && isClosed(s)
+          ? 'Reviewed after referral'
+          : a.exceptions.length
+            ? 'Referral required'
+            : form && grid
+              ? 'Review rules'
+              : 'Incomplete',
+      ok:
+        (!a.exceptions.length || isClosed(s)) &&
+        !!form &&
+        !!grid &&
+        !these(['locations']).length &&
+        !fileProblems.length,
       view: () => open('appetite'),
     },
-    ...(these(['scope']).length
+    ...(these(['scope']).length || p.some((t) => t.code === 'broker_value')
       ? [{ title: 'Broker instruction', detail: 'Read the email', ok: false, view: () => page('mail') }]
       : []),
   ]
@@ -515,7 +620,7 @@ function Checklist() {
   )
 }
 function Broker() {
-  const { s, page } = useWorkspace()
+  const { s, page, data, open } = useWorkspace()
   const m = s.messages.at(-1)!
   const agency = current(s, 'application')?.application?.broker
   return (
@@ -532,9 +637,16 @@ function Broker() {
         </div>
       </div>
       <p className="snippet">{shortNote(m)}</p>
-      <button className="link" onClick={() => page('mail')}>
-        View thread{' '}
-      </button>
+      <div className="row between wrap broker-links">
+        <button className="link" onClick={() => page('mail')}>
+          View thread
+        </button>
+        {data.role === s.owner && s.stage !== 'manual' && !isClosed(s) && !hasOpenHold(s) && (
+          <button className="link" onClick={() => open('flag')} data-testid="flag-instruction">
+            <Flag /> Flag instruction
+          </button>
+        )}
+      </div>
     </section>
   )
 }
@@ -586,107 +698,148 @@ function HandoffCard() {
     </section>
   )
 }
-export default function Overview() {
+export default function Overview({ review }: { review: ReturnType<typeof useAgentReview> }) {
   const { s, data, page, inspect } = useWorkspace()
+  const plan = useReplacement()
   const a = s.analysis,
     manual = a.problems.some((p) => p.group === 'scope')
   const waiting = s.stage === 'waiting',
     effect = scopeImpact(s)
+  const showBrief = !!s.verification && !isClosed(s)
+  const amendments = outstandingValues(s)
+  const hideInstruction =
+    hasOpenHold(s) ||
+    (unresolved(s).length > 0 && canClearScope(s) && !a.problems.some((p) => p.code === 'formula_scope'))
   const resolved = s.retired.map((id) => s.files.find((f) => f.id === id)!).filter(Boolean)
   const msgs = s.messages,
     last = msgs.at(-1)!
   return (
-    <div className="overview">
-      <div className="primary-col stack">
-        {s.returned && (
-          <Hint tone="amber">
-            <b>Returned by underwriting</b>
-            <p>{s.returned}</p>
-          </Hint>
-        )}
-        {s.manual && (
-          <Hint>
-            <b>Manual review requested by {PEOPLE[s.manual.by].name}</b>
-            <p>{s.manual.reason}</p>
-            <p>Quote, decline and referral are locked while evidence is unresolved.</p>
-          </Hint>
-        )}
-        {waiting && (
-          <section className="card status-note">
-            <Clock3 />
-            <div>
-              <h2>Waiting for {last.from}</h2>
-              <p>
-                The assistant requested clarification on {fmtDate(s.sent.at(-1)!.time)}. Review the request or
-                add a simulated reply.
-              </p>
-              <button className="link" onClick={() => page('mail')}>
-                View sent message
-              </button>
+    <>
+      <CaseProgress />
+      <AgentStrip review={review} />
+      <div className="overview workbench">
+        <div className="primary-col stack">
+          {s.returned && (
+            <Hint tone="amber">
+              <b>Returned by underwriting</b>
+              <p>{s.returned}</p>
+            </Hint>
+          )}
+          {s.manual && (
+            <Hint>
+              <b>Manual review requested by {PEOPLE[s.manual.by].name}</b>
+              <p>{s.manual.reason}</p>
+              <p>Quote, decline and referral are locked while evidence is unresolved.</p>
+            </Hint>
+          )}
+          {plan && <ProposedChanges plan={plan} />}
+          <InstructionLock />
+          {!plan && <StatementReview />}
+          {!plan && amendments.map((v) => <CorrectionCard key={v.line} notice={v} />)}
+          {!plan && <RequestTracker />}
+          {waiting && !s.sent.at(-1)?.questions?.length && (
+            <section className="card status-note">
+              <Clock3 />
+              <div>
+                <h2>Waiting for {last.from}</h2>
+                <p>
+                  The assistant requested clarification on {fmtDate(s.sent.at(-1)!.time)}. Review the request
+                  or add a simulated reply.
+                </p>
+                <button className="link" onClick={() => page('mail')}>
+                  View sent message
+                </button>
+              </div>
+            </section>
+          )}
+          {!!resolved.length && !isClosed(s) && (
+            <div className="correction">
+              <History />
+              <span>
+                {resolved.length} earlier {resolved.length === 1 ? 'file was' : 'files were'} replaced.{' '}
+                <button className="link" onClick={() => page('files')}>
+                  Compare sources
+                </button>
+              </span>
             </div>
-          </section>
-        )}
-        {!!resolved.length && !isClosed(s) && (
-          <div className="correction">
-            <History />
-            <span>
-              {resolved.length} earlier {resolved.length === 1 ? 'file was' : 'files were'} replaced.{' '}
-              <button className="link" onClick={() => page('files')}>
-                Compare sources
-              </button>
-            </span>
-          </div>
-        )}
-        {!!a.amount && <Confirmed />}
-        {a.problems.map((item, i) =>
-          item.code === 'conflict' ? (
-            <Conflict key={i} />
-          ) : item.group === 'scope' && effect ? (
-            <Impact key={i} effect={effect} />
-          ) : (
-            <Issue key={i} item={item} />
-          ),
-        )}
-        {a.exceptions.map((item, i) => (
-          <Issue key={i} item={item} />
-        ))}
-        {!effect && !waiting && manual && data.role === 'assistant' && canClearScope(s) && !!a.draft && (
-          <Hint>
-            Only confirm the filed scope when the broker’s instructions support it. Otherwise, request
-            corrected forms.
-          </Hint>
-        )}
-        {s.scopeReview && (
-          <section className="card hand-card">
-            <h2>Instruction confirmed by {PEOPLE[s.scopeReview.by].name}</h2>
-            {s.scopeReview.excluded && (
-              <p>
-                <b>Excluded location {s.scopeReview.excluded.site}.</b> Only the remaining rows are included
-                in the insured value.
-              </p>
+          )}
+          {showBrief ? <DecisionBrief /> : !!a.amount && <Confirmed />}
+          {a.problems
+            .filter(
+              (item) =>
+                !plan &&
+                !item.code.startsWith('broker_') &&
+                !(amendments.length && item.code === 'conflict') &&
+                !(item.code === 'scope' && hideInstruction) &&
+                !(waiting && s.sent.at(-1)?.questions?.length && !item.internal),
+            )
+            .map((item, i) =>
+              item.code === 'conflict' ? (
+                <Conflict key={i} />
+              ) : item.group === 'scope' && effect ? (
+                <Impact key={i} effect={effect} />
+              ) : (
+                <Issue key={i} item={item} />
+              ),
             )}
-            <p>{s.scopeReview.reason}</p>
-            <button
-              className="link"
-              onClick={() => inspect({ file: 'mail-' + s.scopeReview!.turn, field: s.scopeReview!.line })}
-            >
-              See evidence <ScanSearch />
-            </button>
-          </section>
-        )}
-        <HandoffCard />
-        <Details />
-        <Claims />
-      </div>
-      <div className="secondary-col stack">
-        <Checklist />
-        <Broker />
-        <Documents />
-        <div className="aside-footer">
-          <UserRound />
-          Assigned to {PEOPLE[s.owner].name}
+          {!showBrief && a.exceptions.map((item, i) => <Issue key={i} item={item} />)}
+          {!effect &&
+            !waiting &&
+            manual &&
+            data.role === 'assistant' &&
+            canClearScope(s) &&
+            !!a.draft &&
+            !a.draftReviewOn && (
+              <Hint>
+                Only confirm the filed scope when the broker’s instructions support it. Otherwise, request
+                corrected forms.
+              </Hint>
+            )}
+          {s.scopeReview && (
+            <section className="card hand-card">
+              <h2>Instruction confirmed by {PEOPLE[s.scopeReview.by].name}</h2>
+              {s.scopeReview.excluded && (
+                <p>
+                  <b>Excluded location {s.scopeReview.excluded.site}.</b> Only the remaining rows are included
+                  in the insured value.
+                </p>
+              )}
+              <p>{s.scopeReview.reason}</p>
+              <button
+                className="link"
+                onClick={() => inspect({ file: 'mail-' + s.scopeReview!.turn, field: s.scopeReview!.line })}
+              >
+                See evidence <ScanSearch />
+              </button>
+            </section>
+          )}
+          {!showBrief && <HandoffCard />}
+          {showBrief ? (
+            <details className="full-evidence">
+              <summary>Show detailed fields & loss runs</summary>
+              <div className="stack">
+                <Details />
+                <Claims />
+              </div>
+            </details>
+          ) : (
+            <>
+              <Details />
+              <Claims />
+            </>
+          )}
+        </div>
+        <div className="secondary-col stack">
+          <Workbench key={s.id + '-' + s.rev + '-' + data.role} plan={plan} />
+          <Checklist />
+          <Broker />
+          <Documents />
+          <div className="aside-footer">
+            <UserRound />
+            Assigned to {PEOPLE[s.owner].name}
+          </div>
         </div>
       </div>
-    </div>
+    </>
   )
 }

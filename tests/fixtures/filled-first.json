@@ -1,0 +1,403 @@
+[
+  {
+    "id": "FILL-01",
+    "hash": "37b8d8f74490a0a25d6600d9c53eb40bb7b0b7b6b6311617faad8f98b00e2160",
+    "amount": null,
+    "minimum": null,
+    "handed": false,
+    "approved": false,
+    "reason": "Resolve the open checks before handing this case over.",
+    "issues": [
+      "The supporting file belongs to a different legal entity.",
+      "The claims report belongs to a different legal entity.",
+      "Check the lines of business requested. Confirm the proposed policy term. The named insured is missing.",
+      "The application needs a positive whole USD amount.",
+      "The industry must be confirmed."
+    ],
+    "displayed": null
+  },
+  {
+    "id": "FILL-02",
+    "hash": "1bdf9b02bc7c3e5b81d7103fa2e4fcd770398065a90ef23d6db384937cee7156",
+    "amount": null,
+    "minimum": null,
+    "handed": false,
+    "approved": false,
+    "reason": "Resolve the open checks before handing this case over.",
+    "issues": [
+      "The supporting file belongs to a different legal entity.",
+      "The claims report belongs to a different legal entity.",
+      "Check the lines of business requested. Confirm the proposed policy term. The named insured is missing.",
+      "The application needs a positive whole USD amount.",
+      "The industry must be confirmed."
+    ],
+    "displayed": null
+  },
+  {
+    "id": "FILL-03",
+    "hash": "28567bbb79977fa93f7c7298f6b109818586d89517dfdd3842ab471c89b75437",
+    "amount": 9620000,
+    "minimum": "underwriter",
+    "handed": true,
+    "approved": true,
+    "reason": "",
+    "issues": [],
+    "displayed": 9620000
+  },
+  {
+    "id": "FILL-04",
+    "hash": "39df7d05c4b3dd2c4968c2dfe1a4f6f056efe15f3ccf8e2fe84bc7cbad61b261",
+    "amount": 9620000,
+    "minimum": "underwriter",
+    "handed": true,
+    "approved": true,
+    "reason": "",
+    "issues": [],
+    "displayed": 9620000
+  },
+  {
+    "id": "FILL-05",
+    "hash": "b6b21fdd7d114832e4b7d4a1a22fb69a77ded66ccb7d2c4dbed856a8c1ccdee8",
+    "amount": null,
+    "minimum": null,
+    "handed": false,
+    "approved": false,
+    "reason": "Resolve the open checks before handing this case over.",
+    "issues": [
+      "The supporting file belongs to a different legal entity.",
+      "The claims report belongs to a different legal entity.",
+      "Check the lines of business requested. Confirm the proposed policy term. The named insured is missing.",
+      "The application needs a positive whole USD amount.",
+      "The industry must be confirmed."
+    ],
+    "displayed": null
+  },
+  {
+    "id": "FILL-06",
+    "hash": "456784a3cbc286bbed65329eff3d6a293451b5cf8a05dd2b712254dc6c445459",
+    "amount": null,
+    "minimum": null,
+    "handed": false,
+    "approved": false,
+    "reason": "Resolve the open checks before handing this case over.",
+    "issues": [
+      "The supporting file belongs to a different legal entity.",
+      "The claims report belongs to a different legal entity.",
+      "Check the lines of business requested. Confirm the proposed policy term. The named insured is missing.",
+      "The application needs a positive whole USD amount.",
+      "The industry must be confirmed."
+    ],
+    "displayed": null
+  },
+  {
+    "id": "FILL-07",
+    "hash": "c50927edf71255c34618c6f000c8726415270e94b2f551efe08c19b4ee314957",
+    "amount": null,
+    "minimum": null,
+    "handed": false,
+    "approved": false,
+    "reason": "Resolve the open checks before handing this case over.",
+    "issues": [
+      "Confirm the general liability limits.",
+      "The application needs a positive whole USD amount."
+    ],
+    "displayed": null
+  },
+  {
+    "id": "FILL-08",
+    "hash": "0339522e3b51bcc415e76ac92fde4105139e9cf46e1bb5ca5e77072a9cada72c",
+    "amount": null,
+    "minimum": null,
+    "handed": false,
+    "approved": false,
+    "reason": "Resolve the open checks before handing this case over.",
+    "issues": [
+      "The supporting file belongs to a different legal entity.",
+      "The claims report belongs to a different legal entity.",
+      "Check the lines of business requested. Confirm the proposed policy term. The named insured is missing.",
+      "The application needs a positive whole USD amount.",
+      "The industry must be confirmed."
+    ],
+    "displayed": null
+  },
+  {
+    "id": "FILL-09",
+    "hash": "cde43a07858a74df5da1156d36cda8d9d0c0ddef732a6ddfd4ff46760a346d92",
+    "amount": null,
+    "minimum": null,
+    "handed": false,
+    "approved": false,
+    "reason": "Resolve the open checks before handing this case over.",
+    "issues": [
+      "The supporting file belongs to a different legal entity.",
+      "The claims report belongs to a different legal entity.",
+      "Check the lines of business requested. Confirm the proposed policy term. The named insured is missing.",
+      "The application needs a positive whole USD amount.",
+      "The industry must be confirmed."
+    ],
+    "displayed": null
+  },
+  {
+    "id": "FILL-10",
+    "hash": "5d03bf4f0201e27e7ea8bb6f174dc0f6e2c9ae278a88c7f332e6cabbd077f79b",
+    "amount": null,
+    "minimum": null,
+    "handed": false,
+    "approved": false,
+    "reason": "Resolve the open checks before handing this case over.",
+    "issues": [
+      "The supporting file belongs to a different legal entity.",
+      "The claims report belongs to a different legal entity.",
+      "Check the lines of business requested. Confirm the proposed policy term. The named insured is missing.",
+      "The application needs a positive whole USD amount.",
+      "The industry must be confirmed."
+    ],
+    "displayed": null
+  },
+  {
+    "id": "FILL-11",
+    "hash": "de330ae9c4bbe126a439f98de214bf08de26aac64719ccbfca366ad58a4416c3",
+    "amount": null,
+    "minimum": null,
+    "handed": false,
+    "approved": false,
+    "reason": "Resolve the open checks before handing this case over.",
+    "issues": [
+      "The supporting file belongs to a different legal entity.",
+      "The claims report belongs to a different legal entity.",
+      "Check the lines of business requested. Confirm the proposed policy term. The named insured is missing.",
+      "The application needs a positive whole USD amount.",
+      "The industry must be confirmed."
+    ],
+    "displayed": null
+  },
+  {
+    "id": "FILL-12",
+    "hash": "bb2c5d0011ba21189a63471f27c8d4bbc35038ed4f19c353359e7f31682a4bd6",
+    "amount": null,
+    "minimum": null,
+    "handed": false,
+    "approved": false,
+    "reason": "Resolve the open checks before handing this case over.",
+    "issues": [
+      "The supporting file belongs to a different legal entity.",
+      "The claims report belongs to a different legal entity.",
+      "Check the lines of business requested. Confirm the proposed policy term. The named insured is missing.",
+      "The application needs a positive whole USD amount.",
+      "The industry must be confirmed."
+    ],
+    "displayed": null
+  },
+  {
+    "id": "FILL-13",
+    "hash": "2f5ff3c9aac88df0873f8d69565e6432471c676a46b3e8f78f0ff4e2c2d5f8d4",
+    "amount": null,
+    "minimum": null,
+    "handed": false,
+    "approved": false,
+    "reason": "Resolve the open checks before handing this case over.",
+    "issues": [
+      "The supporting file belongs to a different legal entity.",
+      "The claims report belongs to a different legal entity.",
+      "Check the lines of business requested. Confirm the proposed policy term. The named insured is missing.",
+      "The application needs a positive whole USD amount.",
+      "The industry must be confirmed."
+    ],
+    "displayed": null
+  },
+  {
+    "id": "FILL-14",
+    "hash": "a88dcc39de7128666d92de251cce810205eb94b7a1d5f74396fd1aa8610da820",
+    "amount": null,
+    "minimum": null,
+    "handed": false,
+    "approved": false,
+    "reason": "Resolve the open checks before handing this case over.",
+    "issues": [
+      "The supporting file belongs to a different legal entity.",
+      "The claims report belongs to a different legal entity.",
+      "Several fields labeled Total insured value (USD). Verify the current version. Check the lines of business requested. Confirm the proposed policy term. The named insured is missing.",
+      "The application needs a positive whole USD amount.",
+      "The industry must be confirmed."
+    ],
+    "displayed": null
+  },
+  {
+    "id": "FILL-15",
+    "hash": "bb1e42119b820b701615cb4f4a48a66dcc61a7e3c33249763c7c7d7b24ab4483",
+    "amount": null,
+    "minimum": null,
+    "handed": false,
+    "approved": false,
+    "reason": "Resolve the open checks before handing this case over.",
+    "issues": [
+      "The supporting file belongs to a different legal entity.",
+      "The claims report belongs to a different legal entity.",
+      "Check the lines of business requested. Confirm the proposed policy term. The named insured is missing.",
+      "The application needs a positive whole USD amount.",
+      "The industry must be confirmed."
+    ],
+    "displayed": null
+  },
+  {
+    "id": "FILL-16",
+    "hash": "d3a1728ca89bdcf1349c377d1aee822e891f8493e2ca438265c97ae3ab93e072",
+    "amount": 9620000,
+    "minimum": "underwriter",
+    "handed": true,
+    "approved": true,
+    "reason": "",
+    "issues": [],
+    "displayed": 9620000
+  },
+  {
+    "id": "FILL-17",
+    "hash": "1f7ae7ab1c562f3d9420b1fc6c247647163d080d45fd51010b15728e69bb7fe9",
+    "amount": 9620000,
+    "minimum": "underwriter",
+    "handed": true,
+    "approved": true,
+    "reason": "",
+    "issues": [],
+    "displayed": 9620000
+  },
+  {
+    "id": "FILL-18",
+    "hash": "4c3953d9dd5f196b1b7acd0468d832d38f02c7aa60dc714a8298c8acb658c762",
+    "amount": 9620000,
+    "minimum": "underwriter",
+    "handed": true,
+    "approved": true,
+    "reason": "",
+    "issues": [],
+    "displayed": 9620000
+  },
+  {
+    "id": "FILL-19",
+    "hash": "ad74ec81d51b9a24153af323e7689976754b9e0a97b04e2fbdb6bf93a854e9ee",
+    "amount": 9620000,
+    "minimum": "underwriter",
+    "handed": true,
+    "approved": true,
+    "reason": "",
+    "issues": [],
+    "displayed": 9620000
+  },
+  {
+    "id": "FILL-20",
+    "hash": "89ea8d2cfe12701a19c67df126165da9b445f63afb6d464ee0b89a5cf654ab58",
+    "amount": 9620000,
+    "minimum": "underwriter",
+    "handed": true,
+    "approved": true,
+    "reason": "",
+    "issues": [],
+    "displayed": 9620000
+  },
+  {
+    "id": "FILL-21",
+    "hash": "1f194cdf1b4f4cdf96234d6c05a908cf9806c95da699ddd622d6f36a6138f8d3",
+    "amount": 9620000,
+    "minimum": "underwriter",
+    "handed": true,
+    "approved": true,
+    "reason": "",
+    "issues": [],
+    "displayed": 9620000
+  },
+  {
+    "id": "FILL-22",
+    "hash": "fab5fd8040e4ac7fa6f8c4dfc61bc87b3485e864e1ad802035e84d2425cfbd78",
+    "amount": 9620000,
+    "minimum": "underwriter",
+    "handed": true,
+    "approved": true,
+    "reason": "",
+    "issues": [],
+    "displayed": 9620000
+  },
+  {
+    "id": "FILL-23",
+    "hash": "23d20001e080be7ce20d29586201fa0286a0f3eda526165690ab8ceaf13b4837",
+    "amount": null,
+    "minimum": null,
+    "handed": false,
+    "approved": false,
+    "reason": "Resolve the open checks before handing this case over.",
+    "issues": [
+      "The supporting file belongs to a different legal entity.",
+      "The claims report belongs to a different legal entity.",
+      "Check the lines of business requested. Confirm the proposed policy term. The named insured is missing.",
+      "The application needs a positive whole USD amount.",
+      "The industry must be confirmed."
+    ],
+    "displayed": null
+  },
+  {
+    "id": "FILL-24",
+    "hash": "2ce5871f51f2dec6756cf312e191aec556cbd8b554278bc6d2ba69b36b16f212",
+    "amount": 9620000,
+    "minimum": "underwriter",
+    "handed": true,
+    "approved": true,
+    "reason": "",
+    "issues": [],
+    "displayed": 9620000
+  },
+  {
+    "id": "FILL-25",
+    "hash": "5cc81019de537a5e08eec70b78435bde986ad868bebbcea3b81639ab484eac83",
+    "amount": 9620000,
+    "minimum": "underwriter",
+    "handed": true,
+    "approved": true,
+    "reason": "",
+    "issues": [],
+    "displayed": 9620000
+  },
+  {
+    "id": "FILL-26",
+    "hash": "d8cd4505eab8f1c561012617b7daa5c8eb66b4dca63f9327336231351b25d7df",
+    "amount": 9620000,
+    "minimum": "underwriter",
+    "handed": true,
+    "approved": true,
+    "reason": "",
+    "issues": [],
+    "displayed": 9620000
+  },
+  {
+    "id": "FILL-27",
+    "hash": "7afc2ea6bad6258c7843097b363d174d0cf2a6dcab716b883c0e11e547d3e8d5",
+    "amount": null,
+    "minimum": null,
+    "handed": false,
+    "approved": false,
+    "reason": "Resolve the open checks before handing this case over.",
+    "issues": [
+      "The supporting file belongs to a different legal entity.",
+      "The claims report belongs to a different legal entity.",
+      "Check the lines of business requested. Confirm the proposed policy term. The named insured is missing.",
+      "The application needs a positive whole USD amount.",
+      "The industry must be confirmed."
+    ],
+    "displayed": null
+  },
+  {
+    "id": "FILL-28",
+    "hash": "e88d6f72eb648d62f98bcf6ec75cf2cba0c3ad9968fa307d0a85c196e2a0d91f",
+    "amount": null,
+    "minimum": null,
+    "handed": false,
+    "approved": false,
+    "reason": "Resolve the open checks before handing this case over.",
+    "issues": [
+      "The supporting file belongs to a different legal entity.",
+      "The claims report belongs to a different legal entity.",
+      "Check the lines of business requested. Confirm the proposed policy term. The named insured is missing.",
+      "The application needs a positive whole USD amount.",
+      "The industry must be confirmed."
+    ],
+    "displayed": null
+  }
+]

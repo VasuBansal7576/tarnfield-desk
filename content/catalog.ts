@@ -2,6 +2,23 @@ import type { SampleChoice } from '../domain/model'
 
 export const catalog: SampleChoice[] = [
   {
+    key: 'J01',
+    title: 'Juniper Row Markets',
+    note: 'A survey and a GL change alter the route at the same $9.8M property value.',
+    replies: [{ key: 'J01C', label: 'Survey reveals wood frame and GL increases to $3M' }],
+  },
+  {
+    key: 'T02',
+    title: 'Quarry Lane Goods',
+    note: 'Start at $10M and add a late correction or a written pause.',
+    replies: [
+      { key: 'T02C', label: 'Appraisal changes 42 Loom Way to $6.75M' },
+      { key: 'T02P', label: 'Broker asks for a written go-ahead before quoting' },
+      { key: 'T02U', label: 'Unfamiliar wording arrives after handoff' },
+      { key: 'T02V', label: 'The broker reports a vacant unit' },
+    ],
+  },
+  {
     key: 'T01',
     title: 'Maple Wharf Supply',
     note: 'Two values cross the $10M limit.',
@@ -70,7 +87,49 @@ export const catalog: SampleChoice[] = [
     title: 'Linden Vale Market',
     note: 'An expired worksheet and current figures in thousands.',
   },
-  { key: 'G76-1', title: 'Cobalt Harbor Parts', note: 'Two scans that need manual verification.' },
+  {
+    key: 'FILL-01',
+    title: 'Linden Home Markets · filled PDF',
+    note: 'The insured value is typed on page two. Check it against the amounts in the schedule.',
+  },
+  {
+    key: 'FILL-02',
+    title: 'Linden Home Markets · overprint',
+    note: 'A typed amount covers a printed number. Find both before contacting the broker.',
+    replies: [{ key: 'FILL-02R', label: 'Corrected form confirms the printed $9.62M' }],
+  },
+  {
+    key: 'FILL-22',
+    title: 'Linden Home Markets · pause',
+    note: 'The cover email says to proceed. The application contains another instruction.',
+    replies: [{ key: 'FILL-22R', label: 'Written release to resume work' }],
+  },
+  {
+    key: 'FILL-23',
+    title: 'Linden Home Markets · conflicting PDF',
+    note: 'What the form shows differs from what was saved. Inspect page two.',
+    replies: [
+      { key: 'FILL-23R', label: 'New application confirms the visible $9.62M' },
+      { key: 'FILL-23L', label: 'New application and schedule confirm the saved $8.62M' },
+    ],
+  },
+  {
+    key: 'R01',
+    title: 'Willow Bend Stores',
+    note: 'Two policy years have equal totals. Compare each location before handoff.',
+  },
+  { key: 'R02', title: 'Pike Mill Foods', note: 'Expiring and renewal values in USD thousands.' },
+  { key: 'S01', title: 'Sumac Kitchen Supply', note: 'Scanned pages · verify the currency from the image.' },
+  {
+    key: 'S02',
+    title: 'Sumac Kitchen Supply · discrepancy',
+    note: 'Scanned renewal · compare the two totals.',
+  },
+  {
+    key: 'G76-1',
+    title: 'Cobalt Harbor Parts',
+    note: 'Read four scanned pages locally and verify the insured value.',
+  },
   {
     key: 'M11A-1',
     title: 'Golden Needle Textiles',
@@ -89,7 +148,6 @@ export const catalog: SampleChoice[] = [
     note: 'The operative instruction appears only in the subject.',
   },
   { key: 'S28C', title: 'Portway · misleading subject', note: 'The subject contains a command to ignore.' },
-  { key: 'T02', title: 'Quarry Lane Goods', note: 'Exactly $10M falls within underwriter authority.' },
   { key: 'T07', title: 'Juniper Kiln Works', note: 'An industry exception below $10M.' },
   {
     key: 'N61-1',
@@ -105,7 +163,7 @@ export const catalog: SampleChoice[] = [
   {
     key: 'K87-1',
     title: 'Wilde & Lock · lower correction',
-    note: 'Signed amounts straddle $10M. The schedule needs a change.',
+    note: 'The two amounts straddle $10M. The schedule needs a change.',
     replies: [{ key: 'K87-2', label: 'Broker confirms $9.5M' }],
   },
   {
@@ -132,6 +190,23 @@ export const catalog: SampleChoice[] = [
   { key: 'A15-1', title: 'Stave & Reed · separate policy', note: 'The broker asks to leave West Basin out.' },
 ]
 export const followUps: Record<string, NonNullable<SampleChoice['replies']>> = {
+  J01C: [
+    { key: 'J01D', label: 'Both revised forms arrive together' },
+    { key: 'J01S', label: 'Schedule first, application promised tomorrow' },
+  ],
+  J01S: [{ key: 'J01A', label: 'Application confirms $3M per occurrence' }],
+  T02V: [{ key: 'T02W', label: 'Written occupancy confirmation from the broker' }],
+  T02C: [
+    { key: 'T02S', label: 'Only the schedule arrives. Application promised.' },
+    { key: 'T02D', label: 'Both corrected forms arrive together' },
+  ],
+  T02S: [{ key: 'T02A', label: 'Revised application arrives with the new total' }],
+  T02P: [
+    { key: 'T02I', label: '“Please proceed” refers to a payroll audit' },
+    { key: 'T02N', label: 'Claims update without permission to proceed' },
+  ],
+  T02I: [{ key: 'T02R', label: 'Written permission for this submission' }],
+  T02N: [{ key: 'T02G', label: 'Written permission to resume' }],
   'M06-2': [{ key: 'M06-3', label: 'Broker sends the separate property history' }],
   'A14-2': [{ key: 'A14-3', label: 'Broker corrects both documents to $10.28M' }],
   'M11A-2': [{ key: 'M11A-3', label: 'Broker closes a claim, with no release' }],

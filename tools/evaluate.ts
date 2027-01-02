@@ -6,9 +6,11 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { unzipSync } from 'fflate'
 import { strict as assert } from 'node:assert'
 import { act, openSubmission, receive } from '../server/workflow'
-import { readScope } from '../server/language'
+import { historicalReading } from './recorded'
+import baseline from '../tests/fixtures/local-reader-before.json'
+import { readScope, type ModelPort } from '../server/language'
 import { exclusionOffer } from '../domain/scope'
-import { activeFiles, current, type Snapshot, type Reading } from '../domain/model'
+import { activeFiles, current, lines, type Snapshot, type Reading } from '../domain/model'
 import keys from '../tests/fixtures/reader.json'
 import intake from '../tests/fixtures/intake.json'
 import field from '../tests/fixtures/field.json'
@@ -20,6 +22,18 @@ const edits = (e: { site: string; action: string; component: string }[]) =>
   stringSet(e.map((t) => [t.site, t.action, t.component].join('/')))
 const report: { [key: string]: unknown[] } = { language: [], intake: [], field: [] }
 const states = new Map<string, Snapshot>()
+// No fetch, credentials, token estimates or model completions. A fake provider
+// counts which messages would reach the opt-in reader without stored readings.
+async function wouldCall(s: Snapshot['state']) {
+  let reached = false
+  const counter: ModelPort = async () => {
+    reached = true
+    throw Error('Offline routing probe')
+  }
+  counter.mode = 'unfamiliar'
+  await readScope(s.messages, current(s, 'schedule')?.sheet?.sites || [], counter)
+  return reached
+}
 const totals: Record<string, Record<string, number>> = {}
 const score = (group: string, counts: Record<string, boolean>) => {
   const t = (totals[group] ??= { cases: 0 })
@@ -46,33 +60,59 @@ for (const c of keys) {
       r.lines.every((l) => [...c.truth.required, ...c.truth.optional].includes(l))
     return { meaning, strict: meaning && citations }
   }
-  const recorded = check(last.reading)
-  // Drop the cache by changing transport identities while keeping the exact same email text.
-  const fresh = await readScope(
-    s.messages.map((m) => ({ ...m, hash: 'local:' + m.hash })),
-    current(s, 'schedule')?.sheet?.sites || [],
-  )
-  assert.notEqual(fresh.method, 'astra-cache')
+  const prior = await historicalReading(s)
+  const recorded = check(prior)
+  const fresh = last.reading
+  assert.ok(['manual', 'rules'].includes(fresh.method))
+  const original = baseline.find((t) => t.id === c.id)!
+  assert.ok(original && original.local.method !== 'astra-cache')
+  assert.equal(check(original.local as Reading).strict, original.strict)
   const local = check(fresh)
   const hold = ['change', 'unclear', 'hold'].includes(c.truth.status)
   const stopped = s.analysis.amount === null
   const counts = {
-    cache: last.reading.method === 'astra-cache',
+    cache: prior.method === 'astra-cache',
     meaning: recorded.meaning,
     strict: recorded.strict,
     localMeaning: local.meaning,
     localStrict: local.strict,
   }
   score(c.split, counts)
-  if (hold) score('latest message requests change, pause or clarification', { stopped })
+  const flags = (r: Reading) => !['other', 'same'].includes(r.intent)
+  if (hold)
+    score('latest message requests change, pause or clarification', {
+      stopped,
+      recordedFlag: flags(prior),
+      localFlag: flags(fresh),
+      localIdentified: c.truth.status === fresh.intent,
+      recordedMissMaskedByOtherChecks: !flags(prior) && stopped,
+    })
+  else
+    score('latest message requires no change', {
+      recordedFalseFlag: flags(prior),
+      localFalseFlag: flags(fresh),
+    })
+  if (c.truth.status === 'hold')
+    score('specific pause detection', {
+      recorded: prior.intent === 'hold',
+      local: fresh.intent === 'hold',
+    })
   report.language.push({
     id: c.id,
     topic: c.topic,
+    text: lines(last),
+    optionalCall: await wouldCall(s),
     expected: c.truth,
-    recorded: last.reading,
+    recorded: prior,
+    previousLocal: original.local,
+    previousStrict: original.strict,
     local: fresh,
     counts,
     stopped,
+    recordedFlag: flags(prior),
+    localFlag: flags(fresh),
+    expectedFlag: hold,
+    masked: hold && stopped && !flags(prior),
   })
 }
 // The next fixtures include explicit human version selections. They model checks after the reviewer chooses corrected forms.
@@ -140,7 +180,15 @@ for (const c of intake) {
     !s.decisions.length &&
     !s.sent.length
   score('intake', { facts, correct, evidence })
-  report.intake.push({ id: key, facts, correct, evidence, observations, route })
+  report.intake.push({
+    optionalCall: await wouldCall(s),
+    id: key,
+    facts,
+    correct,
+    evidence,
+    observations,
+    route,
+  })
 }
 // Each event is evaluated with all earlier mail delivered in order, including a duplicated opening in K88.
 for (const c of field) {
@@ -191,6 +239,7 @@ for (const c of field) {
   }
   score(expectedReady ? 'field ready' : 'field blocked or exception', { prepared, good, afterReview })
   report.field.push({
+    optionalCall: await wouldCall(s),
     id: c.event,
     expected: c.title,
     expectedReady,
@@ -213,4 +262,14 @@ assert.equal(totals.intake.evidence, 20)
 assert.equal(totals['field blocked or exception'].prepared, 0)
 assert.equal(totals['field blocked or exception'].good, 10)
 assert.ok(totals['field ready'].afterReview >= 11)
+const required = totals['latest message requests change, pause or clarification']
+assert.equal(required.localFlag, required.cases, 'A required stop must not depend on a replayed proposal.')
+assert.equal(required.stopped, required.cases, 'A required stop must withhold the prepared amount.')
+assert.equal(baseline.filter((r) => r.strict).length, 116)
+assert.equal(new Set(baseline.map((r) => r.id)).size, keys.length)
+assert.ok(
+  totals['latest message requires no change'].localFalseFlag <= 15,
+  'Scope reader has too many unnecessary stops.',
+)
+assert.equal(totals['specific pause detection'].local, totals['specific pause detection'].cases)
 assert.equal(totals.development.cache + totals.validation.cache + totals.subject.cache, 218)

@@ -1,7 +1,8 @@
 import { strToU8, zipSync } from 'fflate'
-import { GUIDE, PEOPLE, DeskError, requireThat, usd } from '../../../domain/model'
+import { GUIDE, PEOPLE, DeskError, requireThat } from '../../../domain/model'
 import { route, attachment, download, response, verifyMail } from '../../../server/http'
-import { policyRecord } from '../../../domain/policy'
+import { auditPage, auditText } from '../../../domain/audit'
+import { hasPolicyRecord, policyRecord } from '../../../domain/policy'
 
 export const dynamic = 'force-dynamic'
 const jsonBytes = (value: unknown) => strToU8(JSON.stringify(value, null, 2))
@@ -12,15 +13,26 @@ export function GET(req: Request) {
     requireThat(id && id.length < 60, 'Choose a case.')
     const history = await db.history(id)
     const current = history.at(-1)!.state
+    if (q.has('rev'))
+      requireThat(
+        String(current.rev) === q.get('rev'),
+        'This case changed. Refresh before opening the record.',
+        409,
+      )
+    const bundles = q.has('policy') || q.has('audit') || q.has('transfers')
+    if (bundles) await verifyMail(db, current)
+    const transfers = bundles ? await db.deliveries(history) : []
+    if (q.has('transfers'))
+      return q.get('transfers') === 'view'
+        ? response({ transfers, revision: current.rev, digest: history.at(-1)!.event.digest })
+        : download(jsonBytes(transfers), id + '-transfers.json', 'application/json')
     if (q.has('policy')) {
-      await verifyMail(db, current)
       const record = policyRecord(current)
       return download(jsonBytes(record), record.reference + '.json', 'application/json')
     }
     if (q.has('audit')) {
-      await verifyMail(db, current)
       const run = {
-        format: 'tarnfield.audit.v1',
+        format: 'tarnfield.audit.v2',
         caseId: id,
         fictional: true,
         guide: GUIDE,
@@ -30,43 +42,26 @@ export function GET(req: Request) {
       if (q.get('audit') === 'status') {
         return response({
           verified: history.length,
+          transfers: transfers.length,
           emails: current.messages.length,
           digest: history.at(-1)!.event.digest,
         })
       }
       if (q.get('audit') !== 'zip') return download(jsonBytes(run), id + '-history.json', 'application/json')
-      const files: Record<string, Uint8Array> = {}
+      const files: Record<string, Uint8Array> = {
+        'case.html': strToU8(auditPage(history)),
+        'transfers.json': jsonBytes(transfers),
+      }
       let size = 0
       for (const m of current.messages) {
         files['evidence/M' + m.number + '.eml'] = await db.original(m)
         size += files['evidence/M' + m.number + '.eml'].byteLength
         requireThat(size <= 12_000_000, 'Large archive. Download history JSON and individual emails instead.')
       }
-      const summary = [
-        id + '  |  ' + current.analysis.insured,
-        'Tarnfield Commercial Insurance · simulated file',
-        'Review date ' + GUIDE.asOf + ' · ' + GUIDE.version,
-        'Confirmed total  ' + usd(current.verification?.value),
-        'Last guidance  ' + current.analysis.recommendation,
-        'Stage  ' + current.stage,
-        'Owner  ' + PEOPLE[current.owner].name,
-        '',
-        ...history.flatMap(({ event: e }) => [
-          'Revision ' + e.revision + ' · ' + new Date(e.time).toISOString() + ' · ' + e.actor,
-          e.title,
-          e.memo,
-          ...e.changes,
-          'Recommendation at this step  ' + e.recommendation,
-          'SHA-256  ' + e.digest,
-          '',
-        ]),
-        'See history.json for every state, role, document reference and linked digest.',
-        'The original emails include their attachments. Starting examples may include staged human actions.',
-        'No emails were delivered. No insurance coverage was issued.',
-      ]
-      files['case.txt'] = strToU8(summary.join('\n'))
+      if (current.verification?.brief) files['decision-brief.json'] = jsonBytes(current.verification.brief)
+      files['case.txt'] = strToU8(auditText(history))
       files['history.json'] = jsonBytes(run)
-      if (current.decisions.at(-1)?.receipt) files['policy-record.json'] = jsonBytes(policyRecord(current))
+      if (hasPolicyRecord(current)) files['policy-record.json'] = jsonBytes(policyRecord(current))
       return download(zipSync(files, { level: 0 }), id + '-audit.zip', 'application/zip')
     }
     if (q.has('mail')) {

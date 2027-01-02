@@ -1,4 +1,5 @@
 'use client'
+import { runtime } from './runtime'
 import {
   BookOpen,
   Check,
@@ -33,9 +34,14 @@ import {
   fmtDate,
   type Panel,
 } from './shared'
-import { Draft, Compare, Scope, Handoff, Return, DecisionPanel, Manual } from './Actions'
+import { Draft, Compare, Scope, Handoff, Return, DecisionPanel, Manual, FlagInstruction } from './Actions'
+import { ResponseEditor, roleLink } from './Workbench'
+import { settled } from '../domain/delivery'
 import { Receipt } from './Audit'
 import { Intake } from './Intake'
+import { ScanReview } from './ScanReview'
+import { QueueGuide } from './BrokerReview'
+import { brokerPlan } from '../domain/requests'
 
 const authority = {
   assistant: 'Review submissions, confirm the sources and request missing information.',
@@ -46,7 +52,7 @@ const authority = {
 }
 function Roles() {
   const { s, data, busy, run } = useWorkspace()
-  const assigned = !isClosed(s) && s.owner
+  const assigned = !settled(s) && s.owner
   const roles = Object.keys(PEOPLE) as Role[]
   if (assigned && assigned !== data.role)
     roles.sort((a, b) => Number(b === assigned) - Number(a === assigned))
@@ -78,17 +84,36 @@ function Roles() {
             </button>
           ))}
         </div>
+        <details className="seat-control">
+          <summary>Open a second reviewer tab</summary>
+          <p>
+            Work side by side in this browser. Each tab keeps its own role and shares the same case history.
+          </p>
+          <div>
+            {roles
+              .filter((r) => r !== data.role)
+              .map((r) => (
+                <a key={r} className="btn" href={roleLink(r, s.id)} target="_blank" rel="noopener">
+                  {PEOPLE[r].short} ↗
+                </a>
+              ))}
+          </div>
+        </details>
         <Hint>
-          Roles are simulated for this demo. Each visitor gets an independent workspace. Production access
-          would use authenticated staff identities.
+          Roles are simulated for this demo.{' '}
+          {runtime.offline
+            ? 'Tabs for this file share a workspace in this browser.'
+            : 'Each visitor gets an independent workspace.'}{' '}
+          Production access would use authenticated staff identities.
         </Hint>
       </div>
     </Modal>
   )
 }
 function More() {
-  const { s, open, page, reload, data } = useWorkspace()
-  const assistant = data.role === 'assistant' && !isClosed(s)
+  const { s, open, page, reload, data, now } = useWorkspace()
+  const broker = brokerPlan(s, now)
+  const assistant = data.role === 'assistant' && !settled(s)
   const link = (key: Panel) => () => open(key)
   return (
     <Modal title="Case actions" subtitle={s.id + ' · ' + s.analysis.insured}>
@@ -99,12 +124,16 @@ function More() {
             Add broker reply
           </button>
         )}
-        {assistant && s.stage === 'review' && !isHeld(s) && (
-          <button onClick={link('draft')}>
-            <MailPlus />
-            Write a broker request
-          </button>
-        )}
+        {assistant &&
+          (s.stage === 'review' || broker.reminder) &&
+          !broker.comparing &&
+          !isHeld(s) &&
+          (!broker.deferred || !!broker.toAsk.length) && (
+            <button onClick={link('draft')}>
+              <MailPlus />
+              {broker.reminder ? 'Review broker follow-up' : 'Write a broker request'}
+            </button>
+          )}
         {assistant && s.stage === 'review' && !isHeld(s) && !!s.analysis.problems.length && (
           <button onClick={link('manual')}>
             <FileInput />
@@ -281,16 +310,16 @@ function Checks() {
           ))}
         </div>
         <Hint>
-          The file and amount checks run in code. For an exact match to a previously tested synthetic thread,
-          the language reader can reuse a recorded GPT-6.3 Astra result. New messages use local rules and
-          human review. No paid model is called.
+          Intake parses the original email and attachments. The AI review runs MiniLM on this device to link
+          the broker’s words with passages in the documents. Code compares the amounts and checks the guide.
+          Click AI review to inspect the model run.
         </Hint>
       </div>
     </Modal>
   )
 }
 function Guide() {
-  const { open, choose, data } = useWorkspace()
+  const { open, choose, data, go } = useWorkspace()
   const jump = (id: string) => {
     open(null)
     choose(id)
@@ -306,6 +335,50 @@ function Guide() {
           Start as Maya Chen, the underwriting assistant. Use the name in the top bar to change roles. Every
           action stays in this browser’s demo workspace.
         </Hint>
+        <div className="guide-start">
+          <h3>Test a late correction at Quarry Lane</h3>
+          <ol>
+            <li>
+              Choose AI review. Ask “What is the amount for 42 Loom Way?” Open M2.1 and E7. The original
+              handoff was withdrawn when the broker corrected the amount.
+            </li>
+            <li>
+              Review the request and record it in the simulated outbox. Choose both corrected forms together,
+              or take the schedule first to see which question remains.
+            </li>
+            <li>
+              Verify the replacements. Try the old $10M first. Recheck $10.5M against the originals, hand off
+              and switch to James.
+            </li>
+            <li>
+              Refer to Priya and use Cite evidence to attach the Loom Way change. As Priya, decide and approve
+              the broker response separately. Open Audit trail to verify your work.
+            </li>
+          </ol>
+          <button className="btn primary" onClick={() => jump('TF-1040')}>
+            Open Quarry Lane <ChevronRight />
+          </button>
+        </div>
+        <div className="guide-start">
+          <h3>Catch a change that leaves the total untouched</h3>
+          <ol>
+            <li>
+              At Juniper Row, compare the broker’s update about 74 Birch Avenue to the schedule. Check the
+              general liability change separately.
+            </li>
+            <li>
+              Review the request and add both corrected forms. The property total stays at $9.8M. Wood frame
+              falls outside the demo guide.
+            </li>
+            <li>
+              Verify the total as Maya. As James, explain the referral. As Priya, review the sources and
+              decide. Look in Policy records to check which entry replaced the original.
+            </li>
+          </ol>
+          <button className="btn primary" onClick={() => jump('TF-1049')}>
+            Open Juniper Row <ChevronRight />
+          </button>
+        </div>
         <div className="guide-start">
           <h3>Try the $3M discrepancy</h3>
           <ol>
@@ -330,8 +403,58 @@ function Guide() {
             <ChevronRight />
           </button>
         </div>
+        <h3>Test the response clock on a complete case</h3>
+        <p>
+          Open Activity and start Cedar &amp; Finch as Maya. Hand off the $8.4M packet to James. Check
+          Activity after his decision and again after he approves the reply. Only the last step counts as an
+          answer. Choose Worked example to trace eight cases with scripted times.
+        </p>
+        <div>
+          <button
+            className="btn"
+            onClick={() => {
+              open(null)
+              go('activity')
+            }}
+          >
+            Check the two goals <ChevronRight />
+          </button>
+        </div>
+        <h3>Check a renewal with identical totals</h3>
+        <p>
+          Choose New and search for Willow Bend. The two years total $9.8M each. Open a changed cell to verify
+          the location and year, then hand off. Try last year’s column to see the safeguard.
+        </p>
+        <h3>Resolve a $1M disagreement on a single page</h3>
+        <p>
+          Choose New and search for Linden. Open the conflicting PDF example. Click the amount to compare the
+          saved field with the visible value on page 2. Ask the broker, then try the reply that confirms
+          $8.62M. Inspect the changed address before handing off.
+        </p>
+        <h3>Check the notes on a filled application</h3>
+        <p>
+          Choose New and search for Linden. In the pause example the email asks to proceed and the form says
+          to wait. Read the note on page one. Add the written release and choose the broker’s exact words
+          before lifting the pause.
+        </p>
+        <h3>Review an image-only application</h3>
+        <p>
+          As Maya, choose New and search the examples for Sumac. Try the matching forms, then open the second
+          version in a new case. Read the scans locally, check the currency against the image and review each
+          page. When the forms disagree, look for a question to the broker.
+        </p>
+        <h3>Process a morning inbox</h3>
+        <p>
+          As Maya, choose New, Upload emails and Preview sample batch. Seven messages arrive together. Check
+          the missing original first. Five messages can be processed in a fresh workspace. Save the receipt to
+          keep track of anything that still needs a manual check.
+        </p>
         <h3>Explore another path</h3>
         <div className="jump-list">
+          <Jump onClick={() => jump('TF-1037')}>Alder Oven · partial reply and a promised loss run</Jump>
+          <Jump onClick={() => jump('TF-1038')}>Westbrook · follow-up due</Jump>
+          <Jump onClick={() => jump('TF-1046')}>Hawthorn · $30M decision brief</Jump>
+          <Jump onClick={() => open('priority')}>Understand queue priorities</Jump>
           <Jump onClick={() => jump('TF-1047')}>Cedar & Finch · matched forms</Jump>
           <Jump onClick={() => jump('TF-1044')}>Meadow Line · a change in coverage</Jump>
           <Jump onClick={() => jump('TF-1043')}>Silverline · a guide exception</Jump>
@@ -344,10 +467,20 @@ function Guide() {
         </div>
         <h3>What actually runs</h3>
         <p>
-          Intake reads the original email, PDF fields and spreadsheet rows. Code recomputes insured values and
-          checks the guide. The message reader uses local rules or a recorded Astra reading for a matching
-          synthetic thread. The public desk makes no paid model calls.
+          Open a case to run the evidence agent. MiniLM ranks lines, PDF passages and worksheet cells on your
+          device and follows up across documents. Ask your own question or download its run from AI review.
+          The first load transfers about 21 MB. Review originals if a source is missing or a run fails. The
+          value reconciliation and authority checks run independently. No model key is required.
         </p>
+        {runtime.offline && (
+          <Hint>
+            Offline copy. Your changes stay in this browser, tied to this file’s location. Download any
+            records you need before moving the file or clearing browser storage.{' '}
+            <a className="link" href="#credits" download>
+              Software notices
+            </a>
+          </Hint>
+        )}
         <p>
           The broker inbox, identities and policy system are simulated. The starting queue includes example
           actions. No email is delivered and no policy is bound. All cases use {fmtDate(GUIDE.asOf)} for
@@ -374,7 +507,10 @@ function Reset() {
       <div className="modal-body scroll">
         <p>
           Your current workspace will no longer be accessible from this browser. Download any audit packs you
-          want to keep first. This resets the demo view and does not erase server records.
+          want to keep first.{' '}
+          {runtime.offline
+            ? 'Resetting changes the active workspace. Previous records remain in this browser.'
+            : 'This resets the demo view and does not erase server records.'}
         </p>
       </div>
       <Footer>
@@ -392,6 +528,12 @@ function Reset() {
 export function Panels() {
   const { panel } = useWorkspace()
   switch (panel) {
+    case 'scan':
+      return <ScanReview />
+    case 'notify':
+      return <ResponseEditor />
+    case 'priority':
+      return <QueueGuide />
     case 'role':
       return <Roles />
     case 'new':
@@ -402,6 +544,8 @@ export function Panels() {
       return <Draft />
     case 'versions':
       return <Compare />
+    case 'flag':
+      return <FlagInstruction />
     case 'scope':
       return <Scope />
     case 'handoff':
