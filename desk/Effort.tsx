@@ -2,6 +2,7 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { Activity, Clock3, ArrowRight } from 'lucide-react'
 import { settled } from '../domain/delivery'
+import { useLocalUsage } from './usage'
 import { OutcomeReport } from './OutcomeReport'
 import { type Desk } from '../domain/model'
 import { sampleClock, duration, effortSummary, type Effort } from '../domain/effort'
@@ -125,6 +126,8 @@ export function EffortReport() {
     () => stored(data.run),
     () => '[]',
   )
+  const localReader = useLocalUsage(data.run)
+  const localRuns = localReader.briefs + localReader.searches
   const visits = read(data.run, snapshot)
   const stats = effortSummary(data, visits, now)
   const download = () => {
@@ -134,6 +137,7 @@ export function EffortReport() {
       scope:
         'New intake only for service goals. This tab only for active time. Preloaded examples appear separately. Fictional events, Eastern dates and milliseconds.',
       idleCutoffSeconds: 30,
+      localReader,
       ...stats,
       visits,
     }
@@ -179,10 +183,16 @@ export function EffortReport() {
             <dd>{stats.withdrawals}</dd>
           </div>
           <div>
-            <dt>Model attempts</dt>
-            <dd>{stats.modelAttempts}</dd>
+            <dt>Local AI runs</dt>
+            <dd data-testid="local-runs">{localRuns}</dd>
           </div>
         </dl>
+        <p className="reader-meter" data-testid="reader-meter">
+          <b>MiniLM in this tab</b> · {localReader.briefs} {localReader.briefs === 1 ? 'brief' : 'briefs'} ·{' '}
+          {localReader.searches} {localReader.searches === 1 ? 'search' : 'searches'} ·{' '}
+          {localReader.comparisons} comparisons · {localReader.failures} failed runs
+          <span>External reader attempts · {stats.modelAttempts}</span>
+        </p>
         {stats.rows.length ? (
           <div className="effort-table scroll">
             <table>

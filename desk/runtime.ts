@@ -20,7 +20,7 @@ export const runtime: DeskRuntime = {
   request: (path, options) => fetch(path, options),
   pdfWorker: async () => '/pdf.worker.min.mjs',
   agentAssets: () =>
-    loadAssets('/ai/worker.js?v=5.0.0', async (name) => {
+    loadAssets('/ai/worker.js?v=5.0.1', async (name) => {
       const response = await fetch('/ai/' + name, { credentials: 'omit', signal: AbortSignal.timeout(80000) })
       if (!response.ok) throw Error('Could not load the evidence model.')
       return new Uint8Array(await response.arrayBuffer())

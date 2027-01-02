@@ -35,6 +35,10 @@ The [first measured run](../tests/fixtures/reader-first.json) missed an open cla
 
 The other [agent tests](../tests/evidence-agent.test.ts) include a changed checkpoint, interrupted inference, a stale run, invented source IDs, an altered audit chain, a missing topic and an approval withdrawn after a new broker message. See [the broader evaluation](evaluation.md) for unresolved workflow limitations and the separate historical language study.
 
+## What the Activity counts mean
+
+**Local AI runs** counts completed MiniLM briefs and searches shown in this tab and workspace. Cancelled runs are discarded, and failures are shown separately. Reloading a case can make another inference. The local counters keep no passage text or queries. The observation export includes aggregate local counts, comparisons and inference time. **External reader attempts** counts case messages that triggered the optional server reader. It does not measure tokens or the provider bill.
+
 ## Where the work happens
 
 No model subscription, paid inference endpoint or browser extension is required. Model and runtime assets add roughly 21 MB compressed on a cold visit. Device performance, hosting, transfer, storage and review time still have a cost. Evaluate them in the [month-one pilot](pilot.md). A separate private server-side instruction reader is disabled in this release.

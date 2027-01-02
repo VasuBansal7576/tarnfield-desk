@@ -20,22 +20,25 @@ import { canKeep, pinned } from '../agent/note'
 import { makePacket, type Passage } from '../agent/evidence'
 import { engine, modelName } from '../agent/version'
 import { type Investigation, visibleSteps, toolNames, exportTrace } from '../agent/investigate'
+import { recordRun } from './usage'
 import { runReview } from './agent-client'
 import { SourceLink, useWorkspace } from './shared'
 import { runtime } from './runtime'
 
 type Progress = { key: string; status: string; result?: Investigation; error?: string }
-export function useAgentReview(s: Submission) {
+export function useAgentReview(s: Submission, workspace: string) {
   const packet = useMemo(() => makePacket(s), [s])
   const [last, setLast] = useState<Progress>()
   const [request, set] = useState({ serial: 0, question: '', subject: '' })
-  const subject = s.id + '-' + s.rev + '-' + s.messages.at(-1)!.hash
+  const subject = workspace + '-' + s.id + '-' + s.rev + '-' + s.messages.at(-1)!.hash
   const question = request.subject === subject ? request.question : ''
   const key = subject + '-' + request.serial
   useEffect(() => {
     const abort = new AbortController()
     const done = (v: Progress) => {
-      if (!abort.signal.aborted) setLast(v)
+      if (abort.signal.aborted) return
+      if (v.result || v.error) recordRun(workspace, v.result)
+      setLast(v)
     }
     runReview(packet, question, abort.signal, (status) => done({ key, status })).then(
       (result) => done({ key, result, status: 'Complete' }),
@@ -47,7 +50,7 @@ export function useAgentReview(s: Submission) {
         }),
     )
     return () => abort.abort()
-  }, [packet, key, question])
+  }, [packet, key, question, workspace])
   const run = (q: string) => set((old) => ({ serial: old.serial + 1, subject, question: q.trim() }))
   const view: Progress = last?.key === key ? last : { key, status: 'Preparing the file…' }
   const matches = view.result ? visibleSteps(view.result.steps) : []
@@ -64,8 +67,8 @@ type Review = ReturnType<typeof useAgentReview>
 const elapsed = (ms: number) => (ms < 1000 ? ms + ' ms' : (ms / 1000).toFixed(1) + ' s')
 const ReaderState = createContext<Review | null>(null)
 export function EvidenceProvider({ children }: { children: ReactNode }) {
-  const { s } = useWorkspace()
-  const review = useAgentReview(s)
+  const { s, data } = useWorkspace()
+  const review = useAgentReview(s, data.run)
   return <ReaderState.Provider value={review}>{children}</ReaderState.Provider>
 }
 export function useReader() {

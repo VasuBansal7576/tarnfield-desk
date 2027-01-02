@@ -1,4 +1,27 @@
 @layer work {
+  .effort .reader-meter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 11px 15px;
+    margin: 0 0 16px;
+    background: var(--blue-tint);
+    border-radius: 9px;
+    font-size: 0.82rem;
+    color: var(--secondary);
+  }
+  .reader-meter b {
+    color: var(--blue-hover);
+  }
+  .reader-meter span {
+    margin-left: auto;
+  }
+  @media (max-width: 850px) {
+    .reader-meter span {
+      width: 100%;
+    }
+  }
+
   .reader-handoff {
     background: #f6faf8;
     padding: 16px;
